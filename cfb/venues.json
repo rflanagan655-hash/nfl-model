@@ -438,5 +438,15 @@
   "venue_hfa": 1.5,
   "dome": false,
   "altitude": false
+ },
+ "Georgia Southern": {
+  "venue_hfa": 2.5,
+  "dome": false,
+  "altitude": false
+ },
+ "UTSA": {
+  "venue_hfa": 2.0,
+  "dome": true,
+  "altitude": false
  }
 }

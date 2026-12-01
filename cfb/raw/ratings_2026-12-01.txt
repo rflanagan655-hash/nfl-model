@@ -1,0 +1,91 @@
+# Week 14 (conference championship week) ratings, read Dec 1, 2026.
+# SP+ (cfbupdate.com/sp-ratings, "Updated 14 hours ago" on Dec 1): rank|Team|SP+|Off|Off_rk|Def|Def_rk. #69 offense 27.0 (North Dakota State), #69 defense 25.8 (Louisiana/Air Force tie at 69) -> sp_points_avg 26.4. All rows verbatim (full page returned, no summary).
+# Check: overall vs offense - defense differs by up to 1.6 for nine teams; each difference equals the page's special-teams column (verbatim: Miami 1.1, Wake Forest 1.4, Texas 1.4, Texas Tech 1.6, Boise State 1.4, Georgia Southern -1.1, Louisiana Tech -1.2, North Texas -1.2, San Diego State 1.4), so Off - Def + ST = SP+ within 0.1.
+# Turnovers (cfbstats turnover margin, all games through 11/28): Team|G|TotalGain|TotalLost. All verbatim (Jacksonville State re-read verbatim at offset 75000; an earlier tool summary had its gain/lost reversed and was discarded).
+# 20+ yd plays: offense (cfbstats long scrimmage plays, through 11/28) and defense (opponent long scrimmage plays, through 11/28): Team|G|10+|20+. All verbatim (several rows re-read at offset 75000 after the tool summary wrongly called them absent).
+# Total offense/defense: raw/tot_off.txt, raw/tot_def.txt (all verbatim, through 11/28).
+# No values came from the fetch tool's summary.
+# SP+
+1|Georgia|35.7|42.4|2|7.4|1
+2|Miami|26.4|42.6|1|17.2|22
+3|Wake Forest|25.7|40.0|5|15.6|16
+5|Texas|25.3|33.9|25|10.1|2
+7|Utah|24.4|41.4|3|17.1|21
+10|Indiana|22.2|33.5|26|10.6|3
+11|Texas Tech|22.1|39.2|7|18.6|25
+14|Liberty|19.7|35.6|18|16.5|19
+20|UCLA|17.3|29.7|42|12.9|7
+22|New Mexico|15.0|28.5|54|13.2|8
+23|Boise State|14.4|39.4|6|26.4|74
+29|North Dakota State|11.2|27.0|69|16.3|18
+41|Georgia Southern|7.8|30.3|37|21.4|41
+47|Toledo|6.2|27.4|64|21.5|42
+49|Jacksonville State|5.1|28.2|56|23.9|49
+52|UTSA|3.9|30.7|35|26.5|75
+53|Louisiana Tech|3.8|29.3|46|24.3|52
+66|North Texas|2.0|34.7|20|31.5|108
+89|San Diego State|-4.8|22.2|94|28.3|90
+94|Buffalo|-5.7|19.8|104|25.7|67
+# TO
+Jacksonville State|12|12|17
+Liberty|12|16|10
+Louisiana Tech|12|29|16
+Georgia Southern|12|21|11
+Texas Tech|12|18|18
+Utah|12|20|16
+San Diego State|12|15|16
+Boise State|12|12|10
+North Dakota State|12|25|12
+New Mexico|12|30|12
+Toledo|12|15|12
+Buffalo|12|12|14
+Wake Forest|12|15|6
+Miami (FL)|12|13|8
+Texas|12|17|18
+Georgia|12|20|10
+North Texas|12|19|13
+UTSA|12|17|13
+Indiana|12|15|7
+UCLA|12|32|22
+# XO
+Jacksonville State|12|159|51
+Liberty|12|191|59
+Louisiana Tech|12|163|66
+Georgia Southern|12|174|55
+Texas Tech|12|184|75
+Utah|12|199|69
+San Diego State|12|129|40
+Boise State|12|182|68
+North Dakota State|12|138|45
+New Mexico|12|159|58
+Toledo|12|187|53
+Buffalo|12|132|43
+Wake Forest|12|195|76
+Miami (FL)|12|222|77
+Texas|12|160|44
+Georgia|12|185|72
+North Texas|12|210|76
+UTSA|12|158|55
+Indiana|12|171|67
+UCLA|12|145|60
+# XD
+Jacksonville State|12|129|34
+Liberty|12|135|40
+Louisiana Tech|12|142|55
+Georgia Southern|12|131|44
+Texas Tech|12|173|46
+Utah|12|145|48
+San Diego State|12|153|57
+Boise State|12|155|66
+North Dakota State|12|122|32
+New Mexico|12|115|37
+Toledo|12|139|42
+Buffalo|12|146|40
+Wake Forest|12|123|27
+Miami (FL)|12|132|44
+Texas|12|122|29
+Georgia|12|118|25
+North Texas|12|163|60
+UTSA|12|137|46
+Indiana|12|132|38
+UCLA|12|111|34
