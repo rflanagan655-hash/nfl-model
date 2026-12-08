@@ -7,7 +7,9 @@ Method (points from the home team's view; negative spread = home favored):
      proportionally (simple normalising) overstates underdogs' chances; the power method corrects that.
      With no moneyline posted, win probability comes from the spread (normal, sd 14).
   3. Home/away: lines assume ~2.5 pts home field. Each venue gets its own estimate; half of
-     (venue HFA - 2.5) is applied, since the market already prices some of it.
+     (venue HFA - 2.5) is applied, since the market already prices some of it. Neutral sites ("neutral": true in
+     games.json: Army-Navy, CFP quarterfinal/semifinal bowls and the title game) get no home-field adjustment, and the
+     ratings projection uses 0 home field.
   4. Injuries: only the part of an absence the line has not already moved for (set in games.json,
      and only from official availability reports or on-record coach/beat-reporter statements).
   5. Trends: season ATS records, shrunk to 0.1 pt per game of net difference, capped at +/-0.75.
@@ -203,11 +205,12 @@ def run(data, R=None):
             hold = None
             mkt_home = N.cdf(-s / SD_MARGIN)
 
-        hfa_adj = 0.5 * (g["venue_hfa"] - BASE_HFA)
+        neutral = bool(g.get("neutral"))  # neutral site (Army-Navy, CFP bowls): no home field in the line or the ratings
+        hfa_adj = 0.0 if neutral else 0.5 * (g["venue_hfa"] - BASE_HFA)
         inj_adj = g["inj_adj_home"]
         trend_adj = max(-0.75, min(0.75, 0.1 * (ats_net(g.get("ats_home")) - ats_net(g.get("ats_away")))))
         w_adj, w_note = weather_adj(g)
-        rp = ratings_projection(g["home"], g["away"], g["venue_hfa"], R) if R else None
+        rp = ratings_projection(g["home"], g["away"], 0.0 if neutral else g["venue_hfa"], R) if R else None
         mkt_based_margin = -s + hfa_adj + inj_adj + trend_adj
         mkt_based_total = tot + WEATHER_WEIGHT * w_adj + g["inj_total_adj"]
         r_margin_adj = RATINGS_WEIGHT * (rp["margin"] - (-s + hfa_adj)) if rp else 0.0

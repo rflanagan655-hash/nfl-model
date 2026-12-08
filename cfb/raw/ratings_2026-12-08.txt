@@ -1,0 +1,17 @@
+# Postseason (Army-Navy + CFP first round) ratings, read Dec 8, 2026.
+# SP+ (cfbupdate.com/sp-ratings, "Updated 13 hours ago"): rank|Team|SP+|Off (rk)|Def (rk)|ST. All verbatim (two reads covering the whole page; the tool's summary of the second half wrongly called eight teams absent and was discarded).
+# #69 offense 27.0 (Mississippi State), #69 defense 25.8 (Louisiana), no ties -> sp_points_avg 26.4. Check Off - Def + ST = SP+ within 0.1 for all ten.
+5|Miami (FL)|24.7|42.2 (2)|18.4 (24)|0.9
+77|Army|-1.8|28.3 (55)|30.4 (104)|0.4
+80|Navy|-2.4|31.1 (35)|33.2 (115)|-0.3
+10|Indiana|22.9|33.9 (25)|10.4 (2)|-0.6
+12|BYU|20.5|34.4 (22)|15.3 (14)|1.4
+13|Iowa|20.3|30.8 (36)|11.2 (5)|0.8
+8|Tennessee|23.7|33.0 (27)|10.9 (3)|1.6
+22|Boise State|14.7|39.0 (6)|25.6 (64)|1.4
+9|Texas|23.0|32.8 (28)|11.1 (4)|1.3
+11|Texas Tech|21.1|38.8 (9)|19.4 (28)|1.6
+# Turnovers and 20+ yard plays: cfbstats.com refused automated fetches on Dec 8, so these carry over from the last verbatim reads:
+#   Indiana, Boise State, Texas, Texas Tech, Miami through 11/28 (ratings_2026-12-01.txt); BYU, Iowa, Tennessee through 11/21 (ratings13);
+#   Navy through 10/24 (ratings09); Army through 10/17 (ratings08). Per-game rates; refresh when cfbstats is reachable.
+# Yards per play / pace: raw/tot_off.txt and raw/tot_def.txt (through 11/28; regular season complete for Army, Navy, BYU, Iowa, Tennessee).

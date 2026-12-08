@@ -48,3 +48,13 @@ DraftKings' moneylines are turned into fair probabilities with the power method 
 not proportional normalising, because books load more margin onto longshots and normalising overstates underdogs.
 A moneyline longer than +400 is graded Pass and can't be a game's best bet unless its EV is +10% or more
 (`LONGSHOT_PRICE`, `LONGSHOT_EV` in model.py); the tracker applies the same rule.
+
+## Postseason (Army–Navy and the College Football Playoff)
+
+After conference championship week the slate is Army–Navy plus each CFP round, through the national championship
+(Mon Jan 25, 2027, Allegiant Stadium). Slates: Week 15 = Army–Navy (Dec 12) + CFP first round (Dec 18–19, campus sites);
+Week 16 = quarterfinals (Fiesta Dec 30; Cotton, Peach, Rose Jan 1); Week 17 = semifinals (Orange Jan 14, Sugar Jan 15);
+Week 18 = national championship (Jan 25). Set `"neutral": true` on neutral-site games (Army–Navy, every quarterfinal,
+semifinal and the title game): `model.py` then applies no home-field adjustment and uses 0 home field in the ratings
+projection. When a game isn't on the VegasInsider board yet, its DraftKings line from a dated, book-attributed report
+goes into `books` with -110 spread/total prices until the board lists it.

@@ -1,0 +1,7 @@
+# VegasInsider NCAAF board read Dec 8, 2026 (~10 AM ET), "Updated on 12/8/26" / "Odds current as of December 08, 2026", selector "Week 15". Board columns: Time | Open | Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus. No HardRock column: its slot is N/A; Kalshi sits in the RiversCasino slot (unused). Navy 103 (odd), Army 104 (even, designated home) -> NAVY@ARMY at MetLife Stadium (neutral). Rows verbatim (read twice, cell by cell; the line-movements page's newest row matches the DraftKings cells). Bet365 (+1.5 / o40.5) is far off consensus and is unused. The four CFP first-round games were not on the board yet; their DraftKings lines are in games.json from FOX Sports Las Vegas and The Best Bet on Sports (DraftKings, Dec 7).
+NAVY@ARMY spread-away: +1.5 -115 | -2 -108 | -1.5 -115 | -2.5 -106 | -2.5 -104 | N/A | -1.5 -110 | -1.5 -108 | -1.5 -115
+NAVY@ARMY spread-home: -1.5 -105 | +2 -110 | +1.5 -105 | +2.5 -114 | +2.5 -116 | N/A | +1.5 -110 | +1.5 +104 | +1.5 -105
+NAVY@ARMY total-over: o40.5 -107 | o37.5 -105 | o37.5 -102 | o37.5 -102 | o37.5 -106 | N/A | o37.5 -105 | o37.5 +104 | o37.5 -102
+NAVY@ARMY total-under: u40.5 -113 | u37.5 -115 | u37.5 -118 | u37.5 -120 | u37.5 -114 | N/A | u37.5 -115 | u37.5 -108 | u37.5 -118
+NAVY@ARMY ML-away: -108 | -125 | -122 | -122 | -125 | N/A | -120 | -122 | -122
+NAVY@ARMY ML-home: -112 | +105 | +102 | +104 | +104 | N/A | even | +113 | +102

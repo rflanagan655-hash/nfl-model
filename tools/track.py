@@ -125,7 +125,10 @@ def cfb_entries(s):
             mo, dd, hh, mm, ap = k.groups()
             h = int(hh) % 12 + (12 if ap == "PM" else 0)
             yr = int(str(r.get("as_of", "2026"))[:4])
-            off = -4 if (int(mo), int(dd)) < (11, 1) else -5
+            asof_mo = int(str(r.get("as_of", "2026-01"))[5:7] or 1)
+            if int(mo) < asof_mo - 6:  # January bowl/playoff games listed in a December slate
+                yr += 1
+            off = -4 if (3, 8) <= (int(mo), int(dd)) < (11, 1) else -5  # EDT between DST dates (approx.), else EST
             start = datetime(yr, int(mo), int(dd), h, int(mm), tzinfo=timezone(timedelta(hours=off))).astimezone(timezone.utc).isoformat()
         e = {"id": f"{str(r.get('as_of','2026'))[:4]}-CFB-W{C['week']}-{r['id']}", "lg": "cfb", "wk": C["week"], "game": r["id"],
              "kick": r["kickoff"], "start": start, "away": r["away"], "home": r["home"], "at": r.get("as_of"),

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01T12:30:00-05:00",
+ "as_of": "2026-12-08T13:00:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -7,874 +7,340 @@
   "BetMGM",
   "Fanatics"
  ],
- "notes": "Inputs for the Week 14 model (conference championship week). Prices: DraftKings, FanDuel, BetMGM and Fanatics, read from the VegasInsider odds board. Injuries: official conference availability reports or on-record coach/beat-reporter statements only (conference reports start Wednesday). Weather: NOAA NWS hourly forecasts via MySportsWeather.",
+ "notes": "Inputs for the Week 15 model: Army-Navy (Sat Dec 12, MetLife Stadium, neutral) and the College Football Playoff first round (Dec 18-19, at the higher seeds' stadiums). Army-Navy prices: DraftKings, FanDuel, BetMGM and Fanatics from the VegasInsider odds board. CFP first-round games weren't on the board yet on Dec 8, so they use DraftKings' spread, total and moneyline as of Dec 7 (FOX Sports Las Vegas; The Best Bet on Sports), priced at standard -110 on spreads and totals until the board lists them. Injuries: on-record reporting only. Weather: NOAA NWS.",
  "source_index": {
   "vi_board": {
    "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) \u2014 VegasInsider NCAAF odds board",
    "url": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
   },
-  "sched": {
-   "title": "College football conference championship games 2026: Schedule, matchups set (fbschedules, Nov 29)",
-   "url": "https://fbschedules.com/college-football-conference-championship-games-2026-schedule-matchups-set/"
+  "vi_an": {
+   "title": "Navy vs Army line movements (VegasInsider, Dec 8)",
+   "url": "https://www.vegasinsider.com/college-football/matchups/army-vs-navy/line-movements/"
   },
-  "vi_ats": {
-   "title": "2026 College Football Week 14 Odds: lines, spreads, betting trends (VegasInsider)",
-   "url": "https://www.vegasinsider.com/college-football/college-football-odds-week-14-2026/"
+  "vi_matchups": {
+   "title": "NCAAF matchups and ATS trends, Week 15 (VegasInsider)",
+   "url": "https://www.vegasinsider.com/college-football/matchups/"
   },
-  "vi_ats_tbl": {
-   "title": "College football ATS standings, Week 14 table (VegasInsider)",
-   "url": "https://www.vegasinsider.com/college-football/against-the-spread/"
+  "fox_cfp": {
+   "title": "2026-27 CFP first-round odds: lines, spreads for all 4 games (FOX Sports Las Vegas, DraftKings, as of Dec 7)",
+   "url": "https://www.lvfoxsports.com/2026/12/06/2026-27-cfp-first-round-odds-lines-spreads-what-to-know-for-all-4-games/"
   },
-  "msw": {
-   "title": "Championship week game forecasts, NOAA NWS hourly (MySportsWeather, Dec 1)",
-   "url": "https://mysportsweather.com/ncaaf"
+  "bbos_cfp": {
+   "title": "CFP first-round odds (The Best Bet on Sports, DraftKings, Dec 7)",
+   "url": "https://www.thebestbetonsports.com/blog/college-football-playoff-first-round-odds-betting-impact"
   },
-  "lib_recap": {
-   "title": "No. 21 Liberty to host CUSA Championship Game after Missouri State win (libertyflames.com, Nov 28)",
-   "url": "https://libertyflames.com/news/2026/11/28/football-no-21-liberty-to-host-cusa-championship-game-after-missouri-state-win"
+  "cleatz_cfp": {
+   "title": "College Football Playoff first round odds and betting splits (Cleatz, Dec 8)",
+   "url": "https://cleatz.com/college-football-playoff-first-round-betting-report/"
   },
-  "sh_gaso": {
-   "title": "Georgia Southern routs Louisiana Tech 41-3, will play Tech again for Sun Belt title (Statesboro Herald, Nov 28)",
-   "url": "https://www.statesboroherald.com/sports/georgia-southern-routs-louisiana-tech-41-3-will-play-tech-again-for-sun-belt-title-friday-at-paulson/"
+  "cbs_bracket": {
+   "title": "2026 College Football Playoff bracket: schedule, kickoff times, locations (CBS Sports)",
+   "url": "https://www.cbssports.com/college-football/news/college-football-playoff-bracket-scores-2026-27/"
   },
-  "deseret_utah": {
-   "title": "Morgan Scalley previews Big 12 Championship Game (Deseret News, Nov 30)",
-   "url": "https://www.deseret.com/sports/2026/11/30/morgan-scalley-brett-yormark-preview-big-12-championship-game/"
+  "yahoo_cfp": {
+   "title": "College Football Playoff 2026-27 game times and TV schedule (Yahoo Sports)",
+   "url": "https://sports.yahoo.com/college-football/breaking-news/article/college-football-playoff-2026-27-game-times-and-tv-schedule-for-the-12-team-bracket-194051790.html"
   },
-  "sdsu_osi": {
-   "title": "San Diego State suffers concerning injury (SDSU On SI via Yahoo, Nov 29)",
-   "url": "https://sports.yahoo.com/college-football/articles/san-diego-state-suffers-concerning-050810451.html"
+  "cfbtrack_an": {
+   "title": "Navy vs Army 2026 preview: kickoff 3:00 PM ET, MetLife Stadium (CFBTrack)",
+   "url": "https://cfbtrack.com/games/matchup/2026/401862844"
   },
-  "si_bsu": {
-   "title": "Boise State down just one player for Pac-12 matchup with San Diego State (Boise State On SI, Nov 22)",
-   "url": "https://www.si.com/college/boise-state/football/no-17-boise-state-down-just-one-player-for-saturday-pac-12-matchup-with-san-diego-state"
+  "nws_metlife": {
+   "title": "NWS forecast, East Rutherford NJ (issued Dec 8, 7:58 AM)",
+   "url": "https://forecast.weather.gov/MapClick.php?lat=40.8175&lon=-74.0844&unit=0&lg=english&FcstType=text&TextType=1"
   },
-  "heavy_ndsu": {
-   "title": "Preston Brown starts for NDSU as Nathan Hayes sits (Heavy, Nov 28)",
-   "url": "https://heavy.com/sports/college-football/north-dakota-state-bison/preston-brown-nathan-hayes-san-jose-state/"
+  "ap_brandon": {
+   "title": "Tennessee QB Faizon Brandon to have season-ending knee surgery, AP source says (AP via KSL, Nov 30)",
+   "url": "https://www.ksl.com/article/51648906/tennessee-qb-faizon-brandon-to-have-season-ending-knee-surgery-ap-source-says"
   },
-  "abqj_unm": {
-   "title": "Report: TCU targeting New Mexico's Jason Eck (Albuquerque Journal, Nov 30)",
-   "url": "https://www.abqjournal.com/sports/report-tcu-targeting-new-mexicos-jason-eck-as-next-football-coach/3171748"
+  "cp_hoover": {
+   "title": "Cignetti: Josh Hoover close to 100 percent (ClutchPoints relaying ESPN's Adam Rittenberg, Nov 29)",
+   "url": "https://clutchpoints.com/ncaa-football/indiana-football-news-curt-cignetti-josh-hoover-injury-update-big-ten-championship-game"
   },
-  "btb_mac": {
-   "title": "2026 MAC Championship Game confirmed: Buffalo vs Toledo at Ford Field (By The Belt, Nov 27)",
-   "url": "https://www.bythebelt.com/2026-mac-football-championship-game-confirmed-buffalo-bulls-vs-toledo-rockets-ford-field/"
+  "sp_plus": {
+   "title": "SP+ ratings (cfbupdate.com, Dec 8)",
+   "url": "https://cfbupdate.com/sp-ratings"
   },
-  "espn_toney": {
-   "title": "Miami star WR Malachi Toney to return for ACC title game (ESPN, Nov 29)",
-   "url": "https://www.espn.com/college-football/story/_/id/50638173/miami-star-wr-malachi-toney-return-acc-title-game"
-  },
-  "dn_uga": {
-   "title": "Kirby Smart Monday press conference ahead of SEC Championship Game (DawgNation, Nov 30)",
-   "url": "https://www.dawgnation.com/football/kirby-smart-opens-up-his-relationship-with-arch-manning-ahead-sec-championship-game/HLDGKSCUXZH43JDKKV2TBYK45M/"
-  },
-  "aol_tex": {
-   "title": "Texas faces uncertainty over key lineman (Orangebloods report via Newsweek/AOL, Nov 30)",
-   "url": "https://www.aol.com/articles/texas-faces-uncertainty-over-key-183643000.html"
-  },
-  "espn_unt": {
-   "title": "Emergency QB James Tyre propels North Texas to American title game (ESPN, Nov 28)",
-   "url": "https://www.espn.com/college-football/story/_/id/50628522/emergency-qb-james-tyre-propels-north-texas-american-title-game"
-  },
-  "drc_unt": {
-   "title": "UNT, UTSA coaches thrilled to see American boil down to Texas showdown (Denton Record-Chronicle, Nov 30)",
-   "url": "https://dentonrc.com/sports/colleges/mean_green/unt-utsa-coaches-thrilled-to-see-american-conference-boil-down-to-texas-showdown/article_5d93044c-a7ac-49cb-8e63-82c7303b7a3f.html"
-  },
-  "sae_utsa": {
-   "title": "Jeff Traylor commits to lead UTSA in title game after taking Baylor job (San Antonio Express-News via Yahoo, Nov 30)",
-   "url": "https://sports.yahoo.com/college-football/articles/jeff-traylor-commits-lead-utsa-215854969.html"
-  },
-  "espn_ucla": {
-   "title": "Sources: UCLA QB Ty Dieffenbach likely available vs. USC (ESPN, Nov 28)",
-   "url": "https://www.espn.com/college-football/story/_/id/50621401/sources-ucla-qb-ty-dieffenbach-likely-available-vs-usc"
-  },
-  "cbs_b1g": {
-   "title": "2026 Big Ten Championship Game: Indiana vs. UCLA (CBS Sports, Nov 28)",
-   "url": "https://www.cbssports.com/college-football/news/2026-big-ten-championship-game-indiana-ucla/"
+  "cfbstats": {
+   "title": "Team stats: total offense/defense, turnovers, long plays (cfbstats.com)",
+   "url": "https://cfbstats.com/2026/leader/national/team/offense/split01/category10/sort01.html"
   }
  },
  "games": [
   {
-   "id": "jsu-lib",
-   "vi_code": "JSU@LIB",
-   "day": "Fri",
-   "kickoff": "Fri 12/4 7:00 PM",
-   "away": "Jacksonville State",
-   "home": "Liberty",
-   "spread_home": -13.5,
-   "total": 51.5,
-   "ml_away": 410,
-   "ml_home": -550,
-   "px_spread_home": -108,
-   "px_spread_away": -112,
-   "px_over": -110,
-   "px_under": -110,
-   "venue_hfa": 2.0,
    "dome": false,
    "altitude": false,
-   "temp": 60,
-   "wind": 8,
-   "gust": 17,
-   "rain": 66,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "injuries": "CUSA Championship at Williams Stadium, Lynchburg. Liberty QB Deshawn Purdie healthy after 361-yard day in the clincher (libertyflames.com, Nov 28). Jax State QB Caden Creel; coach Charles Kelly expected OTs Jeremiah Orr and Cam Stancil back (Anniston Star, Nov 17). No new absences found. MySportsWeather lists kickoff 6:00 PM; fbschedules says 7:00 PM ET (weather taken at 7 PM).",
-   "ats_away": "5-5-1",
-   "ats_home": "9-2-0",
-   "trend_note": "VegasInsider ATS table (through 11 games).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats_tbl",
-    "msw",
-    "lib_recap"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -13.5,
-     "px_spread_home": -108,
-     "px_spread_away": -112,
-     "total": 51.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 410,
-     "ml_home": -550
-    },
-    "FanDuel": {
-     "spread_home": -12.5,
-     "px_spread_home": -112,
-     "px_spread_away": -108,
-     "total": 51.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 390,
-     "ml_home": -520
-    },
-    "BetMGM": {
-     "spread_home": -13.0,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 51.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 400,
-     "ml_home": -525
-    },
-    "Fanatics": {
-     "spread_home": -13.0,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 51.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 410,
-     "ml_home": -550
-    }
-   }
-  },
-  {
-   "id": "latech-gaso",
-   "vi_code": "LT@GASO",
-   "day": "Fri",
-   "kickoff": "Fri 12/4 7:00 PM",
-   "away": "Louisiana Tech",
-   "home": "Georgia Southern",
-   "spread_home": -2.5,
-   "total": 52.5,
-   "ml_away": 120,
-   "ml_home": -142,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
-   "px_over": -105,
-   "px_under": -115,
-   "venue_hfa": 2.5,
-   "dome": false,
-   "altitude": false,
-   "temp": 71,
-   "wind": 5,
-   "gust": 12,
-   "rain": 37,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "injuries": "Sun Belt Championship at Paulson Stadium, Statesboro \u2014 a rematch of Georgia Southern's 41-3 win on Nov 28; Blake Baker started at QB for La. Tech (Statesboro Herald, Nov 28). No confirmed absences; a Ruston Leader injury-update story could not be read. New home venue: venue_hfa 2.5.",
-   "ats_away": "10-1-0",
-   "ats_home": "10-1-0",
-   "trend_note": "VegasInsider ATS table (through 11 games).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats_tbl",
-    "msw",
-    "sh_gaso"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -2.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 52.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 120,
-     "ml_home": -142
-    },
-    "FanDuel": {
-     "spread_home": -2.5,
-     "px_spread_home": -122,
-     "px_spread_away": 102,
-     "total": 52.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 126,
-     "ml_home": -150
-    },
-    "BetMGM": {
-     "spread_home": -2.5,
-     "px_spread_home": -118,
-     "px_spread_away": -102,
-     "total": 52.5,
-     "px_over": -105,
-     "px_under": -112,
-     "ml_away": 120,
-     "ml_home": -145
-    },
-    "Fanatics": {
-     "spread_home": -2.5,
-     "px_spread_home": -120,
-     "px_spread_away": 100,
-     "total": 52.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 120,
-     "ml_home": -145
-    }
-   }
-  },
-  {
-   "id": "ttu-utah",
-   "vi_code": "TTU@UTAH",
-   "day": "Fri",
-   "kickoff": "Fri 12/4 8:00 PM",
-   "away": "Texas Tech",
-   "home": "Utah",
-   "spread_home": -2.5,
-   "total": 61.5,
-   "ml_away": 120,
-   "ml_home": -142,
-   "px_spread_home": -118,
-   "px_spread_away": -102,
-   "px_over": -112,
-   "px_under": -108,
-   "venue_hfa": 1.8,
-   "dome": true,
-   "altitude": false,
-   "temp": 70,
+   "px_spread_home": -105,
+   "px_spread_away": -115,
+   "px_over": -102,
+   "px_under": -118,
+   "id": "navy-army",
+   "vi_code": "NAVY@ARMY",
+   "day": "Sat",
+   "kickoff": "Sat 12/12 3:00 PM",
+   "away": "Navy",
+   "home": "Army",
+   "neutral": true,
+   "spread_home": 1.5,
+   "total": 37.5,
+   "ml_away": -122,
+   "ml_home": 102,
+   "venue_hfa": 0.0,
+   "temp": 50,
    "wind": 0,
    "gust": 0,
    "rain": 0,
-   "inj_adj_home": -0.3,
-   "inj_total_adj": 0,
-   "injuries": "Big 12 Championship at AT&T Stadium, Arlington (roofed). Neutral site; venue_hfa 1.8 is the model's neutral-equivalent setting. Utah QB Devon Dampier healthy; starting DT Karson Kaufusi (ankle) uncertain, RB Wayshawn Parker expected full go (Morgan Scalley via Deseret News, Nov 30) -> -0.3 to Utah. Texas Tech QB Tommy Castellanos has no designation; Big 12 availability report due later in the week.",
-   "ats_away": "7-5",
-   "ats_home": "10-2",
-   "trend_note": "Utah 5-1 ATS last six; Texas Tech 4-1 ATS during five-game win streak (VegasInsider).",
+   "injuries": "Army-Navy at MetLife Stadium, East Rutherford, N.J. (neutral; Army is the designated home team). No 2026 injury or quarterback news from an established outlet was found by Dec 8; both teams' regular seasons ended Nov 28. NWS (Dec 8): Saturday sunny, high near 50; no wind or rain chance given for the period.",
+   "ats_away": "4-6",
+   "ats_home": "3-6-1",
+   "trend_note": "ATS from VegasInsider's Week 15 matchups page (Navy 4-6, Army 3-6-1). The line opened Navy -2.5 and has gone back and forth (Army was briefly -1.5).",
    "sources": [
     "vi_board",
-    "sched",
-    "vi_ats",
-    "deseret_utah"
+    "vi_an",
+    "vi_matchups",
+    "cfbtrack_an",
+    "nws_metlife"
    ],
    "books": {
     "DraftKings": {
-     "spread_home": -2.5,
-     "px_spread_home": -118,
-     "px_spread_away": -102,
-     "total": 61.5,
-     "px_over": -112,
-     "px_under": -108,
-     "ml_away": 120,
-     "ml_home": -142
+     "spread_home": 1.5,
+     "px_spread_home": -105,
+     "px_spread_away": -115,
+     "total": 37.5,
+     "px_over": -102,
+     "px_under": -118,
+     "ml_away": -122,
+     "ml_home": 102
     },
     "FanDuel": {
-     "spread_home": -2.5,
+     "spread_home": 2.5,
      "px_spread_home": -116,
      "px_spread_away": -104,
-     "total": 61.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 125,
-     "ml_home": -150
+     "total": 37.5,
+     "px_over": -106,
+     "px_under": -114,
+     "ml_away": -125,
+     "ml_home": 104
     },
     "BetMGM": {
-     "spread_home": -2.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 61.5,
-     "px_over": -110,
-     "px_under": -108,
-     "ml_away": 120,
-     "ml_home": -145
-    },
-    "Fanatics": {
-     "spread_home": -2.5,
-     "px_spread_home": -120,
-     "px_spread_away": 100,
-     "total": 61.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 120,
-     "ml_home": -145
-    }
-   }
-  },
-  {
-   "id": "sdsu-bsu",
-   "vi_code": "SDSU@BSU",
-   "day": "Fri",
-   "kickoff": "Fri 12/4 8:00 PM",
-   "away": "San Diego State",
-   "home": "Boise State",
-   "spread_home": -16.5,
-   "total": 57.5,
-   "ml_away": 550,
-   "ml_home": -800,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
-   "px_over": -115,
-   "px_under": -105,
-   "venue_hfa": 3.5,
-   "dome": false,
-   "altitude": false,
-   "temp": 44,
-   "wind": 2,
-   "gust": 6,
-   "rain": 13,
-   "inj_adj_home": 0.3,
-   "inj_total_adj": 0,
-   "injuries": "Pac-12 Championship at Albertsons Stadium, Boise. SDSU starts RS Fr. QB Stone Saunders (since Jayden Denegal's injury); RB Javion 'Chop' Kinnard hurt in the Nov 28 loss, severity undisclosed (SDSU On SI via Yahoo, Nov 29). Boise QB Maddux Madsen was 'not at 100 percent' but playing (Boise State On SI, Nov 22). +0.3 to Boise for Kinnard.",
-   "ats_away": "5-7",
-   "ats_home": "5-7",
-   "trend_note": "SDSU lost momentum after upsetting Boise State in Week 12 (VegasInsider).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats",
-    "msw",
-    "sdsu_osi",
-    "si_bsu"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -16.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 57.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 550,
-     "ml_home": -800
-    },
-    "FanDuel": {
-     "spread_home": -16.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 57.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 550,
-     "ml_home": -780
-    },
-    "BetMGM": {
-     "spread_home": -16.5,
+     "spread_home": 2.0,
      "px_spread_home": -110,
      "px_spread_away": -108,
-     "total": 58.5,
-     "px_over": -108,
-     "px_under": -120,
-     "ml_away": 550,
-     "ml_home": -750
+     "total": 37.5,
+     "px_over": -105,
+     "px_under": -115,
+     "ml_away": -125,
+     "ml_home": 105
     },
     "Fanatics": {
-     "spread_home": -17.0,
+     "spread_home": 1.5,
      "px_spread_home": -110,
      "px_spread_away": -110,
-     "total": 58.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 550,
-     "ml_home": -800
+     "total": 37.5,
+     "px_over": -105,
+     "px_under": -115,
+     "ml_away": -120,
+     "ml_home": 100
     }
    }
   },
   {
-   "id": "ndsu-unm",
-   "vi_code": "NDSU@NM",
-   "day": "Fri",
-   "kickoff": "Fri 12/4 9:00 PM",
-   "away": "North Dakota State",
-   "home": "New Mexico",
-   "spread_home": -7.0,
-   "total": 39.5,
-   "ml_away": 230,
-   "ml_home": -285,
-   "px_spread_home": -112,
-   "px_spread_away": -108,
-   "px_over": -115,
-   "px_under": -105,
-   "venue_hfa": 1.5,
    "dome": false,
    "altitude": true,
-   "temp": 46,
-   "wind": 1,
-   "gust": 1,
-   "rain": 4,
-   "inj_adj_home": 1.0,
+   "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "injuries": "Mountain West Championship at University Stadium, Albuquerque (altitude). NDSU starting QB Nathan Hayes (oblique) missed the Nov 27 finale; freshman Preston Brown started (12/23, 226 yds) (Heavy, Nov 28); no title-game status yet. New Mexico's leading rusher Scottre Humphrey: coach Jason Eck 'optimistic' (Albuquerque Journal, Nov 30). ESPN reports TCU targeting Eck. +1.0 to New Mexico for the chance Hayes sits (partly priced).",
-   "ats_away": "3-7-1",
-   "ats_home": "7-4-0",
-   "trend_note": "VegasInsider ATS table (through 11 games).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats_tbl",
-    "msw",
-    "heavy_ndsu",
-    "abqj_unm"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -7.0,
-     "px_spread_home": -112,
-     "px_spread_away": -108,
-     "total": 39.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 230,
-     "ml_home": -285
-    },
-    "FanDuel": {
-     "spread_home": -6.5,
-     "px_spread_home": -124,
-     "px_spread_away": 104,
-     "total": 39.5,
-     "px_over": -120,
-     "px_under": -100,
-     "ml_away": 215,
-     "ml_home": -265
-    },
-    "BetMGM": {
-     "spread_home": -7.0,
-     "px_spread_home": -112,
-     "px_spread_away": -105,
-     "total": 39.5,
-     "px_over": -112,
-     "px_under": -105,
-     "ml_away": 230,
-     "ml_home": -285
-    },
-    "Fanatics": {
-     "spread_home": -7.0,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 39.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 230,
-     "ml_home": -285
-    }
-   }
-  },
-  {
-   "id": "tol-buf",
-   "vi_code": "TOL@BUF",
-   "day": "Sat",
-   "kickoff": "Sat 12/5 12:00 PM",
-   "away": "Toledo",
-   "home": "Buffalo",
-   "spread_home": 7.5,
-   "total": 49.5,
-   "ml_away": -290,
-   "ml_home": 235,
-   "px_spread_home": -112,
-   "px_spread_away": -108,
-   "px_over": -105,
-   "px_under": -115,
-   "venue_hfa": 1.8,
-   "dome": true,
-   "altitude": false,
-   "temp": 70,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "ind-byu",
+   "day": "Fri",
+   "kickoff": "Fri 12/18 8:00 PM",
+   "away": "Indiana",
+   "home": "BYU",
+   "spread_home": 1.5,
+   "total": 43.5,
+   "ml_away": -112,
+   "ml_home": -108,
+   "venue_hfa": 3.5,
+   "temp": null,
    "wind": 0,
    "gust": 0,
    "rain": 0,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "injuries": "MAC Championship at Ford Field, Detroit (dome). Neutral site; venue_hfa 1.8 is the model's neutral-equivalent setting. Toledo QB John Allen Richter and Buffalo QB Jason Wright healthy; no absences found (By The Belt, Nov 27).",
-   "ats_away": "6-5-0",
-   "ats_home": "7-2-0",
-   "trend_note": "VegasInsider ATS table/matchup page.",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats_tbl",
-    "btb_mac"
-   ],
    "books": {
     "DraftKings": {
-     "spread_home": 7.5,
-     "px_spread_home": -112,
-     "px_spread_away": -108,
-     "total": 49.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": -290,
-     "ml_home": 235
-    },
-    "FanDuel": {
-     "spread_home": 7.5,
-     "px_spread_home": -120,
-     "px_spread_away": -100,
-     "total": 49.5,
+     "spread_home": 1.5,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 43.5,
      "px_over": -110,
      "px_under": -110,
-     "ml_away": -295,
-     "ml_home": 235
-    },
-    "BetMGM": {
-     "spread_home": 7.5,
-     "px_spread_home": -112,
-     "px_spread_away": -105,
-     "total": 49.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": -285,
-     "ml_home": 230
-    },
-    "Fanatics": {
-     "spread_home": 7.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 49.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": -300,
-     "ml_home": 240
+     "ml_away": -112,
+     "ml_home": -108
     }
-   }
+   },
+   "injuries": "CFP first round, (9) Indiana at (8) BYU, LaVell Edwards Stadium, Provo. Curt Cignetti said QB Josh Hoover (throwing shoulder, hurt Oct. 17) is close to 100 percent (ESPN's Adam Rittenberg via ClutchPoints, Nov 29). Line: DraftKings Indiana -1.5 as of Dec 7 (opened -2.5); Cleatz's Dec 8 DraftKings snapshot shows BYU -1.5 instead, so check the number before betting. Prices on the spread and total assumed -110 until the odds board lists the game. Forecast not available yet (10 days out).",
+   "ats_away": "3-9",
+   "ats_home": null,
+   "trend_note": "Indiana ATS through the regular season (VegasInsider, Week 14); BYU's not loaded.",
+   "sources": [
+    "fox_cfp",
+    "bbos_cfp",
+    "cleatz_cfp",
+    "cbs_bracket",
+    "yahoo_cfp",
+    "cp_hoover"
+   ]
   },
   {
-   "id": "wake-mia",
-   "vi_code": "WAKE@MIA",
-   "day": "Sat",
-   "kickoff": "Sat 12/5 12:00 PM",
-   "away": "Wake Forest",
-   "home": "Miami",
-   "spread_home": -3.5,
-   "total": 57.5,
-   "ml_away": 140,
-   "ml_home": -166,
-   "px_spread_home": -105,
-   "px_spread_away": -115,
-   "px_over": -118,
-   "px_under": -102,
-   "venue_hfa": 1.8,
    "dome": false,
    "altitude": false,
-   "temp": 55,
-   "wind": 5,
-   "gust": 8,
-   "rain": 0,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "injuries": "ACC Championship at Bank of America Stadium, Charlotte (open air). Neutral site; venue_hfa 1.8 is the model's neutral-equivalent setting. QBs Darian Mensah (Miami) and Gio Lopez (Wake) healthy. Miami WR Malachi Toney 'is a go' after high-ankle-sprain surgery (Mario Cristobal via ESPN, Nov 29) \u2014 reported before lines posted, so no adjustment. No NWS forecast page for Charlotte yet; weather neutral until the daily refresh.",
-   "ats_away": "9-3",
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "iowa-tenn",
+   "day": "Sat",
+   "kickoff": "Sat 12/19 12:00 PM",
+   "away": "Iowa",
+   "home": "Tennessee",
+   "spread_home": -4.0,
+   "total": 37.5,
+   "ml_away": 185,
+   "ml_home": -225,
+   "venue_hfa": 3.5,
+   "temp": null,
+   "wind": 0,
+   "gust": 0,
+   "rain": 0,
+   "books": {
+    "DraftKings": {
+     "spread_home": -4.0,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 37.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 185,
+     "ml_home": -225
+    }
+   },
+   "injuries": "CFP first round, (11) Iowa at (6) Tennessee, Neyland Stadium. Tennessee QB Faizon Brandon will have season-ending knee surgery and miss the postseason (AP, Nov 30); George MacIntyre, who started most of the season, is expected to start. The line opened Tennessee -6 and is -4 at DraftKings (Dec 7), so the absence looks priced; no adjustment. Spread/total prices assumed -110. Forecast not available yet.",
+   "ats_away": [
+    7,
+    3
+   ],
+   "ats_home": [
+    7,
+    3
+   ],
+   "trend_note": "ATS through 10 games (VegasInsider, Week 13).",
+   "sources": [
+    "fox_cfp",
+    "bbos_cfp",
+    "cleatz_cfp",
+    "cbs_bracket",
+    "yahoo_cfp",
+    "ap_brandon"
+   ]
+  },
+  {
+   "dome": false,
+   "altitude": false,
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "bsu-tex",
+   "day": "Sat",
+   "kickoff": "Sat 12/19 3:30 PM",
+   "away": "Boise State",
+   "home": "Texas",
+   "spread_home": -20.5,
+   "total": 51.5,
+   "ml_away": 850,
+   "ml_home": -1450,
+   "venue_hfa": 3.0,
+   "temp": null,
+   "wind": 0,
+   "gust": 0,
+   "rain": 0,
+   "books": {
+    "DraftKings": {
+     "spread_home": -20.5,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 51.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 850,
+     "ml_home": -1450
+    }
+   },
+   "injuries": "CFP first round, (12) Boise State at (5) Texas, Darrell K Royal-Texas Memorial Stadium. No injury news from an established outlet found by Dec 8. Spread/total prices assumed -110. Forecast not available yet.",
+   "ats_away": "5-7",
+   "ats_home": "6-5-1",
+   "trend_note": "ATS through the regular season (VegasInsider, Week 14).",
+   "sources": [
+    "fox_cfp",
+    "bbos_cfp",
+    "cleatz_cfp",
+    "cbs_bracket",
+    "yahoo_cfp"
+   ]
+  },
+  {
+   "dome": false,
+   "altitude": false,
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "ttu-mia",
+   "day": "Sat",
+   "kickoff": "Sat 12/19 7:30 PM",
+   "away": "Texas Tech",
+   "home": "Miami",
+   "spread_home": -6.5,
+   "total": 63.5,
+   "ml_away": 205,
+   "ml_home": -250,
+   "venue_hfa": 1.5,
+   "temp": null,
+   "wind": 0,
+   "gust": 0,
+   "rain": 0,
+   "books": {
+    "DraftKings": {
+     "spread_home": -6.5,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 63.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 205,
+     "ml_home": -250
+    }
+   },
+   "injuries": "CFP first round, (10) Texas Tech at (7) Miami, Hard Rock Stadium. Texas Tech QB Tommy Castellanos has started since Oct. 31. Miami WR Malachi Toney is working back from an ankle injury and RB Mark Fletcher Jr. is expected back (betting previews, not yet confirmed by the team), so no adjustment. Total: 63.5 at DraftKings Dec 7 (64.5 at open and in Cleatz's Dec 8 snapshot). Spread/total prices assumed -110. Forecast not available yet.",
+   "ats_away": "7-5",
    "ats_home": "7-5",
-   "trend_note": "Wake Forest 9-0 SU, 8-1 ATS since the Week 3 loss to Miami (VegasInsider). VegasInsider's ATS table shows Miami 10-1-0; the Week 14 article's 7-5 is used.",
+   "trend_note": "ATS through the regular season (VegasInsider, Week 14 article).",
    "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats",
-    "espn_toney"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -3.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 57.5,
-     "px_over": -118,
-     "px_under": -102,
-     "ml_away": 140,
-     "ml_home": -166
-    },
-    "FanDuel": {
-     "spread_home": -3.5,
-     "px_spread_home": -106,
-     "px_spread_away": -114,
-     "total": 58.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 138,
-     "ml_home": -166
-    },
-    "BetMGM": {
-     "spread_home": -3.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 58.5,
-     "px_over": -105,
-     "px_under": -112,
-     "ml_away": 140,
-     "ml_home": -165
-    },
-    "Fanatics": {
-     "spread_home": -3.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 58.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 140,
-     "ml_home": -170
-    }
-   }
-  },
-  {
-   "id": "tex-uga",
-   "vi_code": "TEX@UGA",
-   "day": "Sat",
-   "kickoff": "Sat 12/5 4:00 PM",
-   "away": "Texas",
-   "home": "Georgia",
-   "spread_home": -9.5,
-   "total": 44.5,
-   "ml_away": 295,
-   "ml_home": -375,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
-   "px_over": -108,
-   "px_under": -112,
-   "venue_hfa": 1.8,
-   "dome": true,
-   "altitude": false,
-   "temp": 70,
-   "wind": 0,
-   "gust": 0,
-   "rain": 0,
-   "inj_adj_home": -0.3,
-   "inj_total_adj": 0,
-   "injuries": "SEC Championship at Mercedes-Benz Stadium, Atlanta (roofed). Neutral site; venue_hfa 1.8 is the model's neutral-equivalent setting. Georgia RB Nate Frazier (ankle) no update, RB Chauncey Bowens on a pitch count, WRs banged up (Kirby Smart via DawgNation, Nov 30). Texas OG Brandon Baker (high ankle) questionable, optimism he plays (Orangebloods via AOL, Nov 30). Net -0.3 to Georgia. SEC availability report Wednesday.",
-   "ats_away": "6-5-1",
-   "ats_home": "10-2",
-   "trend_note": "Texas 6-0 SU and ATS run; Georgia has won and covered five straight (VegasInsider).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats",
-    "dn_uga",
-    "aol_tex"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -9.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 44.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 295,
-     "ml_home": -375
-    },
-    "FanDuel": {
-     "spread_home": -9.5,
-     "px_spread_home": -114,
-     "px_spread_away": -106,
-     "total": 44.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 290,
-     "ml_home": -375
-    },
-    "BetMGM": {
-     "spread_home": -9.5,
-     "px_spread_home": -112,
-     "px_spread_away": -105,
-     "total": 44.5,
-     "px_over": -110,
-     "px_under": -108,
-     "ml_away": 300,
-     "ml_home": -375
-    },
-    "Fanatics": {
-     "spread_home": -9.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 44.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 290,
-     "ml_home": -375
-    }
-   }
-  },
-  {
-   "id": "unt-utsa",
-   "vi_code": "UNT@UTSA",
-   "day": "Sat",
-   "kickoff": "Sat 12/5 8:00 PM",
-   "away": "North Texas",
-   "home": "UTSA",
-   "spread_home": -7.5,
-   "total": 54.5,
-   "ml_away": 235,
-   "ml_home": -290,
-   "px_spread_home": -105,
-   "px_spread_away": -115,
-   "px_over": -108,
-   "px_under": -112,
-   "venue_hfa": 2.0,
-   "dome": true,
-   "altitude": false,
-   "temp": 70,
-   "wind": 0,
-   "gust": 0,
-   "rain": 0,
-   "inj_adj_home": 0.5,
-   "inj_total_adj": -0.5,
-   "injuries": "American Championship at the Alamodome (dome). North Texas QB Tayven Jackson (collarbone) hasn't played since Nov 14; backups Chris Jimerson Jr. (season) and Chaston Ditta out; WR James Tyre played QB vs UAB, coach says the QB situation is 'up in the air' (ESPN, Nov 28; Denton Record-Chronicle, Nov 30). Known before lines posted, so +0.5 to UTSA and -0.5 total for the leftover uncertainty only. UTSA's Jeff Traylor took the Baylor job but will coach this game (Express-News via Yahoo, Nov 30). New home venue: venue_hfa 2.0.",
-   "ats_away": "6-5-0",
-   "ats_home": "6-5-0",
-   "trend_note": "VegasInsider ATS table (through 11 games).",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats_tbl",
-    "msw",
-    "espn_unt",
-    "drc_unt",
-    "sae_utsa"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -7.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 54.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 235,
-     "ml_home": -290
-    },
-    "FanDuel": {
-     "spread_home": -7.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 54.5,
-     "px_over": -106,
-     "px_under": -114,
-     "ml_away": 245,
-     "ml_home": -300
-    },
-    "BetMGM": {
-     "spread_home": -7.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 54.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 240,
-     "ml_home": -295
-    },
-    "Fanatics": {
-     "spread_home": -7.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 54.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 240,
-     "ml_home": -300
-    }
-   }
-  },
-  {
-   "id": "ucla-ind",
-   "vi_code": "UCLA@IND",
-   "day": "Sat",
-   "kickoff": "Sat 12/5 8:00 PM",
-   "away": "UCLA",
-   "home": "Indiana",
-   "spread_home": -14.0,
-   "total": 38.5,
-   "ml_away": 455,
-   "ml_home": -625,
-   "px_spread_home": -108,
-   "px_spread_away": -112,
-   "px_over": -108,
-   "px_under": -112,
-   "venue_hfa": 1.8,
-   "dome": true,
-   "altitude": false,
-   "temp": 70,
-   "wind": 0,
-   "gust": 0,
-   "rain": 0,
-   "inj_adj_home": 0.5,
-   "inj_total_adj": 0,
-   "injuries": "Big Ten Championship at Lucas Oil Stadium, Indianapolis (roofed). Neutral site; venue_hfa 1.8 is the model's neutral-equivalent setting. UCLA QB Ty Dieffenbach (hip) played all of the USC loss in a leg sleeve (3 INT, 2 lost fumbles) (ESPN, Nov 28). Indiana QB Josh Hoover 'close to 100 percent', CB A.J. Harris day-to-day (CBS Sports, Nov 28). +0.5 to Indiana for Dieffenbach's hip.",
-   "ats_away": "9-3",
-   "ats_home": "3-9",
-   "trend_note": "",
-   "sources": [
-    "vi_board",
-    "sched",
-    "vi_ats",
-    "espn_ucla",
-    "cbs_b1g"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": -14.0,
-     "px_spread_home": -108,
-     "px_spread_away": -112,
-     "total": 38.5,
-     "px_over": -108,
-     "px_under": -112,
-     "ml_away": 455,
-     "ml_home": -625
-    },
-    "FanDuel": {
-     "spread_home": -14.5,
-     "px_spread_home": -104,
-     "px_spread_away": -116,
-     "total": 38.5,
-     "px_over": -106,
-     "px_under": -114,
-     "ml_away": 500,
-     "ml_home": -690
-    },
-    "BetMGM": {
-     "spread_home": -14.0,
-     "px_spread_home": -110,
-     "px_spread_away": -108,
-     "total": 38.5,
-     "px_over": -108,
-     "px_under": -110,
-     "ml_away": 500,
-     "ml_home": -650
-    },
-    "Fanatics": {
-     "spread_home": -14.0,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 38.5,
-     "px_over": 100,
-     "px_under": -120,
-     "ml_away": 425,
-     "ml_home": -575
-    }
-   }
+    "fox_cfp",
+    "bbos_cfp",
+    "cleatz_cfp",
+    "cbs_bracket",
+    "yahoo_cfp"
+   ]
   }
  ]
 }
