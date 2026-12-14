@@ -8,7 +8,7 @@ Raw format (one line per row, the 9 cells after the Open cell, in board order):
   total-under, ML-away or ML-home. Board order: Bet365, BetMGM, DraftKings, Caesars, FanDuel, HardRock, Fanatics,
   RiversCasino (the board may show Kalshi in this slot; unused), Consensus.
 
-For every game in the raw file it writes GL[game].dk / .fd / .mgm / .fan = {hs, hp, ap, t, op, up, hm, am}
+For every game in the raw file it writes GL[game].dk / .fd / .mgm / .fan / .czr / .b365 / .hr = {hs, hp, ap, t, op, up, hm, am}
 (home spread and prices, total and over/under prices, moneylines; fields a book didn't post are omitted) and sets
 GAMES[game].hs and .total to the board's Consensus spread and total. GL[game].fpi is kept. A book quote that strays
 from consensus (spread > 1.5 pts, total > 2 pts, moneyline implied probability > 0.08) is dropped as stale.
@@ -17,7 +17,7 @@ Games not in the raw file are left unchanged.
 import json, re, subprocess, sys
 
 BOARD = ["Bet365", "BetMGM", "DraftKings", "Caesars", "FanDuel", "HardRock", "Fanatics", "RiversCasino", "Consensus"]
-BOOKS = {"DraftKings": "dk", "FanDuel": "fd", "BetMGM": "mgm", "Fanatics": "fan"}
+BOOKS = {"DraftKings": "dk", "FanDuel": "fd", "BetMGM": "mgm", "Fanatics": "fan", "Caesars": "czr", "Bet365": "b365", "HardRock": "hr"}
 SPREAD_STALE, TOTAL_STALE, ML_STALE = 1.5, 2.0, 0.08
 
 

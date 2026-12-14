@@ -77,10 +77,18 @@ for g in d["games"]:
     sp_txt = f"{sp['side']} {line(sp['line'])} ({price(sp['price'])}, {sp['book']})"
     tb_txt = f"{tb['side']} {num(tb['line'])} ({price(tb['price'])}, {tb['book']})"
     ml_txt = f"{ml['side']} ML ({price(ml['price'])}, {ml['book']})" if ml else "No moneyline posted"
+    def shop(x, kind):
+        w = x.get("worst") or {}
+        if not w or (w.get("book") == x["book"]):
+            return "same number at every book quoted" if len(g.get("books") or []) > 1 else "one book quoted"
+        if kind == "spread":
+            return f"best {x['book']} {line(x['line'])} ({price(x['price'])}) · worst {w['book']} {line(w['line'])} ({price(w['price'])})"
+        if kind == "total":
+            return f"best {x['book']} {num(x['line'])} ({price(x['price'])}) · worst {w['book']} {num(w['line'])} ({price(w['price'])})"
+        return f"best {x['book']} {price(x['price'])} · worst {w['book']} {price(w['price'])}"
     cands = [("Spread", sp_txt, sp), ("Total", tb_txt, tb)]
-    if ml and not ml.get("longshot"):
-        cands.append(("Moneyline", ml_txt, ml))
-    best = max(cands, key=lambda c: c[2]["ev"])
+    best = max(cands, key=lambda c: c[2]["p"])
+    shp = g.get("shop") or {"offmarket": [], "arbs": [], "middles": []}
     rows.append({
         "id": g["id"], "day": g["day"], "kickoff": g["kickoff"],
         "matchup": f"{g['away']} @ {g['home']}", "away": g["away"], "home": g["home"],
@@ -98,21 +106,17 @@ for g in d["games"]:
         "proj_score": f"{g['away']} {g['proj_score'][0]:.1f}, {g['home']} {g['proj_score'][1]:.1f}",
         "model_away": g["model_away"], "model_home": g["model_home"],
         "fair_ml_away": price(g["fair_ml_away"]), "fair_ml_home": price(g["fair_ml_home"]),
-        # spread
-        "spread_pick": sp_txt, "spread_book": sp["book"],
-        "spread_p": sp["p"], "spread_breakeven": sp["breakeven"], "spread_push": sp["push"],
-        "spread_ev": sp["ev"], "spread_grade": sp["grade"],
-        # total
-        "total_pick": tb_txt, "total_book": tb["book"],
-        "total_p": tb["p"], "total_breakeven": tb["breakeven"], "total_push": tb["push"],
-        "total_ev": tb["ev"], "total_grade": tb["grade"],
-        # moneyline
-        "ml_pick": ml_txt, "ml_book": ml["book"] if ml else None,
-        "ml_p": ml["p"] if ml else None, "ml_breakeven": ml["breakeven"] if ml else None,
-        "ml_ev": ml["ev"] if ml else None, "ml_grade": ml["grade"] if ml else "Pass",
-        # best bet in the game
-        "best_market": best[0], "best_pick": best[1], "best_ev": best[2]["ev"], "best_grade": best[2]["grade"],
-        "best_book": best[2]["book"],
+        # picks: what the model expects to happen, at the best number across books
+        "spread_pick": sp_txt, "spread_book": sp["book"], "spread_p": sp["p"], "spread_mkt": sp.get("mkt"), "spread_push": sp["push"],
+        "spread_grade": sp["grade"], "spread_shop": shop(sp, "spread"),
+        "total_pick": tb_txt, "total_book": tb["book"], "total_p": tb["p"], "total_mkt": tb.get("mkt"), "total_push": tb["push"],
+        "total_grade": tb["grade"], "total_shop": shop(tb, "total"),
+        "ml_pick": ml_txt, "ml_book": ml["book"] if ml else None, "ml_p": ml["p"] if ml else None, "ml_mkt": ml.get("mkt") if ml else None,
+        "ml_grade": "Winner" if ml else "—", "ml_shop": shop(ml, "ml") if ml else "—",
+        # the game's most confident spread or total pick
+        "best_market": best[0], "best_pick": best[1], "best_p": best[2]["p"], "best_grade": best[2]["grade"], "best_book": best[2]["book"],
+        "shop_offmarket": " | ".join(shp["offmarket"]) or "—", "shop_arbs": " | ".join(shp["arbs"]) or "—",
+        "shop_middles": " | ".join(shp["middles"]) or "—", "shop_count": len(shp["offmarket"]) + len(shp["arbs"]) + len(shp["middles"]),
         "book_lines": " | ".join(f"{b['book']}: {book_line(g, b)}" for b in g.get("books", [])),
         "books_quoted": len(g.get("books", [])),
         "ratings_line": (("Pick'em" if round(r['margin'], 1) == 0 else f"{g['home']} {line(-round(r['margin'], 1))}" if r['margin'] > 0 else f"{g['away']} {line(round(r['margin'], 1))}") if r else "—"),
@@ -144,5 +148,5 @@ for g in d["games"]:
 json.dump(rows, open("games_rows.json", "w"), indent=1)
 json.dump([{"key": k, "title": v["title"], "url": v["url"]} for k, v in d["source_index"].items()],
           open("sources_rows.json", "w"), indent=1)
-n = sum(r[f"{m}_grade"] != "Pass" for r in rows for m in ("spread", "total", "ml"))
-print(len(rows), "games;", n, "+EV bets graded Slight or better")
+n = sum(r[f"{m}_grade"] in ("Strong lean", "Lean", "Slight") for r in rows for m in ("spread", "total"))
+print(len(rows), "games;", n, "spread/total picks graded Slight or better;", sum(r["shop_count"] for r in rows), "line-shopping flags")

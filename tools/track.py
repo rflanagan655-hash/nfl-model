@@ -141,7 +141,7 @@ def cfb_entries(s):
             if not p:
                 e[mkt] = None
                 continue
-            pk = {"price": price(p["price"]), "book": p["book"], "ev": r.get(f"{key}_ev"), "p": r.get(f"{key}_p")}
+            pk = {"price": price(p["price"]), "book": p["book"], "ev": r.get(f"{key}_ev"), "p": r.get(f"{key}_p"), "grade": r.get(f"{key}_grade")}
             if mkt == "total":
                 pk.update(side=p["team"], line=float(p["line"]))
             elif mkt == "spread":
@@ -149,8 +149,12 @@ def cfb_entries(s):
             else:
                 pk.update(team=p["team"])
             e[mkt] = pk
-            if (r.get(f"{key}_ev") or 0) >= 0.01 and (r.get(f"{key}_grade") or "Pass") != "Pass":  # Pass covers the longshot guard
-                e["bets"].append(mkt)
+            if r.get(f"{key}_ev") is not None:  # older rows (before Dec 14): expected-value picks graded Slight or better
+                if r[f"{key}_ev"] >= 0.01 and (r.get(f"{key}_grade") or "Pass") != "Pass":
+                    e["bets"].append(mkt)
+            elif mkt != "ml" and r.get(f"{key}_grade") in ("Strong lean", "Lean", "Slight"):
+                e["bets"].append(mkt)  # outcome picks: spread and total picks the model gives 52.5%+ to win
+        e["pick_basis"] = "confidence" if r.get("spread_ev") is None else "ev"
         out.append(e)
     return out
 

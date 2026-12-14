@@ -58,3 +58,12 @@ Week 18 = national championship (Jan 25). Set `"neutral": true` on neutral-site 
 semifinal and the title game): `model.py` then applies no home-field adjustment and uses 0 home field in the ratings
 projection. When a game isn't on the VegasInsider board yet, its DraftKings line from a dated, book-attributed report
 goes into `books` with -110 spread/total prices until the board lists it.
+
+## Picks and line shopping (since Dec 14, 2026)
+
+The model no longer ranks bets by expected value. `model.py` picks what the projection says will happen: the spread side the
+projected margin favors against DraftKings' line, Over/Under by the projected total, and the projected winner. Each pick is
+shopped across the books for the best number (best line first, then best price); its confidence is the model's chance it wins
+there, graded Strong lean 60%+, Lean 55%+, Slight 52.5%+, otherwise Toss-up (winner picks are shown, not graded as leans).
+`discrepancies()` lists arbitrage, middles and off-market books per game; `prepare.py` writes them as `shop_arbs`,
+`shop_middles` and `shop_offmarket`. The tracker logs spread and total picks graded Slight or better.

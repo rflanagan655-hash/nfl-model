@@ -39,14 +39,15 @@ Method (points from the home team's view; negative spread = home favored):
   7. Probabilities: final margin ~ Normal(projected margin, sd 14); total ~ Normal(projected total, sd 13).
      Whole-number lines get a push probability (the +/-0.5 band around the number).
      Moneyline win probability = vig-free market probability shifted by the model's margin change.
-  8. Expected value per $1 risked at the posted price:
-        EV = P(win) * profit_per_$1 - P(loss)      (a push returns the stake)
-     Every side of every market is priced at every book quoted (DraftKings, FanDuel, BetMGM,
-     Fanatics); each book is priced on its own line and price. The best EV across books and
-     sides in each market is the candidate, and the book offering it is recorded.
-     Grades: EV >= +5% Strong lean, >= +3% Lean, >= +1% Slight, otherwise Pass (no bet).
-     Longshot guard: a moneyline longer than +400 is graded Pass and can't be the game's best bet unless its
-     EV is at least +10%, because small errors in a longshot's win probability swing its EV the most.
+  8. Picks (what the model expects to happen, not expected value): the spread pick is the side the projected margin
+     favors against DraftKings' line, the total pick is Over/Under by the projected total, and the moneyline pick is the
+     projected winner. Each pick is shopped across DraftKings, FanDuel, BetMGM and Fanatics for the best number (best
+     line first, then best price), and its confidence is the model's probability that it wins at that number.
+     Grades by confidence: 60%+ Strong lean, 55%+ Lean, 52.5%+ Slight, otherwise Toss-up. Moneyline picks are shown
+     as the projected winner; only spread and total picks are graded as leans.
+  9. Line shopping (discrepancies()): books whose line is 1+ point off the median or whose no-vig price is 3+ points of
+     win chance off the others ("off-market"), arbitrage (best prices on both sides lock a profit) and middles
+     (lines far enough apart that both sides can win).
 """
 import json, os, sys
 from statistics import NormalDist
@@ -97,6 +98,141 @@ def prob_to_american(p):
 
 def grade(ev):
     return "Strong lean" if ev >= EV_STRONG else "Lean" if ev >= EV_LEAN else "Slight" if ev >= EV_SLIGHT else "Pass"
+
+
+CONF_STRONG, CONF_LEAN, CONF_SLIGHT = 0.60, 0.55, 0.525
+OFF_LINE, OFF_PROB = 1.0, 0.03   # a book is "off-market" when its line is 1+ pt from the median, or its no-vig price 3+ pts away
+
+
+def conf_grade(p):
+    """Grades by how likely the model thinks the pick is to win (not by price)."""
+    return "Strong lean" if p >= CONF_STRONG else "Lean" if p >= CONF_LEAN else "Slight" if p >= CONF_SLIGHT else "Toss-up"
+
+
+def best_number(cands, line_key):
+    """The best number for a pick: best line first (line_key larger = better), then the best price."""
+    if not cands:
+        return None
+    return dict(max(cands, key=lambda c: (line_key(c), profit_per_dollar(c["price"]))))
+
+
+def novig_pair(pa, pb):
+    a, b = american_to_prob(pa), american_to_prob(pb)
+    return a / (a + b)
+
+
+def book_novig(x, cands):
+    """The picked book's own no-vig probability for the pick side (its two prices with the margin removed)."""
+    for c in cands:
+        if c["book"] != x["book"] or c["side"] == x["side"]:
+            continue
+        if x["side"] in ("Over", "Under"):
+            if c["line"] != x["line"]:
+                continue
+        elif "line" in x and c["line"] != -x["line"]:
+            continue
+        return novig_pair(x["price"], c["price"])
+    return None
+
+
+def _median(v):
+    v = sorted(v)
+    n = len(v)
+    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def _fmt_line(x):
+    if x == 0:
+        return "PK"
+    t = f"{x:+.1f}"
+    return t[:-2] if t.endswith(".0") else t
+
+
+def _fmt_px(x):
+    return f"+{x}" if x > 0 else str(x)
+
+
+def _arb(pa, pb):
+    """Stakes on each side for a $100 total that return the same either way, and the locked profit (None if no arb)."""
+    da, db = 1 + profit_per_dollar(pa), 1 + profit_per_dollar(pb)
+    inv = 1 / da + 1 / db
+    if inv >= 1:
+        return None
+    sa = 100 / da / inv
+    return round(sa, 2), round(100 - sa, 2), round(100 / inv - 100, 2)
+
+
+def discrepancies(g, quotes):
+    """Cross-book discrepancies for one game: off-market books, arbitrage, and middles."""
+    off, arbs, mids = [], [], []
+    H, A = g["home"], g["away"]
+    sp = {b: q for b, q in quotes.items() if q.get("spread_home") is not None}
+    tt = {b: q for b, q in quotes.items() if q.get("total") is not None}
+    mlq = {b: q for b, q in quotes.items() if q.get("ml_home") is not None and q.get("ml_away") is not None}
+    if len(sp) >= 2:
+        med = _median([q["spread_home"] for q in sp.values()])
+        for b, q in sp.items():
+            if abs(q["spread_home"] - med) >= OFF_LINE:
+                better = H if q["spread_home"] > med else A
+                bl = q["spread_home"] if better == H else -q["spread_home"]
+                px = q["px_spread_home"] if better == H else q["px_spread_away"]
+                off.append(f"{b} has {better} {_fmt_line(bl)} ({_fmt_px(px)}) vs a market of {better} {_fmt_line(med if better == H else -med)}: the extra points are on {better}")
+        hb = max(sp.items(), key=lambda kv: (kv[1]["spread_home"], profit_per_dollar(kv[1]["px_spread_home"])))
+        ab = max(sp.items(), key=lambda kv: (-kv[1]["spread_home"], profit_per_dollar(kv[1]["px_spread_away"])))
+        hl, al = hb[1]["spread_home"], -ab[1]["spread_home"]
+        ks = [k for k in range(int(-al) - 2, int(hl) + 3) if -al < k < hl]  # integer margins (away minus home) where both win
+        if hl + al > 0 and ks:
+            if min(ks) > 0:
+                when = f"{A} wins by {ks[0]}" + (f" to {ks[-1]}" if len(ks) > 1 else "")
+            elif max(ks) < 0:
+                when = f"{H} wins by {-ks[-1]}" + (f" to {-ks[0]}" if len(ks) > 1 else "")
+            else:
+                when = "the margin lands within " + ", ".join(f"{A} by {k}" if k > 0 else f"{H} by {-k}" if k < 0 else "a tie" for k in ks)
+            mids.append(f"Spread middle: {H} {_fmt_line(hl)} ({_fmt_px(hb[1]['px_spread_home'])}, {hb[0]}) and {A} {_fmt_line(al)} ({_fmt_px(ab[1]['px_spread_away'])}, {ab[0]}) both win if {when}; otherwise one wins and one loses")
+        elif hl + al == 0:
+            r = _arb(hb[1]["px_spread_home"], ab[1]["px_spread_away"])
+            if r:
+                arbs.append(f"Spread arbitrage: {H} {_fmt_line(hl)} {_fmt_px(hb[1]['px_spread_home'])} at {hb[0]} (${r[0]}) + {A} {_fmt_line(al)} {_fmt_px(ab[1]['px_spread_away'])} at {ab[0]} (${r[1]}) locks +${r[2]} per $100")
+        # same-line price outliers
+        for b, q in sp.items():
+            peers = [novig_pair(o["px_spread_home"], o["px_spread_away"]) for c, o in sp.items() if c != b and o["spread_home"] == q["spread_home"]]
+            if peers:
+                mine = novig_pair(q["px_spread_home"], q["px_spread_away"])
+                d = mine - _median(peers)
+                if abs(d) >= OFF_PROB:
+                    t = A if d > 0 else H
+                    px = q["px_spread_away"] if t == A else q["px_spread_home"]
+                    off.append(f"{b} prices {t} {_fmt_line(-q['spread_home'] if t == A else q['spread_home'])} at {_fmt_px(px)}, {abs(d) * 100:.0f} pts of win chance cheaper than the other books at that line")
+    if len(tt) >= 2:
+        med = _median([q["total"] for q in tt.values()])
+        for b, q in tt.items():
+            if abs(q["total"] - med) >= OFF_LINE:
+                side = "Under" if q["total"] > med else "Over"
+                off.append(f"{b} total {q['total']:g} vs a market of {med:g}: {side} {q['total']:g} ({_fmt_px(q['px_under'] if side == 'Under' else q['px_over'])}) is the better number there")
+        ob = max(tt.items(), key=lambda kv: (-kv[1]["total"], profit_per_dollar(kv[1]["px_over"])))
+        ub = max(tt.items(), key=lambda kv: (kv[1]["total"], profit_per_dollar(kv[1]["px_under"])))
+        lo, hi = ob[1]["total"], ub[1]["total"]
+        ts = [t for t in range(int(lo), int(hi) + 2) if lo < t < hi]
+        if hi > lo and ts:
+            mids.append(f"Total middle: Over {lo:g} ({_fmt_px(ob[1]['px_over'])}, {ob[0]}) and Under {hi:g} ({_fmt_px(ub[1]['px_under'])}, {ub[0]}) both win on a final total of {ts[0]}" + (f" to {ts[-1]}" if len(ts) > 1 else "") + "; otherwise one wins and one loses")
+        elif hi == lo:
+            r = _arb(ob[1]["px_over"], ub[1]["px_under"])
+            if r:
+                arbs.append(f"Total arbitrage: Over {lo:g} {_fmt_px(ob[1]['px_over'])} at {ob[0]} (${r[0]}) + Under {hi:g} {_fmt_px(ub[1]['px_under'])} at {ub[0]} (${r[1]}) locks +${r[2]} per $100")
+    if len(mlq) >= 2:
+        fair = {b: devig_power(american_to_prob(q["ml_home"]), american_to_prob(q["ml_away"])) for b, q in mlq.items()}
+        med = _median(list(fair.values()))
+        for b, q in mlq.items():
+            d = fair[b] - med
+            if abs(d) >= OFF_PROB:
+                t = A if d > 0 else H
+                off.append(f"{b} moneyline {t} {_fmt_px(q['ml_away'] if t == A else q['ml_home'])}: {abs(d) * 100:.0f} pts of win chance longer than the other books")
+        hb = max(mlq.items(), key=lambda kv: profit_per_dollar(kv[1]["ml_home"]))
+        ab = max(mlq.items(), key=lambda kv: profit_per_dollar(kv[1]["ml_away"]))
+        r = _arb(hb[1]["ml_home"], ab[1]["ml_away"])
+        if r:
+            arbs.append(f"Moneyline arbitrage: {H} {_fmt_px(hb[1]['ml_home'])} at {hb[0]} (${r[0]}) + {A} {_fmt_px(ab[1]['ml_away'])} at {ab[0]} (${r[1]}) locks +${r[2]} per $100")
+    return {"offmarket": off, "arbs": arbs, "middles": mids}
 
 
 def over_probs(threshold, mean, sd):
@@ -252,20 +388,21 @@ def run(data, R=None):
                 ml_c.append(dict(side=g["away"], price=q["ml_away"], p=1 - model_home, ev=ema, book=b))
                 row.update(ml_home=q["ml_home"], ml_away=q["ml_away"], ev_ml_home=emh, ev_ml_away=ema)
             book_rows.append(row)
-        # ties go to the earlier book in the list (DraftKings first)
-        best = lambda c: max(c, key=lambda x: x["ev"]) if c else None
-        sp, tt, ml = best(sp_c), best(tt_c), best(ml_c)
-        ev_home = max((c["ev"] for c in sp_c if c["side"] == g["home"]), default=None)
-        ev_away = max((c["ev"] for c in sp_c if c["side"] == g["away"]), default=None)
-        ev_over = max((c["ev"] for c in tt_c if c["side"] == "Over"), default=None)
-        ev_under = max((c["ev"] for c in tt_c if c["side"] == "Under"), default=None)
-        for x in (sp, tt, ml):
+        # OUTCOME PICKS: the side the projection says will happen, at the book with the best number for it
+        side_sp = g["home"] if proj_margin >= -s else g["away"]
+        side_tt = "Over" if proj_total >= tot else "Under"
+        side_ml = g["home"] if model_home >= 0.5 else g["away"]
+        sp = best_number([c for c in sp_c if c["side"] == side_sp], lambda c: c["line"])
+        tt = best_number([c for c in tt_c if c["side"] == side_tt], lambda c: -c["line"] if side_tt == "Over" else c["line"])
+        ml = best_number([c for c in ml_c if c["side"] == side_ml], lambda c: 0) if has_ml else None
+        for x, cands, key in ((sp, sp_c, None), (tt, tt_c, None), (ml, ml_c, None)):
             if x:
-                x["breakeven"] = american_to_prob(x["price"])
-                x.pop("push", None) if x is ml else None
-        if not has_ml:
-            ml = None
-
+                same = [c for c in cands if c["side"] == x["side"]]
+                worst = min(same, key=lambda c: (c.get("line", 0) * (-1 if x["side"] == "Over" else 1), profit_per_dollar(c["price"])))
+                x["worst"] = {k: worst[k] for k in ("line", "price", "book") if k in worst}
+                x["mkt"] = book_novig(x, cands)
+                x["grade"] = conf_grade(x["p"])
+        shop = discrepancies(g, quotes)
         r4 = lambda x: None if x is None else round(x, 4)
         out.append({
             **{k: g[k] for k in ("id", "day", "kickoff", "away", "home")},
@@ -292,14 +429,11 @@ def run(data, R=None):
             "proj_score": [round(proj_total / 2 - proj_margin / 2, 1), round(proj_total / 2 + proj_margin / 2, 1)],
             "model_home": r4(model_home), "model_away": r4(1 - model_home),
             "fair_ml_home": prob_to_american(model_home), "fair_ml_away": prob_to_american(1 - model_home),
-            "spread": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in sp.items()}, "grade": grade(sp["ev"]),
-                        "ev_home": r4(ev_home), "ev_away": r4(ev_away)},
-            "total_bet": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in tt.items()}, "grade": grade(tt["ev"]),
-                           "ev_over": r4(ev_over), "ev_under": r4(ev_under)},
-            "ml": None if ml is None else {**{k: (r4(v) if isinstance(v, float) else v) for k, v in ml.items()},
-                                          "grade": "Pass" if longshot_capped(ml["price"], ml["ev"]) else grade(ml["ev"]),
-                                          "longshot": longshot_capped(ml["price"], ml["ev"])},
-            "books": [{k: (r4(v) if isinstance(v, float) and k.startswith("ev") else v) for k, v in br.items()} for br in book_rows],
+            "spread": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in sp.items() if k != "ev"}},
+            "total_bet": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in tt.items() if k != "ev"}},
+            "ml": None if ml is None else {**{k: (r4(v) if isinstance(v, float) else v) for k, v in ml.items() if k != "ev"}},
+            "shop": shop,
+            "books": [{k: v for k, v in br.items() if not k.startswith("ev")} for br in book_rows],
             "injuries": g["injuries"], "trend_note": g["trend_note"],
             "ats_away": g.get("ats_away"), "ats_home": g.get("ats_home"), "sources": g["sources"],
         })
@@ -321,6 +455,7 @@ if __name__ == "__main__":
                "ratings_as_of": R["as_of"] if R else None}, open(dst, "w"), indent=1)
     for r in res:
         sp, t, m = r["spread"], r["total_bet"], r["ml"]
-        print(f"{r['away'][:14]:>14} @ {r['home'][:14]:<14} | {sp['side'][:12]} {sp['line']:+} {sp['price']} {sp['book'][:4]} EV {sp['ev']:+.1%} {sp['grade']:<11}"
-              f"| {t['side']} {t['line']} {t['price']} {t['book'][:4]} EV {t['ev']:+.1%} {t['grade']:<11}"
-              + (f"| ML {m['side'][:12]} {m['price']} {m['book'][:4]} EV {m['ev']:+.1%} {m['grade']}" if m else "| ML n/a"))
+        print(f"{r['away'][:14]:>14} @ {r['home'][:14]:<14} | {sp['side'][:12]} {sp['line']:+} {sp['price']} {sp['book'][:4]} {sp['p']:.0%} {sp['grade']:<11}"
+              f"| {t['side']} {t['line']} {t['price']} {t['book'][:4]} {t['p']:.0%} {t['grade']:<11}"
+              + (f"| ML {m['side'][:12]} {m['price']} {m['book'][:4]} {m['p']:.0%}" if m else "| ML n/a")
+              + f" | shop: {len(r['shop']['offmarket'])} off, {len(r['shop']['arbs'])} arb, {len(r['shop']['middles'])} mid")
