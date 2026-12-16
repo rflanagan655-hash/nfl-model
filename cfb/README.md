@@ -67,3 +67,9 @@ shopped across the books for the best number (best line first, then best price);
 there, graded Strong lean 60%+, Lean 55%+, Slight 52.5%+, otherwise Toss-up (winner picks are shown, not graded as leans).
 `discrepancies()` lists arbitrage, middles and off-market books per game; `prepare.py` writes them as `shop_arbs`,
 `shop_middles` and `shop_offmarket`. The tracker logs spread and total picks graded Slight or better.
+
+## Overround (profit margin)
+
+`prepare.py` adds each book's hold per market (`hold_lines`: spread / total / moneyline, implied probability of both sides
+minus 100%), the lowest-hold book (`hold_best`) and the fair no-vig moneyline from the market (`fair_mkt_away`/`fair_mkt_home`).
+Middles are listed only when both sides win about 5%+ of the time (`MID_MIN`), using rough shares of games decided by each margin.

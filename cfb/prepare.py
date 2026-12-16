@@ -37,6 +37,12 @@ def book_line(g, b):
     return " · ".join(parts)
 
 
+def prob_to_am(p):
+    if p is None or p <= 0 or p >= 1:
+        return None
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
 def ats(r):
     if isinstance(r, str):
         return r
@@ -89,6 +95,19 @@ for g in d["games"]:
     cands = [("Spread", sp_txt, sp), ("Total", tb_txt, tb)]
     best = max(cands, key=lambda c: c[2]["p"])
     shp = g.get("shop") or {"offmarket": [], "arbs": [], "middles": []}
+    # profit margin (overround): each book's hold by market = implied probabilities of both sides minus 100%
+    def imp(x):
+        return None if x is None else (100 / (x + 100) if x > 0 else -x / (-x + 100))
+    def hold(a, b):
+        return None if a is None or b is None else imp(a) + imp(b) - 1
+    hrows = []
+    for b in g.get("books", []):
+        hs, ht, hm = hold(b.get("px_spread_home"), b.get("px_spread_away")), hold(b.get("px_over"), b.get("px_under")), hold(b.get("ml_home"), b.get("ml_away"))
+        vals = [v for v in (hs, ht, hm) if v is not None]
+        if vals:
+            hrows.append((b["book"], hs, ht, hm, sum(vals) / len(vals)))
+    hp = lambda v: "–" if v is None else f"{v * 100:.1f}%"
+    lowest = min(hrows, key=lambda r: r[4]) if hrows else None
     rows.append({
         "id": g["id"], "day": g["day"], "kickoff": g["kickoff"],
         "matchup": f"{g['away']} @ {g['home']}", "away": g["away"], "home": g["home"],
@@ -117,6 +136,9 @@ for g in d["games"]:
         "best_market": best[0], "best_pick": best[1], "best_p": best[2]["p"], "best_grade": best[2]["grade"], "best_book": best[2]["book"],
         "shop_offmarket": " | ".join(shp["offmarket"]) or "—", "shop_arbs": " | ".join(shp["arbs"]) or "—",
         "shop_middles": " | ".join(shp["middles"]) or "—", "shop_count": len(shp["offmarket"]) + len(shp["arbs"]) + len(shp["middles"]),
+        "hold_lines": " | ".join(f"{r[0]} {hp(r[1])} / {hp(r[2])} / {hp(r[3])}" for r in hrows),
+        "hold_best": f"{lowest[0]} ({hp(lowest[4])} avg)" if lowest else "—",
+        "fair_mkt_home": price(prob_to_am(g["implied_home"])), "fair_mkt_away": price(prob_to_am(g["implied_away"])),
         "book_lines": " | ".join(f"{b['book']}: {book_line(g, b)}" for b in g.get("books", [])),
         "books_quoted": len(g.get("books", [])),
         "ratings_line": (("Pick'em" if round(r['margin'], 1) == 0 else f"{g['home']} {line(-round(r['margin'], 1))}" if r['margin'] > 0 else f"{g['away']} {line(round(r['margin'], 1))}") if r else "—"),

@@ -101,7 +101,9 @@ def grade(ev):
 
 
 CONF_STRONG, CONF_LEAN, CONF_SLIGHT = 0.60, 0.55, 0.525
-OFF_LINE, OFF_PROB = 1.0, 0.03   # a book is "off-market" when its line is 1+ pt from the median, or its no-vig price 3+ pts away
+OFF_LINE, OFF_PROB = 1.0, 0.03
+MID_MIN = 0.05   # list a middle only when both sides win about 5%+ of the time (roughly the combined vig)
+CFB_MARGIN_P = {0: 0.005, 1: 0.03, 2: 0.025, 3: 0.06, 4: 0.03, 5: 0.025, 6: 0.03, 7: 0.045, 8: 0.025, 10: 0.035, 14: 0.03}  # rough share of games decided by exactly n   # a book is "off-market" when its line is 1+ pt from the median, or its no-vig price 3+ pts away
 
 
 def conf_grade(p):
@@ -181,14 +183,15 @@ def discrepancies(g, quotes):
         ab = max(sp.items(), key=lambda kv: (-kv[1]["spread_home"], profit_per_dollar(kv[1]["px_spread_away"])))
         hl, al = hb[1]["spread_home"], -ab[1]["spread_home"]
         ks = [k for k in range(int(-al) - 2, int(hl) + 3) if -al < k < hl]  # integer margins (away minus home) where both win
-        if hl + al > 0 and ks:
+        p_mid = sum(CFB_MARGIN_P.get(abs(k), 0.012) for k in ks)
+        if hl + al > 0 and ks and p_mid >= MID_MIN:
             if min(ks) > 0:
                 when = f"{A} wins by {ks[0]}" + (f" to {ks[-1]}" if len(ks) > 1 else "")
             elif max(ks) < 0:
                 when = f"{H} wins by {-ks[-1]}" + (f" to {-ks[0]}" if len(ks) > 1 else "")
             else:
                 when = "the margin lands within " + ", ".join(f"{A} by {k}" if k > 0 else f"{H} by {-k}" if k < 0 else "a tie" for k in ks)
-            mids.append(f"Spread middle: {H} {_fmt_line(hl)} ({_fmt_px(hb[1]['px_spread_home'])}, {hb[0]}) and {A} {_fmt_line(al)} ({_fmt_px(ab[1]['px_spread_away'])}, {ab[0]}) both win if {when}; otherwise one wins and one loses")
+            mids.append(f"Spread middle: {H} {_fmt_line(hl)} ({_fmt_px(hb[1]['px_spread_home'])}, {hb[0]}) and {A} {_fmt_line(al)} ({_fmt_px(ab[1]['px_spread_away'])}, {ab[0]}) both win if {when} (~{p_mid:.0%} chance); otherwise one wins and one loses")
         elif hl + al == 0:
             r = _arb(hb[1]["px_spread_home"], ab[1]["px_spread_away"])
             if r:
@@ -213,8 +216,8 @@ def discrepancies(g, quotes):
         ub = max(tt.items(), key=lambda kv: (kv[1]["total"], profit_per_dollar(kv[1]["px_under"])))
         lo, hi = ob[1]["total"], ub[1]["total"]
         ts = [t for t in range(int(lo), int(hi) + 2) if lo < t < hi]
-        if hi > lo and ts:
-            mids.append(f"Total middle: Over {lo:g} ({_fmt_px(ob[1]['px_over'])}, {ob[0]}) and Under {hi:g} ({_fmt_px(ub[1]['px_under'])}, {ub[0]}) both win on a final total of {ts[0]}" + (f" to {ts[-1]}" if len(ts) > 1 else "") + "; otherwise one wins and one loses")
+        if hi > lo and ts and 0.02 * len(ts) >= MID_MIN:
+            mids.append(f"Total middle: Over {lo:g} ({_fmt_px(ob[1]['px_over'])}, {ob[0]}) and Under {hi:g} ({_fmt_px(ub[1]['px_under'])}, {ub[0]}) both win on a final total of {ts[0]}" + (f" to {ts[-1]}" if len(ts) > 1 else "") + f" (~{0.02 * len(ts):.0%} chance); otherwise one wins and one loses")
         elif hi == lo:
             r = _arb(ob[1]["px_over"], ub[1]["px_under"])
             if r:
