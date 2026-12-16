@@ -166,6 +166,22 @@ for g in d["games"]:
         "ats_away": ats(g["ats_away"]), "ats_home": ats(g["ats_home"]),
         "sources": "; ".join(d["source_index"][k]["title"] for k in g["sources"]),
         "book": d.get("book", "DraftKings"), "prior_book": "DraftKings", "as_of": d["as_of"],
+        # oddsmaker frameworks: power rating + rest/travel, line movement, drive-level simulation, structured book quotes
+        "spread_home": s, "proj_margin": round(-ps, 2), "neutral": g.get("neutral", False), "site": g.get("site"),
+        "oddsmaker_line": (lambda pm: "Pick'em" if round(pm, 1) == 0 else f"{g['home']} {line(-round(pm, 1))}" if pm > 0 else f"{g['away']} {line(round(pm, 1))}")(g.get("power_margin", 0) or 0),
+        "power_margin": g.get("power_margin"), "rating_only_margin": g.get("rating_only_margin"),
+        "adj_rest": (g.get("sit") or {}).get("rest"), "adj_travel": (g.get("sit") or {}).get("travel"),
+        "rest_note": (lambda S: f"{S['rest_away']} / {S['rest_home']} days rest" if S.get("rest_away") is not None else "rest not loaded")(g.get("sit") or {}),
+        "travel_note": (lambda S: (f"{g['away']} travels {round(S['miles_away'], -1):,.0f} mi" + (f", {S['tz_away']} time zone{'s' if S['tz_away'] > 1 else ''}" if S['tz_away'] else "")
+                                   + (f"; {g['home']} {round(S['miles_home'], -1):,.0f} mi" if S['miles_home'] else "")) if S.get("miles_away") is not None else "no travel data")(g.get("sit") or {}),
+        "adj_move": (g.get("move") or {}).get("adj"), "line_open": (g.get("move") or {}).get("open"), "line_mv": (g.get("move") or {}).get("mv"),
+        "line_hist": " · ".join(f"{dd} {line(v)}" for dd, v in (g.get("move") or {}).get("hist", [])),
+        "steam": " | ".join((g.get("move") or {}).get("steam", [])) or "—",
+        "sim_p3": (g.get("sim") or {}).get("p3"), "sim_p7": (g.get("sim") or {}).get("p7"), "sim_home": (g.get("sim") or {}).get("home_win"),
+        "sim_sd": (g.get("sim") or {}).get("sd_margin"),
+        "bq": {b: {k2: q.get(k1) for k1, k2 in (("spread_home", "hs"), ("px_spread_home", "hp"), ("px_spread_away", "ap"), ("total", "t"),
+                                                ("px_over", "op"), ("px_under", "up"), ("ml_home", "hm"), ("ml_away", "am"))}
+               for b, q in (g.get("quotes") or {}).items()},
     })
 json.dump(rows, open("games_rows.json", "w"), indent=1)
 json.dump([{"key": k, "title": v["title"], "url": v["url"]} for k, v in d["source_index"].items()],

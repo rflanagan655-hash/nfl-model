@@ -73,3 +73,18 @@ there, graded Strong lean 60%+, Lean 55%+, Slight 52.5%+, otherwise Toss-up (win
 `prepare.py` adds each book's hold per market (`hold_lines`: spread / total / moneyline, implied probability of both sides
 minus 100%), the lowest-hold book (`hold_best`) and the fair no-vig moneyline from the market (`fair_mkt_away`/`fair_mkt_home`).
 Middles are listed only when both sides win about 5%+ of the time (`MID_MIN`), using rough shares of games decided by each margin.
+
+## Pricing engine (same frameworks as the NFL page, since Dec 16)
+
+- **Simulation**: `sim_game()` in model.py runs 20,000 drive-level games per matchup (~13 possessions a side, TDs with a 97% PAT,
+  field goals, college overtime) around the projected margin and total. Cover, over and push chances are counted at each book's
+  line, so key numbers (3, 7) come out of the simulation; pick sides are chosen by the simulation at the consensus number.
+- **Oddsmaker line**: the ratings-only (SP+) margin plus rest (0.25 pt/day, no credit past 10 days) and travel (0.15 pt per
+  1,000 miles and 0.2 pt per time zone, campus to stadium), each capped at ±1.5; the model moves 15% of the way toward it.
+  Coordinates live in `sites.json` (teams, plus neutral venues that a game names with `"site"`); each game carries
+  `last_game_away` / `last_game_home` (ISO dates). Missing data = no adjustment.
+- **Line movement**: `line_hist` (list of {d, s, t, src}, first entry = open) gives the open → now move; 0.15 pt per point,
+  capped at 1, and steam events (1+ pt, or across 3 or 7).
+- **Structured quotes**: rows carry `bq` (each book's spread/total/moneyline) so the page's Line shopping de-vig table, book-skew
+  table, operator table and the Same-game parlay pricer include college games.
+- Finished games drop off the page once the tracker has their final; Army–Navy's input is archived in weeks/week15_navy-army.json.

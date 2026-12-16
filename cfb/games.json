@@ -7,7 +7,7 @@
   "BetMGM",
   "Fanatics"
  ],
- "notes": "Inputs for the Week 15 model: Army-Navy (Sat Dec 12, MetLife Stadium, neutral; played) and the College Football Playoff first round (Dec 18-19, at the higher seeds' stadiums). CFP prices (Dec 16 refresh): DraftKings, FanDuel, BetMGM and Fanatics from Covers' per-book odds pages (Dec 15). The VegasInsider board now lists the games but its cells date from about Dec 9-11, before the Castellanos ruling, so they aren't used. DraftKings' Boise State-Texas and Texas Tech-Miami prices come from VegasInsider's Dec 16 line-movement pages. Injuries: on-record reporting only. Weather: NOAA NWS.",
+ "notes": "Inputs for the Week 15 model: Army-Navy (Sat Dec 12, MetLife Stadium, neutral; played) and the College Football Playoff first round (Dec 18-19, at the higher seeds' stadiums). CFP prices (Dec 16 refresh): DraftKings, FanDuel, BetMGM and Fanatics from Covers' per-book odds pages (Dec 15). The VegasInsider board now lists the games but its cells date from about Dec 9-11, before the Castellanos ruling, so they aren't used. DraftKings' Boise State-Texas and Texas Tech-Miami prices come from VegasInsider's Dec 16 line-movement pages. Injuries: on-record reporting only. Weather: NOAA NWS. Army-Navy (Dec 12, Army 27-24) removed from the slate after it was graded; its input is archived in weeks/week15_navy-army.json. last_game_*: each team's previous game (conference title games Dec 4-5 for Indiana, Texas, Texas Tech, Boise State, Miami; others' regular seasons ended Nov 28). line_hist: dated consensus home spread/total; the first entry is the open.",
  "source_index": {
   "vi_board": {
    "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) \u2014 VegasInsider NCAAF odds board",
@@ -157,85 +157,6 @@
  "games": [
   {
    "dome": false,
-   "altitude": false,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "px_spread_home": -105,
-   "px_spread_away": -115,
-   "px_over": -102,
-   "px_under": -118,
-   "id": "navy-army",
-   "vi_code": "NAVY@ARMY",
-   "day": "Sat",
-   "kickoff": "Sat 12/12 3:00 PM",
-   "away": "Navy",
-   "home": "Army",
-   "neutral": true,
-   "spread_home": 1.5,
-   "total": 37.5,
-   "ml_away": -122,
-   "ml_home": 102,
-   "venue_hfa": 0.0,
-   "temp": 50,
-   "wind": 0,
-   "gust": 0,
-   "rain": 0,
-   "injuries": "Army-Navy at MetLife Stadium, East Rutherford, N.J. (neutral; Army is the designated home team). No 2026 injury or quarterback news from an established outlet was found by Dec 8; both teams' regular seasons ended Nov 28. NWS (Dec 8): Saturday sunny, high near 50; no wind or rain chance given for the period.",
-   "ats_away": "4-6",
-   "ats_home": "3-6-1",
-   "trend_note": "ATS from VegasInsider's Week 15 matchups page (Navy 4-6, Army 3-6-1). The line opened Navy -2.5 and has gone back and forth (Army was briefly -1.5).",
-   "sources": [
-    "vi_board",
-    "vi_an",
-    "vi_matchups",
-    "cfbtrack_an",
-    "nws_metlife"
-   ],
-   "books": {
-    "DraftKings": {
-     "spread_home": 1.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
-     "total": 37.5,
-     "px_over": -102,
-     "px_under": -118,
-     "ml_away": -122,
-     "ml_home": 102
-    },
-    "FanDuel": {
-     "spread_home": 2.5,
-     "px_spread_home": -116,
-     "px_spread_away": -104,
-     "total": 37.5,
-     "px_over": -106,
-     "px_under": -114,
-     "ml_away": -125,
-     "ml_home": 104
-    },
-    "BetMGM": {
-     "spread_home": 2.0,
-     "px_spread_home": -110,
-     "px_spread_away": -108,
-     "total": 37.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": -125,
-     "ml_home": 105
-    },
-    "Fanatics": {
-     "spread_home": 1.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 37.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": -120,
-     "ml_home": 100
-    }
-   }
-  },
-  {
-   "dome": false,
    "altitude": true,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
@@ -313,7 +234,23 @@
     "247_indbyu",
     "hoosier_avail"
    ],
-   "vi_code": "IND@BYU"
+   "vi_code": "IND@BYU",
+   "last_game_away": "2026-12-05",
+   "last_game_home": "2026-11-28",
+   "line_hist": [
+    {
+     "d": "Dec 7",
+     "s": 2.5,
+     "t": null,
+     "src": "AP bracket story (opening CFP lines)"
+    },
+    {
+     "d": "Dec 16",
+     "s": -1.5,
+     "t": 44.5,
+     "src": "VegasInsider board"
+    }
+   ]
   },
   {
    "dome": false,
@@ -398,7 +335,23 @@
     "hawkeyes_wallace",
     "nws_knox"
    ],
-   "vi_code": "IOWA@TENN"
+   "vi_code": "IOWA@TENN",
+   "last_game_away": "2026-11-28",
+   "last_game_home": "2026-11-28",
+   "line_hist": [
+    {
+     "d": "Dec 7",
+     "s": -6.0,
+     "t": null,
+     "src": "AP bracket story (opening CFP lines)"
+    },
+    {
+     "d": "Dec 16",
+     "s": -4.5,
+     "t": 36.5,
+     "src": "VegasInsider board"
+    }
+   ]
   },
   {
    "dome": false,
@@ -481,7 +434,23 @@
     "si_texas",
     "nws_austin"
    ],
-   "vi_code": "BSU@TEX"
+   "vi_code": "BSU@TEX",
+   "last_game_away": "2026-12-05",
+   "last_game_home": "2026-12-05",
+   "line_hist": [
+    {
+     "d": "Dec 7",
+     "s": -21.0,
+     "t": null,
+     "src": "AP bracket story (opening CFP lines)"
+    },
+    {
+     "d": "Dec 16",
+     "s": -18.5,
+     "t": 51.5,
+     "src": "VegasInsider board"
+    }
+   ]
   },
   {
    "dome": false,
@@ -564,7 +533,23 @@
     "si_miami",
     "herald_miami"
    ],
-   "vi_code": "TTU@MIA"
+   "vi_code": "TTU@MIA",
+   "last_game_away": "2026-12-04",
+   "last_game_home": "2026-12-05",
+   "line_hist": [
+    {
+     "d": "Dec 7",
+     "s": -6.5,
+     "t": null,
+     "src": "AP bracket story (opening CFP lines)"
+    },
+    {
+     "d": "Dec 16",
+     "s": -7.5,
+     "t": 62.5,
+     "src": "VegasInsider board"
+    }
+   ]
   }
  ]
 }

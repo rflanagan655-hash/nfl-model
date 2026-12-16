@@ -36,8 +36,10 @@ Method (points from the home team's view; negative spread = home favored):
                    (about 0.37 pts per play, half weight)
      The market stays the anchor: the final projection moves 15% of the way from the market-based
      projection toward the ratings projection (RATINGS_WEIGHT). Ratings don't see this week's injuries.
-  7. Probabilities: final margin ~ Normal(projected margin, sd 14); total ~ Normal(projected total, sd 13).
-     Whole-number lines get a push probability (the +/-0.5 band around the number).
+  7. Probabilities: a 20,000-game drive-level simulation (sim_game: ~13 possessions a side, TDs with a 97% PAT, field goals,
+     game-to-game noise, college overtime) around the projected margin and total; cover/over/push chances are counted at each
+     book's own line, so key numbers (3, 7) and pushes come out of the simulation. Situational (rest, travel from sites.json)
+     adjusts the power rating (oddsmaker line) before the 15% blend; line movement since the open (line_hist) adds 0.15 pt/pt, cap 1.
      Moneyline win probability = vig-free market probability shifted by the model's margin change.
   8. Picks (what the model expects to happen, not expected value): the spread pick is the side the projected margin
      favors against DraftKings' line, the total pick is Over/Under by the projected total, and the moneyline pick is the
@@ -49,8 +51,10 @@ Method (points from the home team's view; negative spread = home favored):
      win chance off the others ("off-market"), arbitrage (best prices on both sides lock a profit) and middles
      (lines far enough apart that both sides can win).
 """
-import json, os, sys
+import json, os, sys, math, zlib
+from datetime import date
 from statistics import NormalDist
+import numpy as np
 
 SD_MARGIN, SD_TOTAL, BASE_HFA = 14.0, 13.0, 2.5
 WEATHER_WEIGHT = 0.5  # forecasts are public, so the posted total already reflects part of them
@@ -62,6 +66,101 @@ YPP_PTS = 2.5                  # points per 1.0 yard-per-play edge (half weight:
 PACE_PTS = 0.18                # points per expected play above average in the game (half weight)
 LONGSHOT_PRICE, LONGSHOT_EV = 400, 0.10
 N = NormalDist()
+# oddsmaker frameworks (same as the NFL page): situational adjustments to the power rating, line movement, simulation
+REST_PTS, REST_CAP_DAYS = 0.25, 10   # 0.25 pt per day of rest edge; past 10 days (bowl/CFP layoffs) extra rest counts for nothing
+TRAVEL_PTS_1K, TZ_PTS, SIT_CAP = 0.15, 0.2, 1.5   # per 1,000 miles of extra travel and per time zone crossed; each capped at +/-1.5
+MOVE_PTS, MOVE_CAP = 0.15, 1.0       # line move since open: 0.15 pt per point, capped at 1 (follows the money the books respected)
+SIM_N = 20000
+_SITES_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sites.json")
+SITES = json.load(open(_SITES_F)) if os.path.exists(_SITES_F) else {"teams": {}, "venues": {}}
+
+
+def miles(a, b):
+    r = math.radians
+    q = math.sin(r(b[0] - a[0]) / 2) ** 2 + math.cos(r(a[0])) * math.cos(r(b[0])) * math.sin(r(b[1] - a[1]) / 2) ** 2
+    return 2 * 3959 * math.asin(math.sqrt(q))
+
+
+def kick_date(g, as_of):
+    import re
+    m = re.match(r"^\w+ (\d+)/(\d+)", g.get("kickoff", ""))
+    if not m:
+        return None
+    yr, mo = int(as_of[:4]), int(as_of[5:7])
+    if int(m.group(1)) < mo - 6:
+        yr += 1
+    return date(yr, int(m.group(1)), int(m.group(2)))
+
+
+def situational(g, as_of):
+    """Rest and travel edges in home-team points, the way an oddsmaker adjusts a neutral-field power rating."""
+    cap = lambda v: max(-SIT_CAP, min(SIT_CAP, v))
+    T, V = SITES.get("teams", {}), SITES.get("venues", {})
+    site = V.get(g["site"]) if g.get("site") else (None if g.get("neutral") else T.get(g["home"]))
+    ca, ch = T.get(g["away"]), T.get(g["home"])
+    out = {"rest": 0.0, "travel": 0.0, "rest_away": None, "rest_home": None, "miles_away": None, "miles_home": None, "tz_away": None, "tz_home": None}
+    if site and ca and ch:
+        da, dh = miles(ca, site), miles(ch, site)
+        za, zh = abs(ca[2] - site[2]), abs(ch[2] - site[2])
+        out.update(travel=round(cap(TRAVEL_PTS_1K * (da - dh) / 1000 + TZ_PTS * (za - zh)), 2),
+                   miles_away=round(da), miles_home=round(dh), tz_away=za, tz_home=zh)
+    kd = kick_date(g, as_of)
+    if kd and g.get("last_game_away") and g.get("last_game_home"):
+        ra = (kd - date.fromisoformat(g["last_game_away"])).days
+        rh = (kd - date.fromisoformat(g["last_game_home"])).days
+        out.update(rest=round(cap(REST_PTS * (min(rh, REST_CAP_DAYS) - min(ra, REST_CAP_DAYS))), 2), rest_away=ra, rest_home=rh)
+    out["total"] = round(out["rest"] + out["travel"], 2)
+    return out
+
+
+def line_move(g):
+    """Consensus spread move since open (home view: + = moved toward the home team) and steam events (1+ pt, or across 3 or 7)."""
+    h = [x for x in (g.get("line_hist") or []) if x.get("s") is not None]
+    if not h or h[-1]["s"] != g["spread_home"]:
+        h = h + [{"d": "now", "s": g["spread_home"]}]
+    mv = h[0]["s"] - g["spread_home"]
+    steam = []
+    for a, b in zip(h, h[1:]):
+        d = a["s"] - b["s"]
+        cross = any((abs(a["s"]) < n) != (abs(b["s"]) < n) for n in (3, 7))
+        if abs(d) >= 1 or (abs(d) >= 0.5 and cross):
+            steam.append(f"{a['d']} {a['s']:+g} -> {b['d']} {b['s']:+g} toward {g['home'] if d > 0 else g['away']}")
+    return {"open": h[0]["s"], "open_d": h[0]["d"], "mv": mv, "adj": round(max(-MOVE_CAP, min(MOVE_CAP, MOVE_PTS * mv)), 2), "steam": steam,
+            "hist": [(x["d"], x["s"]) for x in h]}
+
+
+def sim_game(margin, total, seed, n=SIM_N):
+    """Drive-level Monte Carlo of one college game (home view). ~13 possessions a side, touchdowns (6 + 97% PAT) and field
+    goals at the rates that reproduce the projected points, game-to-game noise in pace and efficiency, and overtime."""
+    rng = np.random.default_rng(seed)
+    D, RATIO, TDP = 13, 0.55, 6 + 0.97
+    def team(p):
+        rate = max(p, 5) / D / (TDP + 3 * RATIO)
+        f = np.exp(0.14 * rng.standard_normal(n) - 0.0098)
+        d = np.clip(np.round(D + 1.4 * rng.standard_normal(n)), 9, 18)
+        u = rng.random((n, 18))
+        td = np.minimum(0.75, rate * f)[:, None]
+        fg = np.minimum(0.35, rate * RATIO * f)[:, None]
+        pts = np.where(u < td, 6 + (rng.random((n, 18)) < 0.97), np.where(u < td + fg, 3, 0))
+        pts = np.where(np.arange(18)[None, :] < d[:, None], pts, 0)
+        return pts.sum(1)
+    H, A = team(total / 2 + margin / 2), team(total / 2 - margin / 2)
+    tie = H == A
+    if tie.any():
+        k = int(tie.sum())
+        home = rng.random(k) < min(0.8, max(0.2, 0.5 + 0.02 * margin))
+        add = rng.choice([7, 3, 8, 6, 2], size=k, p=[0.45, 0.3, 0.1, 0.1, 0.05])
+        H[tie] += np.where(home, add, 0); A[tie] += np.where(home, 0, add)
+    return H - A, H + A
+
+
+def sim_cover(M, line):  # home covers line (home view, negative = home favored): P(win), P(push)
+    x = M + line
+    return float((x > 0).mean()), float((x == 0).mean())
+
+
+def sim_over(T, line):
+    return float((T > line).mean()), float((T == line).mean())
 
 
 def devig_power(p_home_raw, p_away_raw):
@@ -348,11 +447,15 @@ def run(data, R=None):
         hfa_adj = 0.0 if neutral else 0.5 * (g["venue_hfa"] - BASE_HFA)
         inj_adj = g["inj_adj_home"]
         trend_adj = max(-0.75, min(0.75, 0.1 * (ats_net(g.get("ats_home")) - ats_net(g.get("ats_away")))))
+        SI = situational(g, data.get("as_of", "2026-12-01"))
+        LM = line_move(g)
         w_adj, w_note = weather_adj(g)
         rp = ratings_projection(g["home"], g["away"], 0.0 if neutral else g["venue_hfa"], R) if R else None
-        mkt_based_margin = -s + hfa_adj + inj_adj + trend_adj
+        mkt_based_margin = -s + hfa_adj + inj_adj + trend_adj + LM["adj"]
         mkt_based_total = tot + WEATHER_WEIGHT * w_adj + g["inj_total_adj"]
-        r_margin_adj = RATINGS_WEIGHT * (rp["margin"] - (-s + hfa_adj)) if rp else 0.0
+        # oddsmaker line: power rating (SP+-based ratings projection) adjusted for rest and travel, then blended 15% against the market
+        power_margin = (rp["margin"] if rp else -s + hfa_adj) + SI["total"]
+        r_margin_adj = RATINGS_WEIGHT * (power_margin - (-s + hfa_adj))
         r_total_adj = RATINGS_WEIGHT * (rp["total"] - tot) if rp else 0.0
         proj_margin = mkt_based_margin + r_margin_adj
         proj_spread = -proj_margin
@@ -361,6 +464,10 @@ def run(data, R=None):
         delta = proj_margin - (-s)
         model_home = N.cdf((N.inv_cdf(min(max(mkt_home, 1e-6), 1 - 1e-6)) * SD_MARGIN + delta) / SD_MARGIN)
 
+        SM, STt = sim_game(proj_margin, proj_total, zlib.crc32(g["id"].encode()))
+        sim = {"p3": round(float((np.abs(SM) == 3).mean()), 4), "p7": round(float((np.abs(SM) == 7).mean()), 4),
+               "sd_margin": round(float(SM.std()), 2), "sd_total": round(float(STt.std()), 2), "home_win": round(float((SM > 0).mean()), 4),
+               "mean_margin": round(float(SM.mean()), 2), "mean_total": round(float(STt.mean()), 2)}
         quotes = g.get("books") or {}
         if not quotes:
             quotes = {data.get("book", "DraftKings"): {k: g.get(k) for k in (
@@ -370,7 +477,7 @@ def run(data, R=None):
             row = {"book": b}
             if q.get("spread_home") is not None:
                 bs = q["spread_home"]
-                p_h, p_ps = over_probs(-bs, proj_margin, SD_MARGIN)
+                p_h, p_ps = sim_cover(SM, bs)
                 p_a = 1 - p_h - p_ps
                 eh, ea = ev(p_h, p_ps, q["px_spread_home"]), ev(p_a, p_ps, q["px_spread_away"])
                 sp_c.append(dict(side=g["home"], line=bs, price=q["px_spread_home"], p=p_h, ev=eh, push=p_ps, book=b))
@@ -379,7 +486,7 @@ def run(data, R=None):
                            ev_spread_home=eh, ev_spread_away=ea)
             if q.get("total") is not None:
                 bt = q["total"]
-                p_o, p_pt = over_probs(bt, proj_total, SD_TOTAL)
+                p_o, p_pt = sim_over(STt, bt)
                 p_u = 1 - p_o - p_pt
                 eo, eu = ev(p_o, p_pt, q["px_over"]), ev(p_u, p_pt, q["px_under"])
                 tt_c.append(dict(side="Over", line=bt, price=q["px_over"], p=p_o, ev=eo, push=p_pt, book=b))
@@ -392,8 +499,11 @@ def run(data, R=None):
                 row.update(ml_home=q["ml_home"], ml_away=q["ml_away"], ev_ml_home=emh, ev_ml_away=ema)
             book_rows.append(row)
         # OUTCOME PICKS: the side the projection says will happen, at the book with the best number for it
-        side_sp = g["home"] if proj_margin >= -s else g["away"]
-        side_tt = "Over" if proj_total >= tot else "Under"
+        # sides by the simulation at the consensus number (the simulated total is right-skewed, so its median sits below the mean)
+        _ph, _pp = sim_cover(SM, s)
+        side_sp = g["home"] if _ph >= 1 - _ph - _pp else g["away"]
+        _po, _pq = sim_over(STt, tot)
+        side_tt = "Over" if _po >= 1 - _po - _pq else "Under"
         side_ml = g["home"] if model_home >= 0.5 else g["away"]
         sp = best_number([c for c in sp_c if c["side"] == side_sp], lambda c: c["line"])
         tt = best_number([c for c in tt_c if c["side"] == side_tt], lambda c: -c["line"] if side_tt == "Over" else c["line"])
@@ -435,7 +545,9 @@ def run(data, R=None):
             "spread": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in sp.items() if k != "ev"}},
             "total_bet": {**{k: (r4(v) if isinstance(v, float) else v) for k, v in tt.items() if k != "ev"}},
             "ml": None if ml is None else {**{k: (r4(v) if isinstance(v, float) else v) for k, v in ml.items() if k != "ev"}},
-            "shop": shop,
+            "shop": shop, "neutral": bool(g.get("neutral")), "site": g.get("site"),
+            "sit": SI, "move": LM, "sim": sim, "power_margin": round(power_margin, 2), "rating_only_margin": round(rp["margin"], 2) if rp else None,
+            "quotes": quotes,
             "books": [{k: v for k, v in br.items() if not k.startswith("ev")} for br in book_rows],
             "injuries": g["injuries"], "trend_note": g["trend_note"],
             "ats_away": g.get("ats_away"), "ats_home": g.get("ats_home"), "sources": g["sources"],

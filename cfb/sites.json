@@ -1,0 +1,167 @@
+{
+ "_note": "Campus/stadium coordinates [lat, lon, UTC offset in standard time] for the travel adjustment. Add a team the first time it appears on a slate; neutral sites go under venues and games.json sets \"site\" to the venue name.",
+ "teams": {
+  "Indiana": [
+   39.18,
+   -86.53,
+   -5
+  ],
+  "BYU": [
+   40.26,
+   -111.65,
+   -7
+  ],
+  "Iowa": [
+   41.66,
+   -91.55,
+   -6
+  ],
+  "Tennessee": [
+   35.95,
+   -83.93,
+   -5
+  ],
+  "Boise State": [
+   43.6,
+   -116.2,
+   -7
+  ],
+  "Texas": [
+   30.28,
+   -97.73,
+   -6
+  ],
+  "Texas Tech": [
+   33.59,
+   -101.87,
+   -6
+  ],
+  "Miami": [
+   25.96,
+   -80.24,
+   -5
+  ],
+  "Georgia": [
+   33.95,
+   -83.37,
+   -5
+  ],
+  "Utah": [
+   40.76,
+   -111.85,
+   -7
+  ],
+  "Notre Dame": [
+   41.7,
+   -86.23,
+   -5
+  ],
+  "Wake Forest": [
+   36.13,
+   -80.25,
+   -5
+  ],
+  "Army": [
+   41.39,
+   -73.96,
+   -5
+  ],
+  "Navy": [
+   38.98,
+   -76.49,
+   -5
+  ],
+  "Ohio State": [
+   40.0,
+   -83.02,
+   -5
+  ],
+  "Oregon": [
+   44.06,
+   -123.07,
+   -8
+  ],
+  "Alabama": [
+   33.21,
+   -87.55,
+   -6
+  ],
+  "USC": [
+   34.01,
+   -118.29,
+   -8
+  ],
+  "LSU": [
+   30.41,
+   -91.18,
+   -6
+  ],
+  "Michigan": [
+   42.27,
+   -83.75,
+   -5
+  ],
+  "Penn State": [
+   40.81,
+   -77.86,
+   -5
+  ],
+  "Ole Miss": [
+   34.36,
+   -89.53,
+   -6
+  ],
+  "Clemson": [
+   34.68,
+   -82.84,
+   -5
+  ],
+  "SMU": [
+   32.84,
+   -96.78,
+   -6
+  ]
+ },
+ "venues": {
+  "MetLife Stadium": [
+   40.81,
+   -74.07,
+   -5
+  ],
+  "Fiesta Bowl": [
+   33.53,
+   -112.26,
+   -7
+  ],
+  "Cotton Bowl": [
+   32.75,
+   -97.09,
+   -6
+  ],
+  "Peach Bowl": [
+   33.76,
+   -84.4,
+   -5
+  ],
+  "Rose Bowl": [
+   34.16,
+   -118.17,
+   -8
+  ],
+  "Orange Bowl": [
+   25.96,
+   -80.24,
+   -5
+  ],
+  "Sugar Bowl": [
+   29.95,
+   -90.08,
+   -6
+  ],
+  "Allegiant Stadium": [
+   36.09,
+   -115.18,
+   -8
+  ]
+ }
+}
