@@ -149,7 +149,7 @@ section[id]{scroll-margin-top:64px}
 
 <nav class="topnav" aria-label="Sections"><div class="in">
   <span class="brand">NFL MODEL</span>
-  <a href="#gamelines">Game lines</a><a href="#props">Props</a><a href="#college">College</a><a href="#shop">Line shopping &amp; margins</a><a href="#tdbets">TD bets</a><a href="#tracker">Tracker</a><a href="#proptracker">Prop tracker</a><a href="#games">Games</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#gamelines">Game lines</a><a href="#props">Props</a><a href="#sgp">SGP pricer</a><a href="#college">College</a><a href="#shop">Line shopping &amp; margins</a><a href="#tdbets">TD bets</a><a href="#tracker">Tracker</a><a href="#proptracker">Prop tracker</a><a href="#games">Games</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </div></nav>
 <div class="wrap">
 <header>
@@ -238,6 +238,8 @@ section[id]{scroll-margin-top:64px}
     <label class="inl" for="wSent">ATS STATS sentiment <input id="wSent" type="number" step="0.25" min="0" value="1"></label>
     <label class="inl" for="wSteam">Steam moves <input id="wSteam" type="number" step="0.25" min="0" value="1"></label>
   </div>
+  <h3 style="margin:6px 0 4px">How DraftKings, FanDuel and Fanatics price a game</h3>
+  <p class="note" style="margin:0 0 8px">The big US books no longer set lines by hand: they run simulation engines, benchmark to a de-vigged market price, add their margin with automated tools that skew prices toward balanced liability, and profile bettors by closing line value. This page now mirrors each piece that can be rebuilt from public prices. <b>Simulation</b>: spread and total picks are priced from a 20,000-game, drive-by-drive simulation of each game (so margins land on 3 and 7 as often as real games do), and the props come from a 15,000-game player simulation. <b>Correlation</b>: the Same-game parlay pricer prices parlays from that joint simulation. <b>Fair value</b>: Line shopping compares four de-vig methods (power, Shin, multiplicative, additive) on a consensus of every book, with an exchange price counted double when the board has one. <b>Margination and skew</b>: Line shopping shows each book's hold and where it is loading its margin. <b>Sharp detection</b>: the tracker reports how often the picks beat the closing line, which is how books decide who is sharp. What it can't copy: live in-play pricing from official sub-second data feeds and per-account limits, since this page works from snapshots of posted prices taken a few times a day.</p>
   <h3 style="margin:6px 0 4px">How oddsmakers build a line</h3>
   <p class="note" style="margin:0 0 8px">The model now follows the four steps a sportsbook uses. <b>1. Power ratings, then adjustments</b>: each game starts from a power rating (ESPN FPI blended with the EPA efficiency line), then adjusts it the way an oddsmaker does: <b>rest</b> (0.25 pt per day of rest edge, from each team's last game in the tracker log; short weeks and byes), <b>travel</b> (0.15 pt per 1,000 extra miles and 0.2 pt per time zone crossed, plus 0.5 pt against a West Coast team at 1 PM ET in the East), <b>recent form</b> (0.1 pt per point of difference in the teams' cover margin over their last 3 games) and <b>injuries</b> not yet in the ratings (mainly quarterbacks), each capped at ±1.5. That gives the "Oddsmaker line" column, the number the model would hang before the market weighs in. <b>2. Market intelligence</b>: money vs tickets (sharp side), line moves and <b>steam</b> (a fast, market-wide move of 1+ point between snapshots, or a half point across 3 or 7). <b>3. Risk management</b>: books want balanced liability, so the "Market read" column shows the public side, where the book's exposure is, and whether the line has already been shaded against the public (bet a public side early; the other side can wait). <b>4. Profit margin</b>: every price carries the book's overround; the Line shopping section strips it out to show each game's fair (no-vig) line and each book's hold, so you can see who charges the least. The model still blends only 15% of its own rating into the market line, so these adjustments move its picks a little, not a lot.</p>
   <div class="glctl">
@@ -278,6 +280,17 @@ section[id]{scroll-margin-top:64px}
   <div class="scroll"><table class="ft"><thead><tr><th>Player</th><th>Market</th><th>Model median</th><th>Model mean</th><th>Fair odds (over the median line / anytime TD)</th></tr></thead><tbody id="fairb"></tbody></table></div></div>
 </section>
 
+<section id="sgp" aria-label="Same-game parlay pricer">
+  <h2 style="margin-bottom:4px">Same-game parlay pricer</h2>
+  <p class="note" style="margin:0 0 10px">Legs in the same game aren't independent (a quarterback's passing yards and his top receiver's yards rise and fall together; a big underdog's passing volume goes up when it trails), so books price same-game parlays from joint simulations, not by multiplying odds. This does the same with the model's 15,000 simulated games: every player stat, the game margin and the total come from the same simulated game, so the share of games where all your legs hit is the fair chance of the parlay. <b>Lift</b> compares it with multiplying the legs as if independent: above 1.0 the legs help each other, below 1.0 they work against each other. Enter the book's parlay price to see whether it pays more or less than fair; books usually add extra margin to parlays, so a price at or above fair is rare. Players who don't play void their legs, as at the books. Game legs use the props simulation's market-based margin and total.</p>
+  <div class="glctl"><label class="inl" for="sgpGame">Game <select id="sgpGame"></select></label><label class="inl" for="sgpPrice">Book's parlay price <input id="sgpPrice" type="number" step="5" placeholder="+450"></label><button class="btn ghost" type="button" id="sgpClear">Clear legs</button></div>
+  <div class="kpirow" id="sgpOut"></div>
+  <div class="two" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px">
+    <div><h3 style="margin:0 0 6px">Pick up to 6 legs</h3><div class="scroll" style="max-height:420px;overflow:auto"><table class="shopt"><thead><tr><th></th><th>Leg</th><th>Model %</th></tr></thead><tbody id="sgpLegs"></tbody></table></div></div>
+    <div><h3 style="margin:0 0 6px">Most correlated pairs the model likes</h3><div class="scroll"><table class="shopt"><thead><tr><th>Pair (both on the model's side)</th><th>Together</th><th>If independent</th><th>Lift</th></tr></thead><tbody id="sgpPairs"></tbody></table></div></div>
+  </div>
+</section>
+
 <section id="college" aria-label="College football">
   <div class="cfbhead">
     <h2 id="cfbTitle">College football</h2>
@@ -308,6 +321,15 @@ section[id]{scroll-margin-top:64px}
   <h3 style="margin:16px 0 6px">Profit margin (overround) and fair lines</h3>
   <p class="note" style="margin:0 0 8px">Every book prices both sides so their implied probabilities add up to more than 100%; the excess is its hold (overround), usually about 4.5% on a -110/-110 spread and 2–5% in major markets, more on props. The fair line strips that margin out of the consensus (power method for moneylines, which, unlike splitting it evenly, doesn't overstate underdogs). Lower hold means more of your bet is working for you; the lowest-hold book in each game is named.</p>
   <div class="scroll"><table class="shopt"><thead><tr><th>League</th><th>Game</th><th>Fair (no-vig) moneyline</th><th>Hold by book: spread / total / moneyline</th><th>Lowest hold</th></tr></thead><tbody id="shopHold"></tbody></table></div>
+  <h3 style="margin:16px 0 6px">Fair-value benchmark: four de-vig methods</h3>
+  <p class="note" style="margin:0 0 8px">Before adding their own margin, books benchmark a "true" price by stripping the vig out of the market. The method matters most on big favorites: multiplicative scaling and the additive method spread the margin evenly, while the power and Shin methods put more of it on the underdog (books do load longshots), so they give the favorite a slightly higher fair chance. The benchmark averages every book on the board; an exchange or prediction-market price (Kalshi, when the board shows it) counts double, the way books lean on exchange and market-maker prices. The model's picks use the power method.</p>
+  <div class="scroll"><table class="shopt"><thead><tr><th>Game</th><th>Home win: power</th><th>Shin</th><th>Multiplicative</th><th>Additive</th><th>Fair moneyline (Shin)</th></tr></thead><tbody id="shopDevig"></tbody></table></div>
+  <h3 style="margin:16px 0 6px">Book skew: where each book loads its margin</h3>
+  <p class="note" style="margin:0 0 8px">A book's automated pricing doesn't split its hold evenly. When liability builds on one side, it skews that side's price and leaves the other side cheap, rather than moving the line (which could open middles). Listed: books putting 70%+ of their margin on one side of a market, measured against the de-vigged consensus at the same line. The light side at that book is the cheaper bet there; when the heavy side is also the public side, the skew is the book protecting itself.</p>
+  <div class="scroll"><table class="shopt"><thead><tr><th>Game</th><th>Book</th><th>Skewed against</th><th>Cheaper side there</th></tr></thead><tbody id="shopSkew"></tbody></table></div>
+  <h3 style="margin:16px 0 6px">DraftKings, FanDuel and Fanatics this week</h3>
+  <p class="note" style="margin:0 0 8px">How each book is pricing this week's games and props, from the prices loaded on this page: its average margin, how often it has the best number for the model's picks, how many of its quotes are off the market, and how many markets it is skewing (and how many of those skews lean against the public side).</p>
+  <div class="scroll"><table class="shopt"><thead><tr><th>Book</th><th>Avg hold, game lines</th><th>Avg hold, props</th><th>Best number on model picks</th><th>Off-market quotes</th><th>Skewed markets (vs public side)</th></tr></thead><tbody id="shopOps"></tbody></table></div>
 </section>
 
 <section id="tdbets" aria-label="Best touchdown bets">
@@ -367,6 +389,7 @@ section[id]{scroll-margin-top:64px}
 <section id="method" aria-label="Method">
   <h2 style="margin-bottom:10px">How the model works</h2>
   <div class="method">
+    <div><b>Pricing engine</b>Spread and total chances come from a drive-by-drive Monte Carlo simulation (20,000 games per matchup) tuned to the projected score, same-game parlays from the joint 15,000-game player simulation, fair prices from four de-vig methods on the whole market, and each book's margin and skew from its own prices.</div>
     <div><b>Oddsmaker frameworks</b>Game lines follow a sportsbook's four steps: power ratings adjusted for rest, travel, recent form and injuries (the Oddsmaker line); market intelligence (sharp money, line moves, steam); risk management (public side, book exposure and line shading); and profit margin (each book's hold and the fair no-vig line, in Line shopping). The tracker grades rest, travel, form, injuries and steam on their own against the closing spread, so the weights can be tuned as results come in.</div>
     <div><b>Market environment</b>Implied team points = total ÷ 2 − spread ÷ 2, using the market total and spread moved 25% toward the efficiency matchup (each offense's EPA per play against the opposing defense's, 2026 season to date). Plays scale with implied points, and touchdowns ≈ 0.105 × implied points, split between passing and rushing by team tendency.</div>
     <div><b>Game script</b>Expected script: pass rate moves 0.6 points per point of spread (favorites run more, underdogs throw more). Each of the 15,000 simulated games also draws its own final margin around the expected one: the team that falls behind throws more (pass rate up to 8 points higher at a two-score deficit) and the team ahead runs more, the lead back gets more of the carries when his team is ahead, running backs see more checkdown targets when it's behind, and touchdowns tilt toward the team that's winning. So a big favorite's QB has fewer high-volume games, an underdog's receivers have more, and a lead back's rushing range depends on whether his team is likely to be ahead.</div>
@@ -1291,6 +1314,7 @@ function means(p){
 function pts(st){return (st.pyd||0)/25+(st.ptd||0)*4-(st.int||0)*2+st.ry/10+st.rtd*6+st.rec*SCORING+st.recy/10+st.retd*6}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let R=mulberry(6);
+let GMS={},GTS={}; // per game, per simulation: home margin and total, drawn alongside the player stats (same-game parlay pricing)
 function nrm(){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 function pois(l){if(l<=0)return 0;if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*nrm()));let L=Math.exp(-l),k=0,p=1;do{k++;p*=R()}while(p>L);return k-1}
 function binom(n,p){let k=0;for(let i=0;i<n;i++)if(R()<p)k++;return k}
@@ -1307,11 +1331,14 @@ function simulate(){
   const SCR={};POOL.forEach(p=>{if(SCR[p.team])return;const e=EF[p.id],pr=e.pr,em=-spread(p.team);SCR[p.team]={pr,em,gM:Math.max(-1,Math.min(1,em/14)),imp:e.imp}});
   SIM={};ST={};POOL.forEach(p=>{SIM[p.id]=new Float32Array(N);ST[p.id]={py:new Float32Array(N),ptd:new Float32Array(N),ry:new Float32Array(N),recy:new Float32Array(N),rec:new Float32Array(N),td:new Float32Array(N)}});
   const teams=Object.keys(TEAMS),games=Object.keys(GAMES);
+  const R2=mulberry(7),n2=()=>{let u=0,v=0;while(!u)u=R2();while(!v)v=R2();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const EVG={};GMS={};GTS={};for(const k of games){EVG[k]=envGame(k);GMS[k]=new Float32Array(N);GTS[k]=new Float32Array(N)}
   for(let i=0;i<N;i++){
     const tv={},gs={};
     for(const k of teams)tv[k]=Math.max(.6,1+0.08*nrm());
     for(const k of games)gs[k]=ln(0.2);
     const mg={};for(const k of games)mg[k]=13.5*nrm(); // deviation of the home margin from expectation
+    for(const k of games){GMS[k][i]=-EVG[k].hs+mg[k];GTS[k][i]=EVG[k].total*gs[k]+9.5*n2()} // game margin and total in this simulation (total shares the scoring draw that drives touchdowns)
     const sc={};for(const t of Object.keys(SCR)){const S=SCR[t],k=TEAMS[t].g,d=(t===GAMES[k].home?1:-1)*mg[k],dg=Math.max(-1.5,Math.min(1.5,d/14)); // margin swing vs the expected script, in two-score units (symmetric, so means stay put)
       
       const pr=Math.max(.3,Math.min(.8,S.pr-0.08*dg));sc[t]={fP:pr/S.pr,fR:(1-pr)/(1-S.pr),dg,fT:Math.max(.5,Math.min(1.5,1+d/(2*Math.max(10,S.imp))))}}
@@ -1635,6 +1662,27 @@ const SPL={
  "NE@KC":{hb:11,hh:14,src:"Cleatz",open:-10.5,ats:{h:"7-5-1",a:"6-7"}}
 };
 const SW={sharp:1,move:1,rlm:0,fade:0,trend:.25,role:1,sent:1,steam:1};
+/* ---------- Monte Carlo game engine (how DraftKings-style pricing engines work, at possession level) ----------
+   Each game is simulated 20,000 times drive by drive instead of using a smooth bell curve: both teams get the same number of
+   possessions (about 11, varying game to game), each drive ends in a touchdown (6 + extra point, 94%), a field goal (3) or
+   nothing, with TD and FG rates set so each team's average points match the model's projected score (league mix: about 0.62 field-goal
+   drives per touchdown drive). Regulation ties go to overtime (field goal 65%, touchdown 35%, 2% stay tied). Because points come in
+   3s and 7s, margins pile up on 3, 7, 10 and 14 the way real NFL results do, so cover and push chances on key numbers are priced
+   correctly (a normal curve treats 2.5→3.5 the same as 5.5→6.5). */
+const GSIM_N=20000,GSIM_CACHE={};
+function gameSim(k,m,mt){const key=k+"|"+m.toFixed(2)+"|"+mt.toFixed(2);if(GSIM_CACHE[key])return GSIM_CACHE[key];
+  let h=2166136261;for(const c of key)h=Math.imul(h^c.charCodeAt(0),16777619);const rg=mulberry(h>>>0);
+  const nr=()=>{let u=0,v=0;while(!u)u=rg();while(!v)v=rg();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const D=11,RATIO=.62,TDP=6+.94,ph=Math.max(4,mt/2+m/2),pa=Math.max(4,mt/2-m/2),rate=p=>p/D/(TDP+3*RATIO);
+  const th=rate(ph),ta=rate(pa),marg=new Int16Array(GSIM_N),tot=new Int16Array(GSIM_N);let p3=0,p7=0,hw=0;
+  for(let i=0;i<GSIM_N;i++){const d=Math.max(8,Math.min(15,Math.round(D+1.1*nr())))*D/D,fh=Math.exp(.07*nr()-.00245),fa=Math.exp(.07*nr()-.00245);
+    const team=(t,f)=>{let pts=0;const td=Math.min(.6,t*f),fg=Math.min(.35,t*RATIO*f);for(let j=0;j<d;j++){const u=rg();if(u<td)pts+=6+(rg()<.94?1:0);else if(u<td+fg)pts+=3}return pts};
+    let H=team(th,fh),A=team(ta,fa);
+    if(H===A){const u=rg();if(u>=.02){const homeOT=rg()<Math.max(.2,Math.min(.8,.5+m*.025)),add=rg()<.65?3:6;if(homeOT)H+=add;else A+=add}}
+    marg[i]=H-A;tot[i]=H+A;const am=Math.abs(H-A);if(am===3)p3++;if(am===7)p7++;if(H>A)hw++}
+  return GSIM_CACHE[key]={marg,tot,n:GSIM_N,p3:p3/GSIM_N,p7:p7/GSIM_N,homeWin:hw/GSIM_N}}
+function simCover(GS,home,line){let w=0,p=0;for(let i=0;i<GS.n;i++){const x=(home?GS.marg[i]:-GS.marg[i])+line;if(x>0)w++;else if(x===0)p++}return {w:w/GS.n,p:p/GS.n}}
+function simTotal(GS,over,line){let w=0,p=0;for(let i=0;i<GS.n;i++){const x=GS.tot[i]-line;if(x===0)p++;else if(over?x>0:x<0)w++}return {p:w/GS.n,push:p/GS.n}}
 /* ---------- oddsmaker framework 1: power ratings adjusted for rest, travel, recent form and injuries ----------
    The power rating (FPI blended with the EPA efficiency line) is adjusted the way an oddsmaker adjusts a neutral-field rating:
    rest: 0.25 pt per day of rest edge (days since each team's last game, from the tracker log), capped at ±1.5;
@@ -1771,26 +1819,26 @@ function glCalc(k){const G=GAMES[k],L=GL[k];
     const hP=m>=mkt;
     let sq=bk.filter(b=>L[b].hs!=null&&Math.abs(L[b].hs-G.hs)<=SPREAD_STALE).map(b=>({b,line:hP?L[b].hs:-L[b].hs,price:(hP?L[b].hp:L[b].ap)??-110,assumed:(hP?L[b].hp:L[b].ap)==null}));
     if(!sq.length)sq=[{b:null,line:hP?G.hs:-G.hs,price:-110,assumed:true}];
-    const sB=bestOf(sq,x=>x.line),sW=worstOf(sq,x=>x.line),sCp=coverProbs(hP?m:-m,sB.line);
+    const GSm=gameSim(k,m,mt),sB=bestOf(sq,x=>x.line),sW=worstOf(sq,x=>x.line),sCp=simCover(GSm,hP,sB.line);
     const pickS={mkt:"spread",team:hP?G.home:G.away,line:sB.line,price:sB.price,b:sB.b,assumed:sB.assumed,p:sCp.w,push:sCp.p,worst:sW,n:sq.length};
     const tO=mt>=G.total;
     let tq=bk.filter(b=>L[b].t!=null&&Math.abs(L[b].t-G.total)<=TOTAL_STALE).map(b=>({b,line:L[b].t,price:(tO?L[b].op:L[b].up)??-110,assumed:(tO?L[b].op:L[b].up)==null}));
     if(!tq.length)tq=[{b:null,line:G.total,price:-110,assumed:true}];
     const tLk=x=>tO?-x.line:x.line,tB=bestOf(tq,tLk),tW=worstOf(tq,tLk);
-    const tPr=(x=>{const sd=13.5,whole=Math.abs(x%1)<.01,po=whole?1-Phi((x+.5-mt)/sd):1-Phi((x-mt)/sd),pu=whole?Phi((x-.5-mt)/sd):Phi((x-mt)/sd);return {p:tO?po:pu,push:1-po-pu}})(tB.line);
+    const tPr=simTotal(GSm,tO,tB.line);
     const pickT={mkt:"total",side:tO?"Over":"Under",line:tB.line,price:tB.price,b:tB.b,assumed:tB.assumed,p:tPr.p,push:tPr.push,worst:tW,n:tq.length};
     const wH=pHome>=.5,wq=bk.filter(b=>L[b].hm!=null&&L[b].am!=null&&Math.abs(fairH(L[b])-pMkt)<=ML_STALE).map(b=>({b,price:wH?L[b].hm:L[b].am}));
     const wB=wq.length?bestOf(wq,()=>0):null;
     const pickW={mkt:"ml",team:wH?G.home:G.away,p:wH?pHome:1-pHome,price:wB?wB.price:null,b:wB?wB.b:null,worst:wq.length?worstOf(wq,()=>0):null,n:wq.length};
     const top=pickS.p>=pickT.p?pickS:pickT,fl2=v=>v>0?"+"+v:String(v);
     const lean=top.p>=LEAN_CONF?{mkt:top.mkt,t:top.mkt==="spread"?`${top.team} ${fl2(top.line)}`:`${top.side} ${top.line}`,conf:top.p}:null;
-    return {k,G,L,E,power,SI,rating,mkt,sg,m,pHome,pMkt,S,mt,bestS,bestM,bestT,stale,pickS,pickT,pickW,top,lean};
+    return {k,G,L,E,power,SI,rating,mkt,sg,m,pHome,pMkt,S,mt,bestS,bestM,bestT,stale,pickS,pickT,pickW,top,lean,GSm};
 }
 function renderGameLines(){
   document.getElementById("glStamp").textContent=`Lines updated ${LINES_UPDATED}.`;
   const tb=document.getElementById("glb");tb.innerHTML="";
   const myTeams=new Set(lineup.map(id=>byId(id).team));
-  for(const k in GL){const {G,L,E,power,SI,rating,mkt,sg,m,pHome,S,mt,stale,pickS,pickT,pickW,lean:L0}=glCalc(k);
+  for(const k in GL){const {G,L,E,power,SI,rating,mkt,sg,m,pHome,S,mt,stale,pickS,pickT,pickW,lean:L0,GSm}=glCalc(k);
     const fmtLine=v=>v>0?"+"+v:String(v);
     const bkT=b=>b?`<span class="book ${b}">${BOOKS[b]}</span>`:'<span class="book ref">consensus</span>';
     const tier=p=>`<span class="grade ${TIER_CLS(CONF_TIER(p))}">${CONF_TIER(p)}</span>`;
@@ -1805,7 +1853,7 @@ function renderGameLines(){
     const tr=document.createElement("tr");if(myTeams.has(G.home)||myTeams.has(G.away))tr.className="mine";
     const sgn=v=>(v>0?"+":"")+v.toFixed(1);
     const sigTxt=sg.parts.filter(p=>Math.abs(p[1])>=0.05).map(p=>`${p[0]} ${sgn(p[1])}`).join(" · ")||"none";
-    tr.innerHTML=`<td>${k}<span class="sub">${G.kick}</span></td><td class="num">${G.home} ${fmtLine(G.hs)}</td><td class="num"><b>${G.away} ${asc.toFixed(1)}, ${G.home} ${hsc.toFixed(1)}</b><span class="sub">${G.home} margin ${m>0?"+":""}${m.toFixed(1)}</span></td><td class="bet">${sTxt}</td><td class="bet">${tTxt}</td><td class="bet">${mTxt}</td><td>${lean}${stale.length?`<span class="sub">skipped as stale: ${stale.join(", ")}</span>`:""}</td><td class="num">${G.home} ${pc(pHome)}</td>${omCell}${mkCell}<td class="num">${fmtLine(S.open)} → ${fmtLine(G.hs)}<span class="sub">${Math.abs(sg.mv)<.25?"no move":`toward ${sg.mv>0?G.home:G.away} ${Math.abs(sg.mv)} pts`}</span><span class="sub">${LINE_HISTORY.filter(h=>h.hs[k]!=null).map(h=>`${h.d} ${fmtLine(h.hs[k])}`).join(" · ")}</span></td><td class="num">${G.home} ${S.hb}% / ${S.hh}%<span class="sub">${G.away} ${100-S.hb}% / ${100-S.hh}% · bets / money · ${S.src}</span></td><td class="num">${S.ats.h||"–"} / ${S.ats.a||"–"}<span class="sub">home / away</span></td><td class="num">${L.fpi>0?"+":""}${L.fpi.toFixed(1)}</td><td class="num">${E?(E.margin>0?"+":"")+E.margin.toFixed(1):"–"}${E?`<span class="sub">${G.home} off #${EFF_RANK[G.home].o} · def #${EFF_RANK[G.home].d}</span><span class="sub">${G.away} off #${EFF_RANK[G.away].o} · def #${EFF_RANK[G.away].d}</span>`:""}</td><td class="num"><b>${sgn(sg.total)}</b><span class="sub">${sigTxt}</span>${sg.gd&&sg.gd.txt?`<span class="sub">${sg.gd.txt}</span>`:""}${sg.gd&&sg.gd.sTxt?`<span class="sub">${sg.gd.sTxt}</span>`:""}</td>`;
+    tr.innerHTML=`<td>${k}<span class="sub">${G.kick}</span></td><td class="num">${G.home} ${fmtLine(G.hs)}</td><td class="num"><b>${G.away} ${asc.toFixed(1)}, ${G.home} ${hsc.toFixed(1)}</b><span class="sub">${G.home} margin ${m>0?"+":""}${m.toFixed(1)}</span><span class="sub">simulated: lands on 3 ${pc(GSm.p3)}, on 7 ${pc(GSm.p7)}</span></td><td class="bet">${sTxt}</td><td class="bet">${tTxt}</td><td class="bet">${mTxt}</td><td>${lean}${stale.length?`<span class="sub">skipped as stale: ${stale.join(", ")}</span>`:""}</td><td class="num">${G.home} ${pc(pHome)}</td>${omCell}${mkCell}<td class="num">${fmtLine(S.open)} → ${fmtLine(G.hs)}<span class="sub">${Math.abs(sg.mv)<.25?"no move":`toward ${sg.mv>0?G.home:G.away} ${Math.abs(sg.mv)} pts`}</span><span class="sub">${LINE_HISTORY.filter(h=>h.hs[k]!=null).map(h=>`${h.d} ${fmtLine(h.hs[k])}`).join(" · ")}</span></td><td class="num">${G.home} ${S.hb}% / ${S.hh}%<span class="sub">${G.away} ${100-S.hb}% / ${100-S.hh}% · bets / money · ${S.src}</span></td><td class="num">${S.ats.h||"–"} / ${S.ats.a||"–"}<span class="sub">home / away</span></td><td class="num">${L.fpi>0?"+":""}${L.fpi.toFixed(1)}</td><td class="num">${E?(E.margin>0?"+":"")+E.margin.toFixed(1):"–"}${E?`<span class="sub">${G.home} off #${EFF_RANK[G.home].o} · def #${EFF_RANK[G.home].d}</span><span class="sub">${G.away} off #${EFF_RANK[G.away].o} · def #${EFF_RANK[G.away].d}</span>`:""}</td><td class="num"><b>${sgn(sg.total)}</b><span class="sub">${sigTxt}</span>${sg.gd&&sg.gd.txt?`<span class="sub">${sg.gd.txt}</span>`:""}${sg.gd&&sg.gd.sTxt?`<span class="sub">${sg.gd.sTxt}</span>`:""}</td>`;
     tb.append(tr)}
 }
 document.getElementById("fpiW").addEventListener("input",e=>{FPI_W=e.target.value/100;document.getElementById("fpiWv").textContent=e.target.value+"%";renderGameLines()});
@@ -1898,6 +1946,7 @@ function renderTracker(){
   const SIGN={Money:"Money vs tickets",Move:"Line move",Steam:"Steam move",RLM:"Reverse line move",Fade:"Fade the public",Trend:"ATS trend",Role:"ATS STATS role",Sentiment:"ATS STATS sentiment",Rest:"Rest edge",Travel:"Travel edge",Form:"Recent form (last 3 ATS)",Injuries:"Injury adjustment"};
   const cl=(n,C)=>`<tr><td>${n}</td><td class="num">${C.n?`${C.b} (${Math.round(C.b/C.n*100)}%)`:"–"}</td><td class="num">${C.n?C.z:"–"}</td><td class="num">${C.n?C.w:"–"}</td><td class="num">${C.n?(C.s/C.n>=0?"+":"")+(C.s/C.n).toFixed(2):"–"}</td></tr>`;
   const ca={n:0,b:0,z:0,w:0,s:0};for(const C of Object.values(clv))for(const k in ca)ca[k]+=C[k];
+  document.getElementById("trkKpis").insertAdjacentHTML("beforeend",`<div class="kpi"><b class="num">${ca.n?Math.round(ca.b/ca.n*100)+"%":"–"}</b><span>of leans beat the closing line (${ca.n} with an opening line). Books profile bettors by this: beating the close well over half the time is what gets an account flagged as sharp and its limits cut.</span></div>`);
   document.getElementById("trkClv").innerHTML=cl("Spread",clv.spread)+cl("Moneyline (spread move)",clv.ml)+cl("Total",clv.total)+cl("<b>All leans</b>",ca)+(ca.n?"":'<tr><td colspan="5" class="note">No graded leans with an opening line logged yet.</td></tr>');
   const sr=Object.entries(sigR).sort((a,b)=>(b[1].W+b[1].L)-(a[1].W+a[1].L));
   document.getElementById("trkSig").innerHTML=sr.map(([n,R])=>`<tr><td>${SIGN[n]||n}</td><td class="num">${R.W}-${R.L}</td><td class="num">${R.W+R.L?(R.W/(R.W+R.L)*100).toFixed(1)+"%":"–"}</td></tr>`).join("")||'<tr><td colspan="3" class="note">No graded NFL games with inputs logged yet.</td></tr>';
@@ -2070,6 +2119,27 @@ function renderPropTracker(){
 /* ---------- line shopping: arbitrage, middles and off-market books across sportsbooks ---------- */
 const MARGIN_P={0:.01,1:.03,2:.025,3:.09,4:.035,5:.025,6:.035,7:.06,8:.025,9:.015,10:.045,11:.015,12:.015,13:.015,14:.035,15:.01,16:.015,17:.02}; // rough share of NFL games decided by exactly n points
 const marginP=k=>MARGIN_P[Math.abs(k)]??.01,MID_MIN=.05; // a middle is worth playing when both sides win at least ~5% of the time (about the combined vig)
+// de-vig methods: multiplicative (scale both sides to 100%), additive (take the margin off equally), power (books load the longshot),
+// Shin (models the margin as protection against insiders, so it also shades the longshot)
+const devigMult=(qa,qb)=>qa/(qa+qb),devigAdd=(qa,qb)=>qa-(qa+qb-1)/2;
+function devigShin(qa,qb){const B=qa+qb;if(B<=1)return qa/B;const P=(q,z)=>(Math.sqrt(z*z+4*(1-z)*q*q/B)-z)/(2*(1-z));let lo=0,hi=.5;for(let i=0;i<60;i++){const z=(lo+hi)/2;if(P(qa,z)+P(qb,z)>1)lo=z;else hi=z}return P(qa,(lo+hi)/2)}
+const REF_W={kal:2}; // an exchange / prediction-market price (Kalshi, when the board shows it) counts double in the fair-value benchmark, the way books benchmark to exchanges and market makers
+function fairML(k){const L=GL[k],v={power:[],shin:[],mult:[],add:[]};let wsum=0;
+  for(const b of [...GL_BOOKS,"kal"]){const q=L[b];if(!q||q.hm==null||q.am==null)continue;const w=REF_W[b]||1,a=am2p(q.hm),c=am2p(q.am);
+    v.power.push([devigPower(a,c),w]);v.shin.push([devigShin(a,c),w]);v.mult.push([devigMult(a,c),w]);v.add.push([devigAdd(a,c),w]);wsum+=w}
+  if(!wsum)return null;const wm=a=>a.reduce((s,[x,w])=>s+x*w,0)/a.reduce((s,[x,w])=>s+w,0);return {power:wm(v.power),shin:wm(v.shin),mult:wm(v.mult),add:wm(v.add),exch:!!(L.kal&&L.kal.hm!=null)}}
+function skewsOf(k){ // where each book puts its margin: a book that loads most of its hold on one side is shading that side (protecting against liability there)
+  const G=GAMES[k],L=GL[k],out=[],S=SPL[k],fl=v=>v>0?"+"+v:v===0?"PK":String(v);
+  const mk=(name,rows,f,lab,favOf)=>{for(const r of rows){const ma=r.qa-f,mb=r.qb-(1-f),hold=ma+mb;if(hold<.02)continue;const sh=ma/hold;
+      if(sh>=.7||sh<=.3){const heavy=sh>=.7?0:1;out.push({b:r.b,mkt:name,heavy:lab[heavy],light:lab[1-heavy],share:Math.round(Math.max(sh,1-sh)*100),lightPx:heavy?r.pa:r.pb,fav:favOf?favOf(heavy):null,
+        pub:S?(name==="total"?null:(heavy===0?(S.hb>=60):((100-S.hb)>=60))):null})}}};
+  const sp=GL_BOOKS.filter(b=>L[b]&&L[b].hs===G.hs&&L[b].hp!=null&&L[b].ap!=null);
+  if(sp.length>=2){const f=shopMed(sp.map(b=>devigMult(am2p(L[b].hp),am2p(L[b].ap))));mk("spread",sp.map(b=>({b:BOOKS[b],qa:am2p(L[b].hp),qb:am2p(L[b].ap),pa:L[b].hp,pb:L[b].ap})),f,[`${G.home} ${fl(G.hs)}`,`${G.away} ${fl(-G.hs)}`],h=>(h===0)===(G.hs<0))}
+  const tt=GL_BOOKS.filter(b=>L[b]&&L[b].t===G.total&&L[b].op!=null&&L[b].up!=null);
+  if(tt.length>=2){const f=shopMed(tt.map(b=>devigMult(am2p(L[b].op),am2p(L[b].up))));mk("total",tt.map(b=>({b:BOOKS[b],qa:am2p(L[b].op),qb:am2p(L[b].up),pa:L[b].op,pb:L[b].up})),f,[`Over ${G.total}`,`Under ${G.total}`],null)}
+  const ml=GL_BOOKS.filter(b=>L[b]&&L[b].hm!=null&&L[b].am!=null),fm=fairML(k);
+  if(ml.length>=2&&fm){mk("moneyline",ml.map(b=>({b:BOOKS[b],qa:am2p(L[b].hm),qb:am2p(L[b].am),pa:L[b].hm,pb:L[b].am})),fm.shin,[`${G.home} ML`,`${G.away} ML`],h=>(h===0)===(fm.shin>=.5))}
+  return out}
 const shopMed=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2):null};
 const shopNv=(a,b)=>{const x=am2p(a),y=am2p(b);return x/(x+y)};
 function shopArb(pa,pb){const da=1+payout(pa)/100,db=1+payout(pb)/100,inv=1/da+1/db;if(inv>=1)return null;const sa=100/da/inv;return [sa.toFixed(2),(100-sa).toFixed(2),(100/inv-100).toFixed(2)]}
@@ -2138,10 +2208,59 @@ function renderShop(){
     H.push({lg:"College",who:`${esc(r.matchup)}<span class="sub">${esc(r.kickoff)}</span>`,fair:`${esc(r.away)} ${esc(r.fair_mkt_away||"–")} / ${esc(r.home)} ${esc(r.fair_mkt_home||"–")} (${esc(r.home)} ${pc(r.implied_home)})`,holds:esc(r.hold_lines).split(" | ").join("<br>"),low:esc(r.hold_best||"–")})}
   const pAgg={};for(const r of PROPS){if(!PROP_BOOKS.has(r.b)||r.u==null||isNaN(r.u))continue;(pAgg[BOOKS[r.b]]||(pAgg[BOOKS[r.b]]=[])).push(am2p(r.o)+am2p(r.u)-1)}
   document.getElementById("shopHold").innerHTML=H.length?H.map(x=>`<tr><td>${x.lg}</td><td><b>${x.who}</b></td><td>${x.fair}</td><td style="font-family:var(--f-mono);font-size:.8rem">${x.holds}</td><td>${x.low}</td></tr>`).join(""):'<tr><td colspan="5" class="note">No upcoming games with prices loaded.</td></tr>';
-  const avgOf=a=>a.reduce((x,y)=>x+y,0)/a.length,bookAvg=Object.entries(agg).map(([b,a])=>[b,avgOf(a)]).sort((a,b)=>a[1]-b[1]),propAvg=Object.entries(pAgg).filter(([b,a])=>a.length>=5).map(([b,a])=>[b,avgOf(a)]).sort((a,b)=>a[1]-b[1]);
+  // de-vig benchmark, skews and operator profiles
+  const DV=[],SK=[],bestCt={},picksN={value:0},offCt={};
+  for(const k in GL){const G=GAMES[k],t=kickTime(k);if(t&&t.getTime()<=now)continue;const f=fairML(k);
+    if(f)DV.push(`<tr><td><b>${G.away} @ ${G.home}</b>${f.exch?'<span class="sub">includes Kalshi</span>':""}</td><td class="num">${pc(f.power)}</td><td class="num">${pc(f.shin)}</td><td class="num">${pc(f.mult)}</td><td class="num">${pc(f.add)}</td><td>${G.away} ${p2am(1-f.shin)} / ${G.home} ${p2am(f.shin)}</td></tr>`);
+    for(const x of skewsOf(k)){SK.push(x);x.game=`${G.away} @ ${G.home}`}
+    const c=glCalc(k);for(const pk of [c.pickS,c.pickT,c.pickW]){if(!pk||!pk.b)continue;picksN.value++;bestCt[BOOKS[pk.b]]=(bestCt[BOOKS[pk.b]]||0)+1}}
+  for(const o of O){const b=Object.values(BOOKS).find(n=>o.t.startsWith(n+" "));if(b)offCt[b]=(offCt[b]||0)+1}
+  document.getElementById("shopDevig").innerHTML=DV.join("")||'<tr><td colspan="6" class="note">No upcoming games with moneylines loaded.</td></tr>';
+  document.getElementById("shopSkew").innerHTML=SK.length?SK.map(x=>`<tr><td><b>${x.game}</b></td><td>${x.b}</td><td>${esc(x.heavy)} <span class="sub">${x.share}% of its ${x.mkt} margin${x.pub?" · the public side":""}</span></td><td>${esc(x.light)} ${fmtO(x.lightPx)}</td></tr>`).join(""):'<tr><td colspan="4" class="note">No book is loading its margin heavily onto one side right now.</td></tr>';
+  const skB={};for(const x of SK){const r=skB[x.b]||(skB[x.b]={n:0,pub:0});r.n++;if(x.pub)r.pub++}
+  const avgOf=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const ops=["DraftKings","FanDuel","Fanatics",...Object.values(BOOKS).filter(b=>!["DraftKings","FanDuel","Fanatics","Other"].includes(b))];
+  document.getElementById("shopOps").innerHTML=ops.filter(b=>agg[b]||pAgg[b]).map(b=>`<tr${["DraftKings","FanDuel","Fanatics"].includes(b)?' style="font-weight:600"':""}><td>${b}</td><td class="num">${agg[b]?hp(avgOf(agg[b])):"–"}</td><td class="num">${pAgg[b]&&pAgg[b].length>=5?hp(avgOf(pAgg[b])):"–"}</td><td class="num">${bestCt[b]||0} of ${picksN.value}</td><td class="num">${offCt[b]||0}</td><td class="num">${skB[b]?`${skB[b].n} (${skB[b].pub} vs public)`:"0"}</td></tr>`).join("");
+  const bookAvg=Object.entries(agg).map(([b,a])=>[b,avgOf(a)]).sort((a,b)=>a[1]-b[1]),propAvg=Object.entries(pAgg).filter(([b,a])=>a.length>=5).map(([b,a])=>[b,avgOf(a)]).sort((a,b)=>a[1]-b[1]);
   const holdK=[[bookAvg.length?`${bookAvg[0][0]} ${hp(bookAvg[0][1])}`:"–","Lowest average hold, NFL game lines"+(bookAvg.length>1?` (highest: ${bookAvg[bookAvg.length-1][0]} ${hp(bookAvg[bookAvg.length-1][1])})`:"")],[propAvg.length?`${propAvg[0][0]} ${hp(propAvg[0][1])}`:"–","Lowest average hold, player props"+(propAvg.length>1?` (highest: ${propAvg[propAvg.length-1][0]} ${hp(propAvg[propAvg.length-1][1])})`:"")]];
   document.getElementById("shopKpis").innerHTML=[[A.length,"Arbitrage spots"],[M.length,"Middles"],[O.length,"Off-market books"],...holdK].map(([v,l])=>`<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join("");
   document.getElementById("shopStamp").textContent=`NFL lines ${LINES_UPDATED}; college prices ${CFB&&CFB.updated?CFB.updated.slice(0,16).replace("T"," "):"–"}.`}
+
+/* ---------- same-game parlay pricer: joint probabilities from the aligned props simulation ---------- */
+function sgpLegs(k){const G=GAMES[k],legs=[],fl=v=>v>0?"+"+v:v===0?"PK":String(v),act=pids=>i=>pids.every(id=>!isNaN(ST[id].py[i]));
+  const add=(id,label,hit,pids)=>legs.push({id,label,hit,pids});
+  if(GMS[k]){const M=GMS[k],T=GTS[k];
+    add("sh",`${G.home} ${fl(G.hs)}`,i=>M[i]+G.hs>0,[]);add("sa",`${G.away} ${fl(-G.hs)}`,i=>-M[i]-G.hs>0,[]);
+    add("to",`Over ${G.total}`,i=>T[i]>G.total,[]);add("tu",`Under ${G.total}`,i=>T[i]<G.total,[]);
+    add("mh",`${G.home} to win`,i=>M[i]>0,[]);add("ma",`${G.away} to win`,i=>M[i]<0,[])}
+  const seen=new Set();
+  for(const r of PROPS){if(!PROP_BOOKS.has(r.b))continue;const p=byId(r.pid);if(!p||!TEAMS[p.team]||TEAMS[p.team].g!==k||!ST[r.pid])continue;
+    const key=r.pid+r.m;if(seen.has(key))continue;seen.add(key);const a=ST[r.pid][MARKETS[r.m].k];
+    if(r.m==="anyTD"){add(key+"y",`${p.name} anytime TD`,i=>a[i]>=1,[r.pid]);continue}
+    const lab=MARKETS[r.m].lab.toLowerCase();add(key+"o",`${p.name} over ${r.line} ${lab}`,i=>a[i]>r.line,[r.pid]);add(key+"u",`${p.name} under ${r.line} ${lab}`,i=>a[i]<r.line,[r.pid])}
+  for(const L of legs){const bits=new Uint8Array(N),val=new Uint8Array(N);let h=0,v=0;for(let i=0;i<N;i++){const ok=L.pids.every(id=>!isNaN(ST[id].py[i]));if(!ok)continue;val[i]=1;v++;if(L.hit(i)){bits[i]=1;h++}}L.bits=bits;L.val=val;L.p=v?h/v:0}
+  return legs}
+function sgpJoint(sel){let h=0,v=0;for(let i=0;i<N;i++){if(!sel.every(L=>L.val[i]))continue;v++;if(sel.every(L=>L.bits[i]))h++}return v?h/v:0}
+let SGP={k:null,legs:[],on:new Set()};
+function renderSGP(){const gs=document.getElementById("sgpGame");if(!gs)return;
+  const now=Date.now(),ks=Object.keys(GAMES).filter(k=>{const t=kickTime(k);return (!t||t.getTime()>now)&&POOL.some(p=>TEAMS[p.team]&&TEAMS[p.team].g===k)});
+  if(!gs.options.length||gs.dataset.wk!==String(WEEK)){gs.innerHTML=ks.map(k=>`<option value="${k}">${GAMES[k].away} @ ${GAMES[k].home} · ${esc(GAMES[k].kick)}</option>`).join("");gs.dataset.wk=String(WEEK)}
+  const k=gs.value||ks[0];if(!k){document.getElementById("sgpLegs").innerHTML='<tr><td colspan="3" class="note">No upcoming games with priced players.</td></tr>';return}
+  if(SGP.k!==k){SGP={k,legs:sgpLegs(k),on:new Set()}}
+  const tb=document.getElementById("sgpLegs");
+  tb.innerHTML=SGP.legs.map((L,j)=>`<tr><td><input type="checkbox" data-j="${j}" ${SGP.on.has(j)?"checked":""} aria-label="${esc(L.label)}"></td><td>${esc(L.label)}</td><td class="num">${pc(L.p)}</td></tr>`).join("");
+  tb.querySelectorAll("input[data-j]").forEach(c=>c.addEventListener("change",()=>{const j=+c.dataset.j;if(c.checked){if(SGP.on.size>=6){c.checked=false;return}SGP.on.add(j)}else SGP.on.delete(j);sgpOut()}));
+  sgpOut();
+  // most correlated pairs among legs on the model's side (model gives each 50%+)
+  const fav=SGP.legs.filter(L=>L.p>=.5&&L.p<=.9),pairs=[];
+  for(let a=0;a<fav.length;a++)for(let b=a+1;b<fav.length;b++){const A=fav[a],B=fav[b];const gq=L=>/^[sm]/.test(L.id)&&L.id.length===2?"side":L.id.slice(0,-1);if(gq(A)===gq(B))continue;const j=sgpJoint([A,B]),ind=A.p*B.p;if(j>=.25)pairs.push({A,B,j,ind,lift:j/ind})}
+  pairs.sort((x,y)=>y.lift-x.lift);
+  document.getElementById("sgpPairs").innerHTML=pairs.slice(0,8).map(x=>`<tr><td>${esc(x.A.label)} <b>+</b> ${esc(x.B.label)}</td><td class="num">${pc(x.j)} (${p2am(x.j)})</td><td class="num">${pc(x.ind)}</td><td class="num"><b>${x.lift.toFixed(2)}</b></td></tr>`).join("")||'<tr><td colspan="4" class="note">No pair of model-side legs hits together 25%+ of the time.</td></tr>'}
+function sgpOut(){const sel=[...SGP.on].map(j=>SGP.legs[j]),out=document.getElementById("sgpOut");
+  if(!sel.length){out.innerHTML='<p class="note" style="margin:0">Tick legs on the left to price a parlay.</p>';return}
+  const j=sgpJoint(sel),ind=sel.reduce((x,L)=>x*L.p,1),px=parseFloat(document.getElementById("sgpPrice").value),bp=!isNaN(px)&&Math.abs(px)>=100?am2p(px):null;
+  out.innerHTML=[[`${pc(j)}`,`Chance all ${sel.length} legs hit (simulated together)`],[j>0?p2am(j):"–","Fair parlay price"],[`${pc(ind)} · ${ind>0?p2am(ind):"–"}`,"If the legs were independent"],[(ind>0?(j/ind).toFixed(2):"–"),"Correlation lift (above 1 = legs help each other)"],
+    ...(bp!=null?[[`${bp<j?"Pays more than fair":"Pays less than fair"}`,`Book price ${fmtO(px)} implies ${pc(bp)} vs fair ${pc(j)}`]]:[])].map(([v,l])=>`<div class="kpi"><b class="num" style="font-size:1.2rem">${v}</b><span>${l}</span></div>`).join("")}
 document.getElementById("wkEyebrow").textContent=`${SEASON} NFL · Week ${WEEK} · ${WEEK_DATES}`;document.getElementById("wkTitle").textContent=`Week ${WEEK} NFL Model`;
 renderGames();renderAddForm();setupLineForm();simulate();renderAll();
 try{renderTD()}catch(e){console.error(e)}
@@ -2149,6 +2268,8 @@ try{renderTracker()}catch(e){console.error(e)}
 ["trkLg","trkWk"].forEach(id=>document.getElementById(id).addEventListener("change",renderTracker));
 try{renderPropTracker()}catch(e){console.error(e)}
 try{renderShop()}catch(e){console.error(e)}
+try{renderSGP()}catch(e){console.error(e)}
+document.getElementById("sgpGame").addEventListener("change",renderSGP);document.getElementById("sgpPrice").addEventListener("input",sgpOut);document.getElementById("sgpClear").addEventListener("click",()=>{SGP.on.clear();renderSGP()});
 document.getElementById("ptWk").addEventListener("change",renderPropTracker);
 ["tdScope","tdAct"].forEach(id=>document.getElementById(id).addEventListener("change",renderTD));
 </script>
