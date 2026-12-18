@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16T09:52:34-05:00",
+ "as_of": "2026-12-18T18:15:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -160,19 +160,19 @@
    "altitude": true,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "px_spread_home": 102,
-   "px_spread_away": -122,
-   "px_over": -105,
-   "px_under": -115,
+   "px_spread_home": -118,
+   "px_spread_away": -102,
+   "px_over": -115,
+   "px_under": -105,
    "id": "ind-byu",
    "day": "Fri",
    "kickoff": "Fri 12/18 8:00 PM",
    "away": "Indiana",
    "home": "BYU",
-   "spread_home": -1.5,
-   "total": 44.5,
-   "ml_away": -108,
-   "ml_home": -112,
+   "spread_home": 1.5,
+   "total": 43.5,
+   "ml_away": -118,
+   "ml_home": -102,
    "venue_hfa": 3.5,
    "temp": null,
    "wind": 0,
@@ -180,47 +180,47 @@
    "rain": 0,
    "books": {
     "DraftKings": {
-     "spread_home": -1.5,
-     "px_spread_home": 102,
-     "px_spread_away": -122,
-     "total": 44.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": -108,
-     "ml_home": -112
+     "spread_home": 1.5,
+     "px_spread_home": -118,
+     "px_spread_away": -102,
+     "total": 43.5,
+     "px_over": -115,
+     "px_under": -105,
+     "ml_away": -118,
+     "ml_home": -102
     },
     "FanDuel": {
-     "spread_home": -1.5,
-     "px_spread_home": 100,
-     "px_spread_away": -120,
-     "total": 44.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": -110,
-     "ml_home": -110
-    },
-    "BetMGM": {
-     "spread_home": -1.5,
-     "px_spread_home": -108,
-     "px_spread_away": -120,
-     "total": 44.5,
-     "px_over": -102,
-     "px_under": -118,
-     "ml_away": -105,
-     "ml_home": -112
-    },
-    "Fanatics": {
-     "spread_home": -1.5,
-     "px_spread_home": 100,
-     "px_spread_away": -120,
-     "total": 44.0,
+     "spread_home": 1.5,
+     "px_spread_home": -114,
+     "px_spread_away": -106,
+     "total": 43.5,
      "px_over": -110,
      "px_under": -110,
-     "ml_away": -110,
-     "ml_home": -110
+     "ml_away": -115,
+     "ml_home": -104
+    },
+    "BetMGM": {
+     "spread_home": 1.0,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 43.5,
+     "px_over": -110,
+     "px_under": -108,
+     "ml_away": -115,
+     "ml_home": -105
+    },
+    "Fanatics": {
+     "spread_home": 1.0,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 43.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": -115,
+     "ml_home": -105
     }
    },
-   "injuries": "CFP first round, (9) Indiana at (8) BYU, LaVell Edwards Stadium, Provo. First availability report (Dec 15): Indiana out - C Bray Lynch, RG Joe Brunner, CB A.J. Harris, LS Drew Clausen. BYU out - starting DE Bodie Schoonover (hurt in the regular-season finale), RB Sione Moa, DE Vincent Tautua; questionable - TEs Roger Saleapaga II and Will Zundel. QB Josh Hoover isn't on the report. FanDuel's line was unchanged the morning after the report (Dec 16), so no adjustment. Line: BYU -1.5 at all four books (DraftKings had Indiana -1.5 on Dec 7). No current NWS forecast for Provo could be opened.",
+   "injuries": "CFP first round, (9) Indiana at (8) BYU, LaVell Edwards Stadium, Provo. First availability report (Dec 15): Indiana out - C Bray Lynch, RG Joe Brunner, CB A.J. Harris, LS Drew Clausen. BYU out - starting DE Bodie Schoonover (hurt in the regular-season finale), RB Sione Moa, DE Vincent Tautua; questionable - TEs Roger Saleapaga II and Will Zundel. QB Josh Hoover isn't on the report. FanDuel's line was unchanged the morning after the report (Dec 16), so no adjustment. Final availability report (Athlon Sports, Dec 18 4 PM ET): Indiana out - CB A.J. Harris (lower body), TE Parker Elmore, LS Drew Clausen, OL Joe Brunner, OL Bray Lynch. BYU out - RB Sione Moa (knee), DEs Bodie Schoonover and Vincent Tautua; TEs Roger Saleapaga II and Will Zundel questionable. No QB on either report; no opt-outs reported. Elmore is a depth TE, so no adjustment. Line (VegasInsider board, copy from Dec 18 9:40 AM ET): Indiana -1.5 at DraftKings and FanDuel, -1 at BetMGM and Fanatics; total 43.5. No current NWS forecast for Provo could be opened (weather.gov fetch failed).",
    "ats_away": "3-9",
    "ats_home": "7-4",
    "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15).",
@@ -248,6 +248,12 @@
      "d": "Dec 16",
      "s": -1.5,
      "t": 44.5,
+     "src": "VegasInsider board"
+    },
+    {
+     "d": "Dec 18 9:40 AM",
+     "s": 1.5,
+     "t": 43.5,
      "src": "VegasInsider board"
     }
    ]

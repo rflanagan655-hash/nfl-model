@@ -1,0 +1,7 @@
+# VegasInsider NCAAF board (https://www.vegasinsider.com/college-football/odds/las-vegas/), read Dec 18, 2026 ~6:15 PM ET by the CFB game-day update. The fetch tool served a stored copy retrieved 2026-12-18 14:40 UTC (9:40 AM ET); no newer copy could be read. Board columns: bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no HardRock column -> N/A; Kalshi in the RiversCasino slot). Rows verbatim (Total at offset 39881, ML at offset 79762). Open cells: spread IND -2.5 -115 / BYU +2.5 -105; total o/u42.5 -110/-110; ML IND -142 / BYU +120.
+IND@BYU spread-away: -1.5 -104 | -1 -110 | -1.5 -102 | -1 -105 | -1.5 -106 | N/A | -1 -110 | -1.5 +104 | -1.5 -102
+IND@BYU spread-home: +1.5 -116 | +1 -110 | +1.5 -118 | +1 -115 | +1.5 -114 | N/A | +1 -110 | +1.5 -108 | +1.5 -118
+IND@BYU total-over: o43.5 -113 | o43.5 -110 | o43.5 -115 | o43.5 -115 | o43.5 -110 | N/A | o43.5 -110 | o43.5 -100 | o43.5 -115
+IND@BYU total-under: u43.5 -107 | u43.5 -108 | u43.5 -105 | u43.5 -105 | u43.5 -110 | N/A | u43.5 -110 | u43.5 -104 | u43.5 -105
+IND@BYU ML-away: -118 | -115 | -118 | -120 | -115 | N/A | -115 | -108 | -118
+IND@BYU ML-home: -102 | -105 | -102 | +101 | -104 | N/A | -105 | +108 | -102
