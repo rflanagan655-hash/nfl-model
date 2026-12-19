@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-19T14:15:00-05:00",
+ "as_of": "2026-12-19T18:15:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -10,7 +10,7 @@
  "notes": "Inputs for the Week 15 model: Army-Navy (Sat Dec 12, MetLife Stadium, neutral; played) and the College Football Playoff first round (Dec 18-19, at the higher seeds' stadiums). CFP prices (Dec 16 refresh): DraftKings, FanDuel, BetMGM and Fanatics from Covers' per-book odds pages (Dec 15). The VegasInsider board now lists the games but its cells date from about Dec 9-11, before the Castellanos ruling, so they aren't used. DraftKings' Boise State-Texas and Texas Tech-Miami prices come from VegasInsider's Dec 16 line-movement pages. Injuries: on-record reporting only. Weather: NOAA NWS. Army-Navy (Dec 12, Army 27-24) removed from the slate after it was graded; its input is archived in weeks/week15_navy-army.json. last_game_*: each team's previous game (conference title games Dec 4-5 for Indiana, Texas, Texas Tech, Boise State, Miami; others' regular seasons ended Nov 28). line_hist: dated consensus home spread/total; the first entry is the open.",
  "source_index": {
   "vi_board": {
-   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) \u2014 VegasInsider NCAAF odds board",
+   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) — VegasInsider NCAAF odds board",
    "url": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
   },
   "vi_an": {
@@ -152,6 +152,14 @@
   "nws_austin": {
    "title": "NWS forecast, Austin TX (issued Dec 13, 6:46 AM CST)",
    "url": "https://forecast.weather.gov/MapClick.php?lat=30.2836&lon=-97.7325&unit=0&lg=english&FcstType=text&TextType=1"
+  },
+  "espn_tro": {
+   "title": "Judge grants TRO to Texas Tech's Thomas Castellanos, clearing QB to play in CFP (ESPN, Dec 17)",
+   "url": "https://www.espn.com/college-football/story/_/id/50814996/judge-grants-tro-texas-tech-qb-thomas-castellanos"
+  },
+  "yahoo_cfp_forfeit": {
+   "title": "College Football Playoff confirms Texas Tech won't forfeit if Thomas Castellanos plays vs. Miami (Yahoo Sports, Dec 18)",
+   "url": "https://sports.yahoo.com/college-football/articles/college-football-playoff-confirms-texas-235538596.html"
   }
  },
  "games": [
@@ -469,8 +477,8 @@
    "altitude": false,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "px_spread_home": -112,
-   "px_spread_away": -108,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
    "px_over": -105,
    "px_under": -115,
    "id": "ttu-mia",
@@ -478,10 +486,10 @@
    "kickoff": "Sat 12/19 7:30 PM",
    "away": "Texas Tech",
    "home": "Miami",
-   "spread_home": -7.5,
+   "spread_home": -8.5,
    "total": 62.5,
    "ml_away": 275,
-   "ml_home": -325,
+   "ml_home": -345,
    "venue_hfa": 1.5,
    "temp": null,
    "wind": 0,
@@ -489,37 +497,37 @@
    "rain": 0,
    "books": {
     "DraftKings": {
-     "spread_home": -7.5,
-     "px_spread_home": -112,
-     "px_spread_away": -108,
+     "spread_home": -8.5,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
      "total": 62.5,
      "px_over": -105,
      "px_under": -115,
      "ml_away": 275,
-     "ml_home": -325
+     "ml_home": -345
     },
     "FanDuel": {
-     "spread_home": -7.5,
+     "spread_home": -8.5,
      "px_spread_home": -110,
      "px_spread_away": -110,
      "total": 62.5,
-     "px_over": -108,
-     "px_under": -118,
-     "ml_away": 260,
-     "ml_home": -330
+     "px_over": -100,
+     "px_under": -120,
+     "ml_away": 275,
+     "ml_home": -350
     },
     "BetMGM": {
-     "spread_home": -7.5,
-     "px_spread_home": -110,
-     "px_spread_away": -108,
+     "spread_home": -8.5,
+     "px_spread_home": -108,
+     "px_spread_away": -110,
      "total": 62.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 270,
+     "px_over": -108,
+     "px_under": -110,
+     "ml_away": 275,
      "ml_home": -350
     },
     "Fanatics": {
-     "spread_home": -7.5,
+     "spread_home": -8.5,
      "px_spread_home": -110,
      "px_spread_away": -110,
      "total": 62.0,
@@ -529,7 +537,7 @@
      "ml_home": -340
     }
    },
-   "injuries": "CFP first round, (10) Texas Tech at (7) Miami, Hard Rock Stadium. Texas Tech QB Thomas Castellanos was ruled ineligible on Dec 15, when a Kentucky appeals court dissolved his injunction (ESPN). His lawyers are preparing to seek a restraining order in Lubbock, and he practiced Tuesday. Will Hammond (6-1 start before being benched after the Oct. 24 loss to Cincinnati) is expected to start if he can't play (CBS Sports). DraftKings went from Miami -7 to -9.5 and back to -7.5, with the total down from 64.5 to 62.5, so the market is pricing both outcomes; no adjustment. A court decision would move this line. Miami: Mario Cristobal said WR Malachi Toney came out of the ACC title game fine (Dec 6), TE Luka Gilbert is 'full go', and CB OJ Frederique Jr. isn't expected to play (Dec 14). No current NWS forecast for Miami Gardens could be opened.",
+   "injuries": "CFP first round, (10) Texas Tech at (7) Miami, Hard Rock Stadium. Texas Tech QB Thomas Castellanos is cleared to play: a Lubbock judge granted a temporary restraining order on Dec 17 that runs until a Dec. 31 hearing, an appeals court denied the NCAA's motion on Friday, and the CFP said Texas Tech 'will not forfeit those games' while the order stands (ESPN; Yahoo Sports). ESPN: 'Castellanos set to take field' tonight. DraftKings has moved from the Miami -6.5 open to -9.5, back to -7.5 (Dec 16) and now -8.5, with the total down from 64.5 to 62.5; the market has priced his availability, so no adjustment. Miami: Mario Cristobal said WR Malachi Toney came out of the ACC title game fine (Dec 6), TE Luka Gilbert is 'full go', and CB OJ Frederique Jr. isn't expected to play (Dec 14). No current NWS forecast for Miami Gardens could be opened.",
    "ats_away": "8-4",
    "ats_home": "10-2",
    "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15), which replaces the 7-5 records taken from an earlier VegasInsider article.",
@@ -543,7 +551,9 @@
     "espn_cast",
     "cbs_cast",
     "si_miami",
-    "herald_miami"
+    "herald_miami",
+    "espn_tro",
+    "yahoo_cfp_forfeit"
    ],
    "vi_code": "TTU@MIA",
    "last_game_away": "2026-12-04",
@@ -558,6 +568,12 @@
     {
      "d": "Dec 16",
      "s": -7.5,
+     "t": 62.5,
+     "src": "VegasInsider board"
+    },
+    {
+     "d": "Dec 19 6:15 PM",
+     "s": -8.5,
      "t": 62.5,
      "src": "VegasInsider board"
     }

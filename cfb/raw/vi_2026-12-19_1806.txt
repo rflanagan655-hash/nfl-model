@@ -1,0 +1,7 @@
+# VegasInsider NCAAF board (https://www.vegasinsider.com/college-football/odds/las-vegas/), read Dec 19, 2026 ~6:15 PM ET by the CFB game-day update (window: TTU@MIA only). Direct fetch refused (PROVENANCE_REQUIRED); reached via WebSearch result link. The fetch tool served a stored copy retrieved 2026-12-19 14:42 UTC (9:42 AM ET); no newer copy could be read. Board columns: Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no HardRock column -> N/A; Kalshi in the RiversCasino slot). Rows verbatim (Spread at offset 39881, Total at offset 79762, ML at offset 119643). Caesars spread signs printed reversed on the board (kept as printed; Caesars not used). Open cells: spread TTU +6.5 -105 / MIA -6.5 -115; total o/u64.5 -110/-110; ML TTU +200 / MIA -245.
+TTU@MIA spread-away: +8.5 -110 | +8.5 -110 | +8.5 -110 | -8.5 -109 | +8.5 -110 | N/A | +8.5 -110 | +9.5 -113 | +8.5 -110
+TTU@MIA spread-home: -8.5 -110 | -8.5 -108 | -8.5 -110 | +8.5 -112 | -8.5 -110 | N/A | -8.5 -110 | -9.5 +108 | -8.5 -110
+TTU@MIA total-over: o62.5 -103 | o62.5 -108 | o62.5 -105 | o62 -106 | o62.5 -100 | N/A | o62 -110 | o62.5 -100 | o62.5 -105
+TTU@MIA total-under: u62.5 -117 | u62.5 -110 | u62.5 -115 | u62 -114 | u62.5 -120 | N/A | u62 -110 | u62.5 -104 | u62.5 -115
+TTU@MIA ML-away: +275 | +275 | +275 | +265 | +275 | N/A | +270 | +285 | +275
+TTU@MIA ML-home: -350 | -350 | -345 | -335 | -350 | N/A | -340 | -300 | -345
