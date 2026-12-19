@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-18T18:15:00-05:00",
+ "as_of": "2026-12-19T14:15:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -395,36 +395,36 @@
     },
     "FanDuel": {
      "spread_home": -18.5,
+     "px_spread_home": -115,
+     "px_spread_away": -105,
+     "total": 51.5,
+     "px_over": -105,
+     "px_under": -115,
+     "ml_away": 800,
+     "ml_home": -1400
+    },
+    "BetMGM": {
+     "spread_home": -19.0,
+     "px_spread_home": -110,
+     "px_spread_away": -108,
+     "total": 51.5,
+     "px_over": -105,
+     "px_under": -112,
+     "ml_away": 775,
+     "ml_home": -1100
+    },
+    "Fanatics": {
+     "spread_home": -19.0,
      "px_spread_home": -110,
      "px_spread_away": -110,
      "total": 51.5,
      "px_over": -105,
      "px_under": -115,
-     "ml_away": 810,
-     "ml_home": -1450
-    },
-    "BetMGM": {
-     "spread_home": -18.5,
-     "px_spread_home": -110,
-     "px_spread_away": -108,
-     "total": 51.5,
-     "px_over": -108,
-     "px_under": -110,
-     "ml_away": 825,
-     "ml_home": -1205
-    },
-    "Fanatics": {
-     "spread_home": -18.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 51.0,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 800,
-     "ml_home": -1300
+     "ml_away": 700,
+     "ml_home": -1100
     }
    },
-   "injuries": "CFP first round, (12) Boise State at (5) Texas, Darrell K Royal-Texas Memorial Stadium. QB Arch Manning, seen in a sling after the SEC title game, practiced in full pads and said he's 'ready to go'; Steve Sarkisian said he's okay (Dec 14-15). RB Hollywood Smothers (knee) and DT Hero Kanu (arm) didn't practice Tuesday and aren't expected to play (Texas Longhorns On SI). No Boise State absences found in established reporting. The line has come down from Texas -20.5 to -18.5, so no adjustment. NWS (issued Dec 13): Saturday partly sunny, high near 61, 30% chance of showers; no wind given.",
+   "injuries": "CFP first round, (12) Boise State at (5) Texas, Darrell K Royal-Texas Memorial Stadium. QB Arch Manning, seen in a sling after the SEC title game, practiced in full pads and said he's 'ready to go'; Steve Sarkisian said he's okay (Dec 14-15). RB Hollywood Smothers (knee) and DT Hero Kanu (arm) didn't practice Tuesday and aren't expected to play (Texas Longhorns On SI). Initial CFP availability report (Dec 16-17, as summarized by EssentiallySports): Texas OUT OT Trevor Goosby (patellar tendon, out since October), TE Nick Townsend, DL Hero Kanu, RB Hollywood Smothers, DB Kobe Black, OL Laurence Seymore III; Arch Manning not listed. Boise State OUT DB Josiah Alanis, DL Mikaio Edward, OL Carson Rasmussen; DB Demetrius Freeney Jr. questionable; RB Dylan Riley not listed. No opt-outs reported. The line has come down from the Texas -21 open to -18.5/-19, which already prices these absences, so no adjustment. NWS (issued Dec 13): Saturday partly sunny, high near 61, 30% chance of showers; no wind given. NWS forecast could not be refreshed on Dec 19 (only a stale stored page was served), so the Dec 13 values are kept.",
    "ats_away": "5-7",
    "ats_home": "6-6-1",
    "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15).",
@@ -452,6 +452,12 @@
     },
     {
      "d": "Dec 16",
+     "s": -18.5,
+     "t": 51.5,
+     "src": "VegasInsider board"
+    },
+    {
+     "d": "Dec 19 2:15 PM",
      "s": -18.5,
      "t": 51.5,
      "src": "VegasInsider board"

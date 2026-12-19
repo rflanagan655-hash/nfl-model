@@ -1,0 +1,7 @@
+# VegasInsider NCAAF board (https://www.vegasinsider.com/college-football/odds/las-vegas/), read Dec 19, 2026 ~2:15 PM ET by the CFB game-day update (window: BSU@TEX only). The fetch tool served a stored copy retrieved 2026-12-19 14:42 UTC (9:42 AM ET); no newer copy could be read. Board columns: Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no HardRock column -> N/A; Kalshi in the RiversCasino slot). Rows verbatim (Total at offset 79762, ML at offsets 79762/119643). Open cells: spread BSU +21 -110 / TEX -21 -110; total o/u49.5 -115/-105; ML BSU +850 / TEX -1450.
+BSU@TEX spread-away: +18.5 -107 | +19 -108 | +18.5 -105 | +18.5 -106 | +18.5 -105 | N/A | +19 -110 | +17.5 +108 | +18.5 -105
+BSU@TEX spread-home: -18.5 -113 | -19 -110 | -18.5 -115 | -18.5 -114 | -18.5 -115 | N/A | -19 -110 | -17.5 -117 | -18.5 -115
+BSU@TEX total-over: o51.5 -105 | o51.5 -105 | o51.5 -108 | o51.5 -109 | o51.5 -105 | N/A | o51.5 -105 | o51.5 -100 | o51.5 -108
+BSU@TEX total-under: u51.5 -115 | u51.5 -112 | u51.5 -112 | u51.5 -112 | u51.5 -115 | N/A | u51.5 -115 | u51.5 -108 | u51.5 -112
+BSU@TEX ML-away: +750 | +775 | +700 | +750 | +800 | N/A | +700 | +809 | +700
+BSU@TEX ML-home: -1200 | -1100 | -1100 | -1250 | -1400 | N/A | -1100 | -900 | -1100
