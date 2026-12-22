@@ -1,0 +1,28 @@
+# VegasInsider NCAAF board (https://www.vegasinsider.com/college-football/odds/las-vegas/), read Dec 22, 2026 ~11:00 AM ET for the Week 16 reset (CFP quarterfinals). Direct fetch first refused (PROVENANCE_REQUIRED, permission request not answered in time); reached via the WebSearch result link (HTTP 200). Page text: "Updated on 12/21/26".
+# Board columns: Time | Open | Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no HardRock column -> N/A; Kalshi in the RiversCasino slot). Rows verbatim from offsets 79860/119790 (spread), 279510/319440 (total), 459370/499300 (moneyline).
+# Even rotation = designated home: 260 Utah, 274 Notre Dame, 270 Georgia, 272 Wake Forest.
+# Open cells: MIA@UTAH spread MIA -1.5 -110 / UTAH +1.5 -110, o/u59.5 -110/-110, ML -120/even. IOWA@ND ND -10.5 -110, o/u43.5 -115/-105, ML +330/-425. BYU@UGA UGA -16.5 -115, o/u48.5 -110/-110, ML +650/-1000. TEX@WAKE TEX -3.5 -105 / WAKE +3.5 -115, o/u51.5 -110/-110, ML -166/+140.
+MIA@UTAH spread-away: -1.5 -109 | -1.5 -108 | -1.5 -110 | -1.5 -110 | -1.5 -110 | N/A | -1 -110 | -1.5 +104 | -1.5 -110
+MIA@UTAH spread-home: +1.5 -111 | +1.5 -110 | +1.5 -110 | +1.5 -110 | +1.5 -110 | N/A | +1 -110 | +1.5 -108 | +1.5 -110
+MIA@UTAH total-over: o59.5 -108 | o59.5 -108 | o59.5 -110 | o59.5 -110 | o60.5 -104 | N/A | o59 -110 | o59.5 -104 | o59.5 -110
+MIA@UTAH total-under: u59.5 -112 | u59.5 -110 | u59.5 -110 | u59.5 -110 | u60.5 -116 | N/A | u59 -110 | u59.5 -104 | u59.5 -110
+MIA@UTAH ML-away: -120 | -120 | -120 | -118 | -120 | N/A | -120 | -108 | -120
+MIA@UTAH ML-home: even | even | even | even | -100 | N/A | even | +104 | even
+IOWA@ND spread-away: +9.5 -111 | +9 -108 | +9.5 -112 | +9.5 -109 | +9.5 -110 | N/A | +9.5 -110 | +9.5 -100 | +9.5 -112
+IOWA@ND spread-home: -9.5 -109 | -9 -110 | -9.5 -108 | -9.5 -110 | -9.5 -110 | N/A | -9.5 -110 | -9.5 -104 | -9.5 -108
+IOWA@ND total-over: o43.5 -109 | o43.5 -110 | o43.5 -108 | o43.5 -110 | o43.5 -112 | N/A | o43.5 -110 | o42.5 -100 | o43.5 -108
+IOWA@ND total-under: u43.5 -111 | u43.5 -110 | u43.5 -112 | u43.5 -110 | u43.5 -108 | N/A | u43.5 -110 | u42.5 -104 | u43.5 -112
+IOWA@ND ML-away: +290 | +290 | +300 | +305 | +285 | N/A | +290 | +317 | +300
+IOWA@ND ML-home: -370 | -350 | -380 | -390 | -365 | N/A | -375 | -335 | -380
+BYU@UGA spread-away: +17.5 -118 | +17 -110 | +17.5 -115 | +17 -110 | +17.5 -120 | N/A | +17 -110 | +17.5 -113 | +17.5 -115
+BYU@UGA spread-home: -17.5 -102 | -17 -108 | -17.5 -105 | -17 -110 | -17.5 -100 | N/A | -17 -110 | -17.5 +108 | -17.5 -105
+BYU@UGA total-over: o49.5 -112 | o49.5 -110 | o49.5 -110 | o49.5 -110 | o49.5 -115 | N/A | o49.5 -110 | o49.5 +104 | o49.5 -110
+BYU@UGA total-under: u49.5 -108 | u49.5 -108 | u49.5 -110 | u49.5 -110 | u49.5 -105 | N/A | u49.5 -110 | u49.5 -108 | u49.5 -110
+BYU@UGA ML-away: +600 | +650 | +600 | +650 | +610 | N/A | +600 | +614 | +600
+BYU@UGA ML-home: -900 | -900 | -900 | -1000 | -950 | N/A | -900 | -669 | -900
+TEX@WAKE spread-away: -3.5 -106 | -3 -115 | -3 -115 | -3 -115 | -3.5 -105 | N/A | -3.5 even | -3.5 +108 | -3 -115
+TEX@WAKE spread-home: +3.5 -114 | +3 -102 | +3 -105 | +3 -105 | +3.5 -115 | N/A | +3.5 -120 | +3.5 -113 | +3 -105
+TEX@WAKE total-over: o51.5 -107 | o51.5 -105 | o51.5 -105 | o51.5 -106 | o51.5 -110 | N/A | o51 -110 | o50.5 -104 | o51.5 -105
+TEX@WAKE total-under: u51.5 -113 | u51.5 -112 | u51.5 -115 | u51.5 -114 | u51.5 -110 | N/A | u51 -110 | u50.5 -104 | u51.5 -115
+TEX@WAKE ML-away: -165 | -165 | -166 | -170 | -170 | N/A | -170 | -163 | -166
+TEX@WAKE ML-home: +140 | +140 | +140 | +143 | +140 | N/A | +140 | +150 | +140

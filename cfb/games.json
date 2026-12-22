@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-19T18:15:00-05:00",
+ "as_of": "2026-12-22T11:30:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -7,577 +7,490 @@
   "BetMGM",
   "Fanatics"
  ],
- "notes": "Inputs for the Week 15 model: Army-Navy (Sat Dec 12, MetLife Stadium, neutral; played) and the College Football Playoff first round (Dec 18-19, at the higher seeds' stadiums). CFP prices (Dec 16 refresh): DraftKings, FanDuel, BetMGM and Fanatics from Covers' per-book odds pages (Dec 15). The VegasInsider board now lists the games but its cells date from about Dec 9-11, before the Castellanos ruling, so they aren't used. DraftKings' Boise State-Texas and Texas Tech-Miami prices come from VegasInsider's Dec 16 line-movement pages. Injuries: on-record reporting only. Weather: NOAA NWS. Army-Navy (Dec 12, Army 27-24) removed from the slate after it was graded; its input is archived in weeks/week15_navy-army.json. last_game_*: each team's previous game (conference title games Dec 4-5 for Indiana, Texas, Texas Tech, Boise State, Miami; others' regular seasons ended Nov 28). line_hist: dated consensus home spread/total; the first entry is the open.",
+ "notes": "Inputs for the Week 16 model: College Football Playoff quarterfinals \u2014 Fiesta Bowl (Wed Dec 30, Glendale, dome), Cotton Bowl (Fri Jan 1 noon, Arlington, dome), Peach Bowl (Fri Jan 1 4 PM, Atlanta, dome) and Rose Bowl (Fri Jan 1 8 PM, Pasadena, outdoor); all neutral sites (venue_hfa 0), with the board's home designation (even rotation). First-round results: BYU 31 Indiana 21; Iowa 25 Tennessee 24; Texas 44 Boise State 18; Miami 35 Texas Tech 33 (2OT). Prices: DraftKings, FanDuel, BetMGM and Fanatics from the VegasInsider board (updated 12/21, read Dec 22). Injuries: on-record reporting only. Weather: NOAA NWS (no forecast reaches Jan 1 yet). last_game_*: first-round dates Dec 18-19 for BYU, Iowa, Texas, Miami; conference title games for Utah (Dec 4), Georgia and Wake Forest (Dec 5); Notre Dame's regular season ended Nov 28. line_hist: dated home spread/total; the first entry is the open (board Open column).",
  "source_index": {
   "vi_board": {
-   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) — VegasInsider NCAAF odds board",
+   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) and Open column \u2014 VegasInsider NCAAF odds board (updated 12/21/26, read Dec 22)",
    "url": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
   },
-  "vi_an": {
-   "title": "Navy vs Army line movements (VegasInsider, Dec 8)",
-   "url": "https://www.vegasinsider.com/college-football/matchups/army-vs-navy/line-movements/"
-  },
   "vi_matchups": {
-   "title": "NCAAF matchups and ATS trends (VegasInsider, Week 16 page, Dec 15)",
+   "title": "NCAAF matchups (VegasInsider, updated 12/21/26)",
    "url": "https://www.vegasinsider.com/college-football/matchups/"
   },
-  "fox_cfp": {
-   "title": "2026-27 CFP first-round odds: lines, spreads for all 4 games (FOX Sports Las Vegas, DraftKings, as of Dec 7)",
-   "url": "https://www.lvfoxsports.com/2026/12/06/2026-27-cfp-first-round-odds-lines-spreads-what-to-know-for-all-4-games/"
+  "vi_ats": {
+   "title": "College football against-the-spread records (VegasInsider)",
+   "url": "https://www.vegasinsider.com/college-football/against-the-spread/"
   },
-  "bbos_cfp": {
-   "title": "CFP first-round odds (The Best Bet on Sports, DraftKings, Dec 7)",
-   "url": "https://www.thebestbetonsports.com/blog/college-football-playoff-first-round-odds-betting-impact"
+  "ncaa_bracket": {
+   "title": "College Football Playoff bracket, schedule, scores (NCAA.com, Dec 20)",
+   "url": "https://www.ncaa.com/news/football/article/2026-12-19/college-football-playoff-bracket-schedule-scores-rankings"
   },
-  "cleatz_cfp": {
-   "title": "College Football Playoff first round odds and betting splits (Cleatz, Dec 8)",
-   "url": "https://cleatz.com/college-football-playoff-first-round-betting-report/"
+  "fbs_qf": {
+   "title": "College Football Playoff: 2026 quarterfinal matchups, schedule set (FBSchedules, Dec 20)",
+   "url": "https://fbschedules.com/college-football-playoff-2026-quarterfinal-matchups-schedule-set/"
   },
-  "cbs_bracket": {
-   "title": "2026 College Football Playoff bracket: schedule, kickoff times, locations (CBS Sports)",
-   "url": "https://www.cbssports.com/college-football/news/college-football-playoff-bracket-scores-2026-27/"
+  "wiki_cfp": {
+   "title": "2026\u201327 College Football Playoff (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff"
   },
-  "yahoo_cfp": {
-   "title": "College Football Playoff 2026-27 game times and TV schedule (Yahoo Sports)",
-   "url": "https://sports.yahoo.com/college-football/breaking-news/article/college-football-playoff-2026-27-game-times-and-tv-schedule-for-the-12-team-bracket-194051790.html"
+  "biglead_qf": {
+   "title": "Updated CFP bracket, TV schedule for quarterfinals (The Big Lead, Dec 20)",
+   "url": "https://www.thebiglead.com/updated-college-football-playoff-bracket-tv-schedule-2026-quarterfinals/"
   },
-  "cfbtrack_an": {
-   "title": "Navy vs Army 2026 preview: kickoff 3:00 PM ET, MetLife Stadium (CFBTrack)",
-   "url": "https://cfbtrack.com/games/matchup/2026/401862844"
+  "espn_qf_lines": {
+   "title": "Betting lines for the CFP quarterfinals (ESPN, DraftKings, Dec 21 12:00 PM ET)",
+   "url": "https://www.espn.com/espn/betting/story/_/id/50848792/2026-college-football-playoff-quarterfinals-betting-lines"
   },
-  "nws_metlife": {
-   "title": "NWS forecast, East Rutherford NJ (issued Dec 8, 7:58 AM)",
-   "url": "https://forecast.weather.gov/MapClick.php?lat=40.8175&lon=-74.0844&unit=0&lg=english&FcstType=text&TextType=1"
+  "realgm_qf": {
+   "title": "CFP quarterfinal opening lines (RealGM Wiretap citing ESPN, Dec 20 5:07 PM)",
+   "url": "https://football.realgm.com/wiretap/55516/CFP-Quarterfinal-Odds-Georgia-Notre-Dame-Texas-Miami-Favored"
   },
-  "ap_brandon": {
-   "title": "Tennessee QB Faizon Brandon to have season-ending knee surgery, AP source says (AP via KSL, Nov 30)",
-   "url": "https://www.ksl.com/article/51648906/tennessee-qb-faizon-brandon-to-have-season-ending-knee-surgery-ap-source-says"
+  "cbs_qf_open": {
+   "title": "CFP quarterfinals odds: opening lines (CBS Sports, DraftKings, Dec 20)",
+   "url": "https://www.cbssports.com/college-football/news/college-football-playoff-odds-2026-quarterfinals-bowl-games/"
   },
-  "cp_hoover": {
-   "title": "Cignetti: Josh Hoover close to 100 percent (ClutchPoints relaying ESPN's Adam Rittenberg, Nov 29)",
-   "url": "https://clutchpoints.com/ncaa-football/indiana-football-news-curt-cignetti-josh-hoover-injury-update-big-ten-championship-game"
+  "ap_mia": {
+   "title": "Mensah, Miami survive Texas Tech in 2OT; Mallory carted off (AP, Dec 20)",
+   "url": "https://www.wdbo.com/sports/mensah-miami-survive/ALRHVUKS4A52RMNUZU3CMJEDMU/"
   },
-  "sp_plus": {
-   "title": "SP+ ratings (cfbupdate.com, Dec 8)",
-   "url": "https://cfbupdate.com/sp-ratings"
+  "des_utah": {
+   "title": "Utah's approach during the playoff bye (Deseret News, Dec 18)",
+   "url": "https://deseret.com/sports/2026/12/18/utah-utes-approach-during-playoff-bye/"
   },
-  "cfbstats": {
-   "title": "Team stats: total offense/defense, turnovers, long plays (cfbstats.com)",
-   "url": "https://cfbstats.com/2026/leader/national/team/offense/split01/category10/sort01.html"
+  "sltrib_dampier": {
+   "title": "Devon Dampier announces return to Utah (Salt Lake Tribune, Dec 16)",
+   "url": "https://sltrib.com/sports/utah-utes/2026/12/16/devon-dampier-announces-return/"
   },
-  "cov_ind": {
-   "title": "Indiana vs BYU odds by sportsbook (Covers, Dec 15)",
-   "url": "https://www.covers.com/sport/football/ncaaf/matchup/396695/odds"
+  "ap_iowa": {
+   "title": "Iowa edges Tennessee 25-24 (AP, Dec 19)",
+   "url": "https://www.wsbtv.com/sports/fumble-scramble/BZPKURFJTI6QNKVKL43BRTFTQU/"
   },
-  "cov_iowa": {
-   "title": "Iowa vs Tennessee odds by sportsbook (Covers, Dec 15)",
-   "url": "https://www.covers.com/sport/football/ncaaf/matchup/396696/odds"
+  "ap_byu": {
+   "title": "Bachmeier leads BYU past Indiana (AP, Dec 18)",
+   "url": "https://www.tsn.ca/ncaa/football/article/bachmeier-leads-no-10-byu-to-cfp-win-over-defending-champion-indiana/"
   },
-  "cov_bsu": {
-   "title": "Boise State vs Texas odds by sportsbook (Covers, Dec 15)",
-   "url": "https://www.covers.com/sport/football/ncaaf/matchup/396697/odds"
+  "ap_peach": {
+   "title": "No. 1 Georgia, BYU meet in Peach Bowl (AP, Dec 19)",
+   "url": "https://abcnews.com/Sports/wireStory/1-georgia-10-byu-meet-peach-bowl-139061670"
   },
-  "cov_ttu": {
-   "title": "Texas Tech vs Miami odds by sportsbook (Covers, Dec 15, after the Castellanos ruling)",
-   "url": "https://www.covers.com/sport/football/ncaaf/matchup/396698/odds"
+  "ap_tex": {
+   "title": "Manning, Wingo power Texas past Boise State (AP, Dec 19)",
+   "url": "https://www.wpxi.com/sports/manning-wingo-power/NFXLF5F4KA4MNNNGYNW74TD3XA/?outputType=amp"
   },
-  "fox_dk15": {
-   "title": "CFP first-round odds, all 4 games (FOX Sports, DraftKings, as of Dec 15)",
-   "url": "https://www.foxsports.com/stories/college-football/2026-27-cfp-first-round-odds-lines-spreads-what-know-all-4-games"
+  "ap_wake": {
+   "title": "Wake Forest hires Matt Entz; Justin Kramer interim for the playoff (Spectrum News / AP, Dec 19)",
+   "url": "https://spectrumlocalnews.com/charlotte/sports/2026/12/19/wake-forest-football-coach-entz"
   },
-  "cbs_fd16": {
-   "title": "Bowl and CFP lines (CBS Sports, FanDuel, Dec 16, 8:54 AM ET)",
-   "url": "https://www.cbssports.com/betting/news/college-football-score-predictions-picks-for-bowls-playoffs-2026-27/"
-  },
-  "vi_ttu_lm": {
-   "title": "Texas Tech vs Miami line movements (VegasInsider, Dec 16)",
-   "url": "https://www.vegasinsider.com/college-football/matchups/miami-fl-vs-texas-tech/line-movements/"
-  },
-  "vi_bsu_lm": {
-   "title": "Boise State vs Texas line movements (VegasInsider, Dec 16)",
-   "url": "https://www.vegasinsider.com/college-football/matchups/boise-state-vs-texas/line-movements/"
-  },
-  "247_indbyu": {
-   "title": "Indiana vs BYU availability report (247Sports, Dec 15)",
-   "url": "https://247sports.com/college/indiana/article/indiana-vs-byu-injury-report-availability-report-aj-harris-bodie-schoonover-bray-lynch-college-football-playoff-cfb-first-round-294446765/"
-  },
-  "hoosier_avail": {
-   "title": "First availability report for IU vs. BYU (The Daily Hoosier, Dec 15)",
-   "url": "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-  },
-  "hawkeyes_inj": {
-   "title": "Ferentz injury update, Dec 14 (Hawkeyes Wire / USA Today Network via Yahoo)",
-   "url": "https://sports.yahoo.com/college-football/articles/iowa-football-updates-injury-front-001036298.html"
-  },
-  "hawkeyes_wallace": {
-   "title": "Iowa DB Jacob Wallace misses Tuesday practice (Hawkeyes Wire via Yahoo, Dec 15)",
-   "url": "https://sports.yahoo.com/college-football/articles/iowa-football-db-misses-tuesdays-220017323.html"
-  },
-  "rti_macintyre": {
-   "title": "MacIntyre and Heupel on his knee (Rocky Top Insider, Dec 14)",
-   "url": "https://www.rockytopinsider.com/2026/12/14/tennessee-quarterback-george-macintyre-updates-knee-injury-before-cfp-game-vs-iowa/"
-  },
-  "kns_lewis": {
-   "title": "Tennessee's injured list and Dylan Lewis's return (Knoxville News Sentinel via Yahoo, Dec 15)",
-   "url": "https://sports.yahoo.com/college-football/articles/tennessee-gets-dylan-lewis-back-161151926.html"
-  },
-  "cbs_manning": {
-   "title": "Arch Manning calms injury concerns (CBS Sports, Dec 14)",
-   "url": "https://www.cbssports.com/college-football/news/arch-manning-injury-concerns-future-texas-cfp-boise-state/"
-  },
-  "si_texas": {
-   "title": "Texas practice observations, Dec 15 (Texas Longhorns On SI via Yahoo)",
-   "url": "https://sports.yahoo.com/college-football/articles/texas-longhorns-practice-observations-injury-204302028.html"
-  },
-  "espn_cast": {
-   "title": "Court ruling puts status of Texas Tech QB Castellanos in question (ESPN, Dec 15)",
-   "url": "https://www.espn.com/college-football/story/_/id/50791213/court-ruling-puts-status-texas-tech-qb-castellanos-question"
-  },
-  "cbs_cast": {
-   "title": "Castellanos ruled ineligible; Will Hammond expected to start (CBS Sports, Dec 15)",
-   "url": "https://www.cbssports.com/college-football/news/texas-tech-qb-thomas-castellanos-ineligible-cfp-miami/"
-  },
-  "si_miami": {
-   "title": "Miami practice updates from Cristobal, Dec 14 (Miami On SI)",
-   "url": "https://www.si.com/college/miami/football/miami-receive-encouraging-practice-updates-key-players-ahead-texas-tech-matchup"
-  },
-  "herald_miami": {
-   "title": "Miami injury updates from Cristobal (Miami Herald via Yahoo, Dec 6)",
-   "url": "https://sports.yahoo.com/college-football/articles/injury-updates-miami-hurricanes-shift-220747508.html"
-  },
-  "nws_knox": {
-   "title": "NWS forecast, Knoxville TN (issued Dec 14, 6:25 AM)",
-   "url": "https://forecast.weather.gov/MapClick.php?CityName=Knoxville&state=TN&site=MRX&textField1=35.9746&textField2=-83.9463&e=0"
-  },
-  "nws_austin": {
-   "title": "NWS forecast, Austin TX (issued Dec 13, 6:46 AM CST)",
-   "url": "https://forecast.weather.gov/MapClick.php?lat=30.2836&lon=-97.7325&unit=0&lg=english&FcstType=text&TextType=1"
-  },
-  "espn_tro": {
-   "title": "Judge grants TRO to Texas Tech's Thomas Castellanos, clearing QB to play in CFP (ESPN, Dec 17)",
-   "url": "https://www.espn.com/college-football/story/_/id/50814996/judge-grants-tro-texas-tech-qb-thomas-castellanos"
-  },
-  "yahoo_cfp_forfeit": {
-   "title": "College Football Playoff confirms Texas Tech won't forfeit if Thomas Castellanos plays vs. Miami (Yahoo Sports, Dec 18)",
-   "url": "https://sports.yahoo.com/college-football/articles/college-football-playoff-confirms-texas-235538596.html"
+  "pickswise_qf": {
+   "title": "CFP quarterfinals opening lines (Pickswise, FanDuel, Dec 21; Notre Dame last played Nov 28 vs Syracuse)",
+   "url": "https://www.pickswise.com/college-football/news/college-football-playoff-quarterfinals-odds-opening-lines-and-early-best-bet/"
   }
  },
  "games": [
   {
-   "dome": false,
-   "altitude": true,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "px_spread_home": -118,
-   "px_spread_away": -102,
-   "px_over": -115,
-   "px_under": -105,
-   "id": "ind-byu",
-   "day": "Fri",
-   "kickoff": "Fri 12/18 8:00 PM",
-   "away": "Indiana",
-   "home": "BYU",
-   "spread_home": 1.5,
-   "total": 43.5,
-   "ml_away": -118,
-   "ml_home": -102,
-   "venue_hfa": 3.5,
+   "neutral": true,
+   "venue_hfa": 0,
+   "altitude": false,
    "temp": null,
    "wind": 0,
    "gust": 0,
    "rain": 0,
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "mia-utah",
+   "vi_code": "MIA@UTAH",
+   "day": "Wed",
+   "kickoff": "Wed 12/30 7:30 PM",
+   "away": "Miami",
+   "home": "Utah",
+   "site": "Fiesta Bowl",
+   "dome": true,
+   "last_game_away": "2026-12-19",
+   "last_game_home": "2026-12-04",
+   "line_hist": [
+    {
+     "d": "Dec 20",
+     "s": 1.5,
+     "t": 59.5,
+     "src": "VegasInsider board Open column (lines opened Dec 20 after the first round)"
+    },
+    {
+     "d": "Dec 22",
+     "s": 1.5,
+     "t": 59.5,
+     "src": "VegasInsider board"
+    }
+   ],
+   "spread_home": 1.5,
+   "total": 59.5,
+   "ml_away": -120,
+   "ml_home": 100,
+   "injuries": "CFP quarterfinal, Fiesta Bowl, State Farm Stadium (dome), neutral: (7) Miami vs (2) Utah (Utah has the home designation, even rotation 260). Miami beat Texas Tech 35-33 in double overtime Dec 19; QB Darian Mensah went 41 of 52 for 360 yards, and RB Javian Mallory was carted off in the second overtime with what AP called 'what appeared to be a lower leg injury' \u2014 no official word on his status yet. Utah (bye) QB Devon Dampier announced Dec 16 he is returning in 2027; coach Morgan Scalley said the team used 'the time off to get healthy' and RB Wayshawn Parker said 'I'm fully healthy' (Deseret News, Dec 18). Two non-starters (OL Reece Parmenter, S Marcus Wimberly) entered the portal. No adjustment: Mallory's status is unconfirmed and the line hasn't moved off the -1.5 open.",
+   "ats_away": "10-2",
+   "ats_home": "9-3",
+   "sources": [
+    "vi_board",
+    "ncaa_bracket",
+    "fbs_qf",
+    "wiki_cfp",
+    "vi_matchups",
+    "vi_ats",
+    "realgm_qf",
+    "espn_qf_lines",
+    "ap_mia",
+    "des_utah",
+    "sltrib_dampier"
+   ],
+   "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
    "books": {
     "DraftKings": {
      "spread_home": 1.5,
-     "px_spread_home": -118,
-     "px_spread_away": -102,
-     "total": 43.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": -118,
-     "ml_home": -102
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 59.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": -120,
+     "ml_home": 100
     },
     "FanDuel": {
      "spread_home": 1.5,
-     "px_spread_home": -114,
-     "px_spread_away": -106,
-     "total": 43.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": -115,
-     "ml_home": -104
-    },
-    "BetMGM": {
-     "spread_home": 1.0,
      "px_spread_home": -110,
      "px_spread_away": -110,
-     "total": 43.5,
-     "px_over": -110,
-     "px_under": -108,
-     "ml_away": -115,
-     "ml_home": -105
+     "total": 60.5,
+     "px_over": -104,
+     "px_under": -116,
+     "ml_away": -120,
+     "ml_home": -100
+    },
+    "BetMGM": {
+     "spread_home": 1.5,
+     "px_spread_home": -110,
+     "px_spread_away": -108,
+     "total": 59.5,
+     "px_over": -108,
+     "px_under": -110,
+     "ml_away": -120,
+     "ml_home": 100
     },
     "Fanatics": {
      "spread_home": 1.0,
      "px_spread_home": -110,
      "px_spread_away": -110,
-     "total": 43.5,
+     "total": 59.0,
      "px_over": -110,
      "px_under": -110,
-     "ml_away": -115,
-     "ml_home": -105
+     "ml_away": -120,
+     "ml_home": 100
     }
-   },
-   "injuries": "CFP first round, (9) Indiana at (8) BYU, LaVell Edwards Stadium, Provo. First availability report (Dec 15): Indiana out - C Bray Lynch, RG Joe Brunner, CB A.J. Harris, LS Drew Clausen. BYU out - starting DE Bodie Schoonover (hurt in the regular-season finale), RB Sione Moa, DE Vincent Tautua; questionable - TEs Roger Saleapaga II and Will Zundel. QB Josh Hoover isn't on the report. FanDuel's line was unchanged the morning after the report (Dec 16), so no adjustment. Final availability report (Athlon Sports, Dec 18 4 PM ET): Indiana out - CB A.J. Harris (lower body), TE Parker Elmore, LS Drew Clausen, OL Joe Brunner, OL Bray Lynch. BYU out - RB Sione Moa (knee), DEs Bodie Schoonover and Vincent Tautua; TEs Roger Saleapaga II and Will Zundel questionable. No QB on either report; no opt-outs reported. Elmore is a depth TE, so no adjustment. Line (VegasInsider board, copy from Dec 18 9:40 AM ET): Indiana -1.5 at DraftKings and FanDuel, -1 at BetMGM and Fanatics; total 43.5. No current NWS forecast for Provo could be opened (weather.gov fetch failed).",
-   "ats_away": "3-9",
-   "ats_home": "7-4",
-   "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15).",
-   "sources": [
-    "cov_ind",
-    "fox_dk15",
-    "cbs_fd16",
-    "cbs_bracket",
-    "yahoo_cfp",
-    "vi_matchups",
-    "247_indbyu",
-    "hoosier_avail"
-   ],
-   "vi_code": "IND@BYU",
-   "last_game_away": "2026-12-05",
+   }
+  },
+  {
+   "neutral": true,
+   "venue_hfa": 0,
+   "altitude": false,
+   "temp": null,
+   "wind": 0,
+   "gust": 0,
+   "rain": 0,
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -108,
+   "px_spread_away": -112,
+   "px_over": -108,
+   "px_under": -112,
+   "id": "iowa-nd",
+   "vi_code": "IOWA@ND",
+   "day": "Fri",
+   "kickoff": "Fri 1/1 12:00 PM",
+   "away": "Iowa",
+   "home": "Notre Dame",
+   "site": "Cotton Bowl",
+   "dome": true,
+   "last_game_away": "2026-12-19",
    "last_game_home": "2026-11-28",
    "line_hist": [
     {
-     "d": "Dec 7",
-     "s": 2.5,
-     "t": null,
-     "src": "AP bracket story (opening CFP lines)"
+     "d": "Dec 20",
+     "s": -10.5,
+     "t": 43.5,
+     "src": "VegasInsider board Open column (lines opened Dec 20 after the first round)"
     },
     {
-     "d": "Dec 16",
-     "s": -1.5,
-     "t": 44.5,
-     "src": "VegasInsider board"
-    },
-    {
-     "d": "Dec 18 9:40 AM",
-     "s": 1.5,
+     "d": "Dec 22",
+     "s": -9.5,
      "t": 43.5,
      "src": "VegasInsider board"
     }
-   ]
-  },
-  {
-   "dome": false,
-   "altitude": false,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "px_spread_home": -110,
-   "px_spread_away": -110,
-   "px_over": -120,
-   "px_under": 100,
-   "id": "iowa-tenn",
-   "day": "Sat",
-   "kickoff": "Sat 12/19 12:00 PM",
-   "away": "Iowa",
-   "home": "Tennessee",
-   "spread_home": -4.5,
-   "total": 36.5,
-   "ml_away": 185,
-   "ml_home": -225,
-   "venue_hfa": 3.5,
-   "temp": 45,
-   "wind": 0,
-   "gust": 0,
-   "rain": 0,
-   "books": {
-    "DraftKings": {
-     "spread_home": -4.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 36.5,
-     "px_over": -120,
-     "px_under": 100,
-     "ml_away": 185,
-     "ml_home": -225
-    },
-    "FanDuel": {
-     "spread_home": -4.5,
-     "px_spread_home": -114,
-     "px_spread_away": -106,
-     "total": 36.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 180,
-     "ml_home": -220
-    },
-    "BetMGM": {
-     "spread_home": -4.5,
-     "px_spread_home": -120,
-     "px_spread_away": -110,
-     "total": 36.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 180,
-     "ml_home": -220
-    },
-    "Fanatics": {
-     "spread_home": -4.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 36.5,
-     "px_over": -115,
-     "px_under": -105,
-     "ml_away": 180,
-     "ml_home": -220
-    }
-   },
-   "injuries": "CFP first round, (11) Iowa at (6) Tennessee, Neyland Stadium. Tennessee: QB Faizon Brandon is out for the season (knee); George MacIntyre starts and says his knee feels much better after the break, and Josh Heupel says he's 'feeling his best' (Dec 14). WR Mike Matthews, G Wendell Moe, G Nic Moore, DE Tyree Weathersby, S Edrees Farooq and TE Ethan Davis also remain out; S Dylan Lewis is back. Iowa: Kirk Ferentz ruled out RB Kamari Moulton and said he doesn't expect S Tyler Brown back (Dec 14); DB Jacob Wallace (six starts) missed Tuesday's practice, status not announced. Long-standing absences are priced; no adjustment. NWS (issued Dec 14): Saturday mostly sunny, high near 45; no wind or rain chance given.",
-   "ats_away": "8-3",
-   "ats_home": "7-3-1",
-   "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15).",
-   "sources": [
-    "cov_iowa",
-    "fox_dk15",
-    "cbs_fd16",
-    "cbs_bracket",
-    "yahoo_cfp",
-    "vi_matchups",
-    "ap_brandon",
-    "rti_macintyre",
-    "kns_lewis",
-    "hawkeyes_inj",
-    "hawkeyes_wallace",
-    "nws_knox"
    ],
-   "vi_code": "IOWA@TENN",
-   "last_game_away": "2026-11-28",
-   "last_game_home": "2026-11-28",
-   "line_hist": [
-    {
-     "d": "Dec 7",
-     "s": -6.0,
-     "t": null,
-     "src": "AP bracket story (opening CFP lines)"
-    },
-    {
-     "d": "Dec 16",
-     "s": -4.5,
-     "t": 36.5,
-     "src": "VegasInsider board"
-    }
-   ]
-  },
-  {
-   "dome": false,
-   "altitude": false,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
-   "px_over": -108,
-   "px_under": -112,
-   "id": "bsu-tex",
-   "day": "Sat",
-   "kickoff": "Sat 12/19 3:30 PM",
-   "away": "Boise State",
-   "home": "Texas",
-   "spread_home": -18.5,
-   "total": 51.5,
-   "ml_away": 700,
-   "ml_home": -1100,
-   "venue_hfa": 3.0,
-   "temp": 61,
-   "wind": 0,
-   "gust": 0,
-   "rain": 30,
+   "spread_home": -9.5,
+   "total": 43.5,
+   "ml_away": 300,
+   "ml_home": -380,
+   "injuries": "CFP quarterfinal, Cotton Bowl, AT&T Stadium (dome), neutral: (11) Iowa vs (3) Notre Dame (Notre Dame designated home, rotation 274). Iowa won 25-24 at Tennessee Dec 19 with Hank Brown at QB (32-yard TD pass and the go-ahead fumble-recovery TD, AP); no Iowa injuries were reported from the game. Earlier: RB Kamari Moulton had season-ending surgery (Ferentz, Dec 14). Notre Dame (last played Nov 28 vs Syracuse; 34-day layoff, the model's rest credit is capped at 10 days) has no reported injury, opt-out or portal news for QB CJ Carr or other starters as of Dec 22. No adjustment.",
+   "ats_away": "8-3",
+   "ats_home": "7-5",
+   "sources": [
+    "vi_board",
+    "ncaa_bracket",
+    "fbs_qf",
+    "wiki_cfp",
+    "vi_matchups",
+    "vi_ats",
+    "realgm_qf",
+    "espn_qf_lines",
+    "ap_iowa",
+    "pickswise_qf"
+   ],
+   "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
    "books": {
     "DraftKings": {
-     "spread_home": -18.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 51.5,
+     "spread_home": -9.5,
+     "px_spread_home": -108,
+     "px_spread_away": -112,
+     "total": 43.5,
      "px_over": -108,
      "px_under": -112,
-     "ml_away": 700,
-     "ml_home": -1100
+     "ml_away": 300,
+     "ml_home": -380
     },
     "FanDuel": {
-     "spread_home": -18.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 51.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 800,
-     "ml_home": -1400
-    },
-    "BetMGM": {
-     "spread_home": -19.0,
-     "px_spread_home": -110,
-     "px_spread_away": -108,
-     "total": 51.5,
-     "px_over": -105,
-     "px_under": -112,
-     "ml_away": 775,
-     "ml_home": -1100
-    },
-    "Fanatics": {
-     "spread_home": -19.0,
+     "spread_home": -9.5,
      "px_spread_home": -110,
      "px_spread_away": -110,
-     "total": 51.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 700,
-     "ml_home": -1100
-    }
-   },
-   "injuries": "CFP first round, (12) Boise State at (5) Texas, Darrell K Royal-Texas Memorial Stadium. QB Arch Manning, seen in a sling after the SEC title game, practiced in full pads and said he's 'ready to go'; Steve Sarkisian said he's okay (Dec 14-15). RB Hollywood Smothers (knee) and DT Hero Kanu (arm) didn't practice Tuesday and aren't expected to play (Texas Longhorns On SI). Initial CFP availability report (Dec 16-17, as summarized by EssentiallySports): Texas OUT OT Trevor Goosby (patellar tendon, out since October), TE Nick Townsend, DL Hero Kanu, RB Hollywood Smothers, DB Kobe Black, OL Laurence Seymore III; Arch Manning not listed. Boise State OUT DB Josiah Alanis, DL Mikaio Edward, OL Carson Rasmussen; DB Demetrius Freeney Jr. questionable; RB Dylan Riley not listed. No opt-outs reported. The line has come down from the Texas -21 open to -18.5/-19, which already prices these absences, so no adjustment. NWS (issued Dec 13): Saturday partly sunny, high near 61, 30% chance of showers; no wind given. NWS forecast could not be refreshed on Dec 19 (only a stale stored page was served), so the Dec 13 values are kept.",
-   "ats_away": "5-7",
-   "ats_home": "6-6-1",
-   "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15).",
-   "sources": [
-    "cov_bsu",
-    "vi_bsu_lm",
-    "fox_dk15",
-    "cbs_fd16",
-    "cbs_bracket",
-    "yahoo_cfp",
-    "vi_matchups",
-    "cbs_manning",
-    "si_texas",
-    "nws_austin"
-   ],
-   "vi_code": "BSU@TEX",
-   "last_game_away": "2026-12-05",
-   "last_game_home": "2026-12-05",
-   "line_hist": [
-    {
-     "d": "Dec 7",
-     "s": -21.0,
-     "t": null,
-     "src": "AP bracket story (opening CFP lines)"
+     "total": 43.5,
+     "px_over": -112,
+     "px_under": -108,
+     "ml_away": 285,
+     "ml_home": -365
     },
-    {
-     "d": "Dec 16",
-     "s": -18.5,
-     "t": 51.5,
-     "src": "VegasInsider board"
+    "BetMGM": {
+     "spread_home": -9.0,
+     "px_spread_home": -110,
+     "px_spread_away": -108,
+     "total": 43.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 290,
+     "ml_home": -350
     },
-    {
-     "d": "Dec 19 2:15 PM",
-     "s": -18.5,
-     "t": 51.5,
-     "src": "VegasInsider board"
+    "Fanatics": {
+     "spread_home": -9.5,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 43.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 290,
+     "ml_home": -375
     }
-   ]
+   }
   },
   {
-   "dome": false,
+   "neutral": true,
+   "venue_hfa": 0,
    "altitude": false,
-   "inj_adj_home": 0.0,
-   "inj_total_adj": 0,
-   "px_spread_home": -110,
-   "px_spread_away": -110,
-   "px_over": -105,
-   "px_under": -115,
-   "id": "ttu-mia",
-   "day": "Sat",
-   "kickoff": "Sat 12/19 7:30 PM",
-   "away": "Texas Tech",
-   "home": "Miami",
-   "spread_home": -8.5,
-   "total": 62.5,
-   "ml_away": 275,
-   "ml_home": -345,
-   "venue_hfa": 1.5,
    "temp": null,
    "wind": 0,
    "gust": 0,
    "rain": 0,
-   "books": {
-    "DraftKings": {
-     "spread_home": -8.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 62.5,
-     "px_over": -105,
-     "px_under": -115,
-     "ml_away": 275,
-     "ml_home": -345
-    },
-    "FanDuel": {
-     "spread_home": -8.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 62.5,
-     "px_over": -100,
-     "px_under": -120,
-     "ml_away": 275,
-     "ml_home": -350
-    },
-    "BetMGM": {
-     "spread_home": -8.5,
-     "px_spread_home": -108,
-     "px_spread_away": -110,
-     "total": 62.5,
-     "px_over": -108,
-     "px_under": -110,
-     "ml_away": 275,
-     "ml_home": -350
-    },
-    "Fanatics": {
-     "spread_home": -8.5,
-     "px_spread_home": -110,
-     "px_spread_away": -110,
-     "total": 62.0,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": 270,
-     "ml_home": -340
-    }
-   },
-   "injuries": "CFP first round, (10) Texas Tech at (7) Miami, Hard Rock Stadium. Texas Tech QB Thomas Castellanos is cleared to play: a Lubbock judge granted a temporary restraining order on Dec 17 that runs until a Dec. 31 hearing, an appeals court denied the NCAA's motion on Friday, and the CFP said Texas Tech 'will not forfeit those games' while the order stands (ESPN; Yahoo Sports). ESPN: 'Castellanos set to take field' tonight. DraftKings has moved from the Miami -6.5 open to -9.5, back to -7.5 (Dec 16) and now -8.5, with the total down from 64.5 to 62.5; the market has priced his availability, so no adjustment. Miami: Mario Cristobal said WR Malachi Toney came out of the ACC title game fine (Dec 6), TE Luka Gilbert is 'full go', and CB OJ Frederique Jr. isn't expected to play (Dec 14). No current NWS forecast for Miami Gardens could be opened.",
-   "ats_away": "8-4",
-   "ats_home": "10-2",
-   "trend_note": "ATS from VegasInsider's Week 16 matchups page (Dec 15), which replaces the 7-5 records taken from an earlier VegasInsider article.",
-   "sources": [
-    "cov_ttu",
-    "vi_ttu_lm",
-    "cbs_fd16",
-    "cbs_bracket",
-    "yahoo_cfp",
-    "vi_matchups",
-    "espn_cast",
-    "cbs_cast",
-    "si_miami",
-    "herald_miami",
-    "espn_tro",
-    "yahoo_cfp_forfeit"
-   ],
-   "vi_code": "TTU@MIA",
-   "last_game_away": "2026-12-04",
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -105,
+   "px_spread_away": -115,
+   "px_over": -110,
+   "px_under": -110,
+   "id": "byu-uga",
+   "vi_code": "BYU@UGA",
+   "day": "Fri",
+   "kickoff": "Fri 1/1 4:00 PM",
+   "away": "BYU",
+   "home": "Georgia",
+   "site": "Peach Bowl",
+   "dome": true,
+   "last_game_away": "2026-12-18",
    "last_game_home": "2026-12-05",
    "line_hist": [
     {
-     "d": "Dec 7",
-     "s": -6.5,
-     "t": null,
-     "src": "AP bracket story (opening CFP lines)"
+     "d": "Dec 20",
+     "s": -16.5,
+     "t": 48.5,
+     "src": "VegasInsider board Open column (lines opened Dec 20 after the first round)"
     },
     {
-     "d": "Dec 16",
-     "s": -7.5,
-     "t": 62.5,
-     "src": "VegasInsider board"
-    },
-    {
-     "d": "Dec 19 6:15 PM",
-     "s": -8.5,
-     "t": 62.5,
+     "d": "Dec 22",
+     "s": -17.5,
+     "t": 49.5,
      "src": "VegasInsider board"
     }
-   ]
+   ],
+   "spread_home": -17.5,
+   "total": 49.5,
+   "ml_away": 600,
+   "ml_home": -900,
+   "injuries": "CFP quarterfinal, Peach Bowl, Mercedes-Benz Stadium (dome), neutral: (8) BYU vs (1) Georgia (Georgia designated home, rotation 270). BYU beat defending champion Indiana 31-21 Dec 18; QB Bear Bachmeier passed for 169 yards and 3 TDs and ran for 73 (AP), with no injuries reported. Pre-first-round outs (DE Bodie Schoonover, DE Vincent Tautua, RB Sione Moa) were already priced. Georgia (bye since the SEC title game Dec 5) QB Gunner Stockton (2,878 yards, 27 TD, 4 INT) has no reported injury; no Georgia opt-out or portal news found. The line has moved from Georgia -16.5 to -17.5 with the total up a point; no further adjustment.",
+   "ats_away": "7-4",
+   "ats_home": "10-2",
+   "sources": [
+    "vi_board",
+    "ncaa_bracket",
+    "fbs_qf",
+    "wiki_cfp",
+    "vi_matchups",
+    "vi_ats",
+    "realgm_qf",
+    "espn_qf_lines",
+    "ap_byu",
+    "ap_peach"
+   ],
+   "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
+   "books": {
+    "DraftKings": {
+     "spread_home": -17.5,
+     "px_spread_home": -105,
+     "px_spread_away": -115,
+     "total": 49.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 600,
+     "ml_home": -900
+    },
+    "FanDuel": {
+     "spread_home": -17.5,
+     "px_spread_home": -100,
+     "px_spread_away": -120,
+     "total": 49.5,
+     "px_over": -115,
+     "px_under": -105,
+     "ml_away": 610,
+     "ml_home": -950
+    },
+    "BetMGM": {
+     "spread_home": -17.0,
+     "px_spread_home": -108,
+     "px_spread_away": -110,
+     "total": 49.5,
+     "px_over": -110,
+     "px_under": -108,
+     "ml_away": 650,
+     "ml_home": -900
+    },
+    "Fanatics": {
+     "spread_home": -17.0,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 49.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 600,
+     "ml_home": -900
+    }
+   }
+  },
+  {
+   "neutral": true,
+   "venue_hfa": 0,
+   "altitude": false,
+   "temp": null,
+   "wind": 0,
+   "gust": 0,
+   "rain": 0,
+   "inj_adj_home": 0.0,
+   "inj_total_adj": 0,
+   "px_spread_home": -105,
+   "px_spread_away": -115,
+   "px_over": -105,
+   "px_under": -115,
+   "id": "tex-wake",
+   "vi_code": "TEX@WAKE",
+   "day": "Fri",
+   "kickoff": "Fri 1/1 8:00 PM",
+   "away": "Texas",
+   "home": "Wake Forest",
+   "site": "Rose Bowl",
+   "dome": false,
+   "last_game_away": "2026-12-19",
+   "last_game_home": "2026-12-05",
+   "line_hist": [
+    {
+     "d": "Dec 20",
+     "s": 3.5,
+     "t": 51.5,
+     "src": "VegasInsider board Open column (lines opened Dec 20 after the first round)"
+    },
+    {
+     "d": "Dec 22",
+     "s": 3.0,
+     "t": 51.5,
+     "src": "VegasInsider board"
+    }
+   ],
+   "spread_home": 3.0,
+   "total": 51.5,
+   "ml_away": -166,
+   "ml_home": 140,
+   "injuries": "CFP quarterfinal, Rose Bowl, Pasadena (outdoor), neutral: (5) Texas vs (4) Wake Forest (Wake Forest designated home, rotation 272). Texas beat Boise State 44-18 Dec 19; QB Arch Manning (3 TD passes) is past the shoulder issue from the SEC title game \u2014 AP: 'the sling is gone' \u2014 and no new injuries were reported. Wake Forest: head coach Jake Dickert left for Michigan; assistant head coach Justin Kramer is interim coach for the playoff and Wake hired Matt Entz (AP, Dec 19). On3 reported (Dec 20) Michigan is hiring OC Rob Ezell; whether he coaches the Rose Bowl is unconfirmed. QB Gio Lopez has no injury or opt-out news. The line has drifted from Texas -3.5 to -3; no adjustment beyond that. Weather: no NWS forecast reaches Jan 1 yet.",
+   "ats_away": "6-6-1",
+   "ats_home": "9-3",
+   "sources": [
+    "vi_board",
+    "ncaa_bracket",
+    "fbs_qf",
+    "wiki_cfp",
+    "vi_matchups",
+    "vi_ats",
+    "realgm_qf",
+    "espn_qf_lines",
+    "ap_tex",
+    "ap_wake"
+   ],
+   "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
+   "books": {
+    "DraftKings": {
+     "spread_home": 3.0,
+     "px_spread_home": -105,
+     "px_spread_away": -115,
+     "total": 51.5,
+     "px_over": -105,
+     "px_under": -115,
+     "ml_away": -166,
+     "ml_home": 140
+    },
+    "FanDuel": {
+     "spread_home": 3.5,
+     "px_spread_home": -115,
+     "px_spread_away": -105,
+     "total": 51.5,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": -170,
+     "ml_home": 140
+    },
+    "BetMGM": {
+     "spread_home": 3.0,
+     "px_spread_home": -102,
+     "px_spread_away": -115,
+     "total": 51.5,
+     "px_over": -105,
+     "px_under": -112,
+     "ml_away": -165,
+     "ml_home": 140
+    },
+    "Fanatics": {
+     "spread_home": 3.5,
+     "px_spread_home": -120,
+     "px_spread_away": 100,
+     "total": 51.0,
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": -170,
+     "ml_home": 140
+    }
+   }
   }
  ]
 }

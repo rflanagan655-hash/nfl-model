@@ -1,10 +1,10 @@
-# cfbstats.com 2026 Total Defense, all games through 11/28/2026 (read Dec 1). All 138 rows verbatim (reads at offsets 0, ~40000, 75000).
+# cfbstats.com 2026 Total Defense. 13 teams verbatim through 12/19/2026 (stored copy retrieved 2026-12-21 16:47 UTC, read Dec 22): those whose offense AND defense rows were in the readable top 60 of both tables (the fetch tool cut each page at row 61). All other rows, including Iowa and Texas, carry over from the Dec 1 read (through 11/28/2026) so each team's offense and defense cover the same games.
 New Mexico|12|702|3075|4.38|256.3
 Notre Dame|12|706|3080|4.36|256.7
-Georgia|12|728|3105|4.27|258.8
+Georgia|13|792|3394|4.29|261.1
 Wisconsin|12|759|3180|4.19|265.0
 LSU|12|739|3209|4.34|267.4
-UCLA|12|766|3278|4.28|273.2
+UCLA|13|828|3581|4.32|275.5
 Tennessee|12|732|3313|4.53|276.1
 North Dakota State|12|731|3320|4.54|276.7
 Nebraska|12|701|3349|4.78|279.1
@@ -12,18 +12,18 @@ Ohio State|12|740|3387|4.58|282.3
 Iowa|12|739|3399|4.60|283.3
 Air Force|12|620|3433|5.54|286.1
 Texas|12|808|3484|4.31|290.3
-Indiana|12|781|3500|4.48|291.7
+Indiana|14|910|4121|4.53|294.4
 Oklahoma|12|677|3533|5.22|294.4
-Liberty|12|726|3534|4.87|294.5
+Liberty|13|795|3867|4.86|297.5
 Penn State|12|713|3544|4.97|295.3
 Michigan|12|749|3545|4.73|295.4
-Georgia Southern|12|731|3560|4.87|296.7
-Miami (FL)|12|728|3596|4.94|299.7
+Georgia Southern|13|795|3914|4.92|301.1
+Miami (FL)|14|857|4343|5.07|310.2
 UAB|12|763|3635|4.76|302.9
-BYU|12|784|3638|4.64|303.2
-Toledo|12|800|3663|4.58|305.3
-Wake Forest|12|809|3684|4.55|307.0
-Alabama|12|741|3724|5.03|310.3
+BYU|13|839|3991|4.76|307.0
+Toledo|13|853|3892|4.56|299.4
+Wake Forest|13|875|4034|4.61|310.3
+Alabama|13|800|4160|5.20|320.0
 FIU|12|725|3763|5.19|313.6
 Nevada|12|783|3792|4.84|316.0
 Duke|12|761|3819|5.02|318.3
@@ -36,19 +36,19 @@ Pittsburgh|12|795|3951|4.97|329.3
 Clemson|12|789|3961|5.02|330.1
 Massachusetts|12|769|3963|5.15|330.3
 Hawaii|12|707|3985|5.64|332.1
-Louisiana Tech|12|784|3990|5.09|332.5
+Louisiana Tech|13|844|4508|5.34|346.8
 Oregon|12|795|4010|5.04|334.2
 Michigan State|12|739|4053|5.48|337.8
 Arizona State|12|762|4089|5.37|340.8
 Minnesota|12|723|4104|5.68|342.0
-Utah|12|782|4152|5.31|346.0
+Utah|13|850|4497|5.29|345.9
 USC|12|735|4160|5.66|346.7
 Western Michigan|12|782|4190|5.36|349.2
 Washington|12|788|4208|5.34|350.7
 Troy|12|760|4212|5.54|351.0
 Florida|12|793|4215|5.32|351.3
 Louisiana|12|786|4219|5.37|351.6
-James Madison|12|835|4224|5.06|352.0
+James Madison|12|834|4224|5.06|352.0
 Virginia|12|799|4233|5.30|352.8
 Virginia Tech|12|768|4237|5.52|353.1
 Old Dominion|12|844|4239|5.02|353.3

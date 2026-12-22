@@ -1,57 +1,57 @@
-# cfbstats.com 2026 Total Offense, all games through 11/28/2026 (read Dec 1). All 138 rows verbatim (reads at offsets 0, 39906, 75000).
+# cfbstats.com 2026 Total Offense. 13 teams verbatim through 12/19/2026 (stored copy retrieved 2026-12-21 16:47 UTC, read Dec 22): those whose offense AND defense rows were in the readable top 60 of both tables (the fetch tool cut each page at row 61). All other rows, including Iowa and Texas, carry over from the Dec 1 read (through 11/28/2026) so each team's offense and defense cover the same games.
 Oklahoma State|12|875|6232|7.12|519.3
 Texas State|12|902|6144|6.81|512.0
 Memphis|12|845|6139|7.27|511.6
-Miami (FL)|12|844|6110|7.24|509.2
+Miami (FL)|14|998|6848|6.86|489.1
 North Texas|12|861|5973|6.94|497.8
-Wake Forest|12|796|5895|7.41|491.3
+Wake Forest|13|851|6237|7.33|479.8
 Boise State|12|831|5756|6.93|479.7
 Oregon State|12|838|5746|6.86|478.8
 Houston|12|858|5739|6.69|478.3
 LSU|12|939|5722|6.09|476.8
-Utah|12|824|5665|6.88|472.1
-Georgia|12|760|5577|7.34|464.8
+Utah|13|905|6188|6.84|476.0
+Georgia|13|829|5974|7.21|459.5
 West Virginia|12|903|5492|6.08|457.7
-James Madison|12|841|5468|6.50|455.7
+James Madison|12|840|5476|6.52|456.3
 Louisville|12|785|5444|6.94|453.7
 Notre Dame|12|801|5438|6.79|453.2
 Ohio State|12|819|5399|6.59|449.9
 Florida Atlantic|12|927|5398|5.82|449.8
-Liberty|12|772|5359|6.94|446.6
+Liberty|13|819|5632|6.88|433.2
 Texas Tech|12|809|5347|6.61|445.6
 Kansas|12|889|5336|6.00|444.7
 SMU|12|823|5333|6.48|444.4
 Connecticut|12|785|5302|6.75|441.8
 Colorado State|12|801|5283|6.60|440.3
-Toledo|12|833|5257|6.31|438.1
+Toledo|13|918|5654|6.16|434.9
 Ole Miss|12|849|5219|6.15|434.9
 Arizona|12|804|5180|6.44|431.7
 Cincinnati|12|802|5177|6.46|431.4
 Syracuse|12|939|5169|5.50|430.8
 Georgia State|12|825|5109|6.19|425.8
 USC|12|821|5053|6.15|421.1
-Indiana|12|727|5037|6.93|419.8
+Indiana|14|844|5693|6.75|406.6
 Oregon|12|832|5007|6.02|417.3
 Air Force|12|867|4981|5.75|415.1
 Navy|11|735|4542|6.18|412.9
 South Carolina|12|815|4952|6.08|412.7
 South Alabama|12|835|4948|5.93|412.3
-Georgia Southern|12|798|4946|6.20|412.2
+Georgia Southern|13|858|5464|6.37|420.3
 Delaware|12|808|4894|6.06|407.8
 Nebraska|12|854|4890|5.73|407.5
 UTSA|12|811|4881|6.02|406.8
 Baylor|12|884|4872|5.51|406.0
-Alabama|12|765|4842|6.33|403.5
+Alabama|13|837|5278|6.31|406.0
 Pittsburgh|12|832|4838|5.81|403.2
 Iowa State|12|762|4833|6.34|402.8
 Colorado|12|817|4827|5.91|402.3
 Missouri|12|770|4812|6.25|401.0
-UCLA|12|792|4787|6.04|398.9
+UCLA|13|856|5076|5.93|390.5
 Tulsa|12|782|4778|6.11|398.2
-BYU|12|767|4777|6.23|398.1
+BYU|13|832|5109|6.14|393.0
 Kansas State|12|816|4767|5.84|397.3
 Northwestern|12|768|4760|6.20|396.7
-Louisiana Tech|12|789|4735|6.00|394.6
+Louisiana Tech|13|853|5089|5.97|391.5
 Southern Miss|12|837|4735|5.66|394.6
 Virginia Tech|12|848|4716|5.56|393.0
 Arizona State|12|857|4687|5.47|390.6
