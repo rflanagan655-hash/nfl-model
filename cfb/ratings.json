@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-22T11:30:00-05:00",
- "notes": "CFP quarterfinal teams (Week 16). SP+ from cfbupdate.com/sp-ratings read Dec 22 (verbatim). Yards per play / pace from cfbstats total offense/defense through 12/19 for six teams; Iowa and Texas through 11/28 (offense rows not readable). Turnovers and 20+ yard plays carry over (cfbstats turnover-margin and long-plays-allowed pages refused on Dec 22): Georgia, Utah, Wake Forest from ratings14 (through 11/28), Notre Dame from ratings13 (through 11/21), BYU, Iowa, Texas, Miami from ratings15 (through 11/21-11/28). See raw/ratings_2026-12-22.txt.",
+ "as_of": "2026-12-30T15:30:00-05:00",
+ "notes": "CFP quarterfinal teams (Week 16). SP+ from cfbupdate.com/sp-ratings read Dec 22 (verbatim). Yards per play / pace from cfbstats total offense/defense through 12/19 for six teams; Iowa and Texas through 11/28 (offense rows not readable). Turnovers and 20+ yard plays carry over (cfbstats turnover-margin and long-plays-allowed pages refused on Dec 22): Georgia, Utah, Wake Forest from ratings14 (through 11/28), Notre Dame from ratings13 (through 11/21), BYU, Iowa, Texas, Miami from ratings15 (through 11/21-11/28). See raw/ratings_2026-12-22.txt. Dec 30: SP+ refreshed from cfbupdate.com for the 8 CFP teams (verbatim rows) and added for the 8 Dec 31 bowl teams (UCLA, USC, Ole Miss verbatim; Nebraska, Missouri, Florida, Baylor, SMU from the fetch tool's extraction of the lower table); turnover, explosive-play and yardage data not loaded for the bowl teams.",
  "league": {
   "sp_points_avg": 26.4,
   "_why": "Points per team per game for an average offense vs an average defense: midpoint of the #69 SP+ offense (27.0, Mississippi State) and #69 defense (25.8, Louisiana) on Dec 22.",
@@ -36,7 +36,7 @@
  },
  "teams": {
   "Georgia": {
-   "sp": 36.0,
+   "sp": 36.1,
    "sp_rk": 1,
    "off": 42.3,
    "off_rk": 1,
@@ -59,11 +59,11 @@
    "ypg_def_rk": 3
   },
   "Utah": {
-   "sp": 23.8,
+   "sp": 24.1,
    "sp_rk": 6,
-   "off": 41.4,
+   "off": 41.5,
    "off_rk": 3,
-   "def": 17.5,
+   "def": 17.3,
    "def_rk": 21,
    "to_games": 12,
    "takeaways": 20,
@@ -82,11 +82,11 @@
    "ypg_def_rk": 42
   },
   "Wake Forest": {
-   "sp": 25.4,
+   "sp": 25.5,
    "sp_rk": 2,
    "off": 40.4,
    "off_rk": 4,
-   "def": 16.4,
+   "def": 16.3,
    "def_rk": 17,
    "to_games": 12,
    "takeaways": 15,
@@ -105,12 +105,12 @@
    "ypg_def_rk": 24
   },
   "Notre Dame": {
-   "sp": 25.4,
+   "sp": 25.5,
    "sp_rk": 2,
-   "off": 39.0,
+   "off": 39.1,
    "off_rk": 6,
-   "def": 15.1,
-   "def_rk": 13,
+   "def": 15.0,
+   "def_rk": 12,
    "to_games": 11,
    "takeaways": 21,
    "giveaways": 6,
@@ -128,12 +128,12 @@
    "ypg_def_rk": 2
   },
   "BYU": {
-   "sp": 20.5,
-   "sp_rk": 12,
-   "off": 34.4,
-   "off_rk": 22,
-   "def": 15.3,
-   "def_rk": 14,
+   "sp": 20.6,
+   "sp_rk": 11,
+   "off": 34.8,
+   "off_rk": 21,
+   "def": 15.7,
+   "def_rk": 15,
    "to_games": 11,
    "takeaways": 14,
    "giveaways": 14,
@@ -151,12 +151,12 @@
    "ypg_def_rk": 22
   },
   "Iowa": {
-   "sp": 20.3,
-   "sp_rk": 13,
-   "off": 30.8,
-   "off_rk": 36,
-   "def": 11.2,
-   "def_rk": 5,
+   "sp": 19.1,
+   "sp_rk": 15,
+   "off": 30.3,
+   "off_rk": 38,
+   "def": 11.6,
+   "def_rk": 4,
    "to_games": 11,
    "takeaways": 12,
    "giveaways": 11,
@@ -174,12 +174,12 @@
    "ypg_def_rk": 11
   },
   "Texas": {
-   "sp": 23.0,
-   "sp_rk": 9,
-   "off": 32.8,
-   "off_rk": 28,
-   "def": 11.1,
-   "def_rk": 4,
+   "sp": 24.4,
+   "sp_rk": 5,
+   "off": 33.8,
+   "off_rk": 25,
+   "def": 10.8,
+   "def_rk": 2,
    "to_games": 12,
    "takeaways": 17,
    "giveaways": 18,
@@ -197,12 +197,12 @@
    "ypg_def_rk": 13
   },
   "Miami": {
-   "sp": 24.7,
-   "sp_rk": 5,
-   "off": 42.2,
+   "sp": 23.6,
+   "sp_rk": 7,
+   "off": 41.8,
    "off_rk": 2,
-   "def": 18.4,
-   "def_rk": 24,
+   "def": 19.2,
+   "def_rk": 26,
    "to_games": 12,
    "takeaways": 13,
    "giveaways": 8,
@@ -218,6 +218,70 @@
    "ypg_off_rk": 5,
    "ypp_def_rk": 32,
    "ypg_def_rk": 23
+  },
+  "Ole Miss": {
+   "sp": 17.7,
+   "sp_rk": 18,
+   "off": 36.9,
+   "off_rk": 17,
+   "def": 20.6,
+   "def_rk": 35
+  },
+  "USC": {
+   "sp": 17.7,
+   "sp_rk": 18,
+   "off": 37.4,
+   "off_rk": 13,
+   "def": 19.7,
+   "def_rk": 30
+  },
+  "UCLA": {
+   "sp": 15.5,
+   "sp_rk": 21,
+   "off": 29.2,
+   "off_rk": 45,
+   "def": 14.0,
+   "def_rk": 10
+  },
+  "Nebraska": {
+   "sp": 12.9,
+   "sp_rk": 27,
+   "off": 29.9,
+   "off_rk": 42,
+   "def": 16.2,
+   "def_rk": 16
+  },
+  "Missouri": {
+   "sp": 10.3,
+   "sp_rk": 33,
+   "off": 30.3,
+   "off_rk": 38,
+   "def": 19.3,
+   "def_rk": 27
+  },
+  "Florida": {
+   "sp": 10.0,
+   "sp_rk": 35,
+   "off": 29.7,
+   "off_rk": 43,
+   "def": 21.4,
+   "def_rk": 42
+  },
+  "Baylor": {
+   "sp": 8.9,
+   "sp_rk": 38,
+   "off": 27.7,
+   "off_rk": 62,
+   "def": 19.0,
+   "def_rk": 24
+  },
+  "SMU": {
+   "sp": 7.8,
+   "sp_rk": 42,
+   "off": 32.5,
+   "off_rk": 27,
+   "def": 24.5,
+   "def_rk": 52
   }
  }
 }

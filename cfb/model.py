@@ -154,6 +154,19 @@ def sim_game(margin, total, seed, n=SIM_N):
     return H - A, H + A
 
 
+def anchored(model, market, px_a, px_b):
+    """(win, push) for side A: the book's no-vig chance at its own line plus the change the model's adjustments make
+    in the simulation (model-centred minus market-centred run, same seed)."""
+    (w1, p1), (w0, p0) = model, market
+    if px_a is None or px_b is None:
+        q = w0 / max(1e-9, 1 - p0)
+    else:
+        a, b = american_to_prob(px_a), american_to_prob(px_b)
+        q = a / (a + b)
+    w = q * (1 - p0) + (w1 - w0)
+    return min(max(w, 0.001), 0.999 - p1), p1
+
+
 def sim_cover(M, line):  # home covers line (home view, negative = home favored): P(win), P(push)
     x = M + line
     return float((x > 0).mean()), float((x == 0).mean())
@@ -383,9 +396,9 @@ def ats_net(rec):
 def team_profile(t):
     return {
         "sp": t["sp"], "sp_rk": t["sp_rk"], "off": t["off"], "off_rk": t["off_rk"], "def": t["def"], "def_rk": t["def_rk"],
-        "take_pg": t["takeaways"] / t["to_games"], "give_pg": t["giveaways"] / t["to_games"],
-        "to_margin": t["takeaways"] - t["giveaways"],
-        "x_off_pg": t["x20_off"] / t["x_games"], "x_def_pg": t["x20_def"] / t["x_games"],
+        **({"take_pg": t["takeaways"] / t["to_games"], "give_pg": t["giveaways"] / t["to_games"],
+            "to_margin": t["takeaways"] - t["giveaways"]} if t.get("to_games") else {}),
+        **({"x_off_pg": t["x20_off"] / t["x_games"], "x_def_pg": t["x20_def"] / t["x_games"]} if t.get("x_games") else {}),
         **({"y_games": t["y_games"], "ypp_off": t["yds_off"] / t["plays_off"], "ypp_def": t["yds_def"] / t["plays_def"],
             "ypg_off": t["yds_off"] / t["y_games"], "ypg_def": t["yds_def"] / t["y_games"],
             "plays_off_pg": t["plays_off"] / t["y_games"], "plays_def_pg": t["plays_def"] / t["y_games"],
@@ -404,13 +417,21 @@ def ratings_projection(home, away, venue_hfa, R):
     pts_h = h["off"] + a["def"] - L
     pts_a = a["off"] + h["def"] - L
     base_margin = h["sp"] - a["sp"] + venue_hfa
-    give_h = (h["give_pg"] + a["take_pg"]) / 2
-    give_a = (a["give_pg"] + h["take_pg"]) / 2
+    # turnover and explosive-play pieces need both teams' data (teams added from SP+ alone get none: 0 adjustment)
+    if "take_pg" in h and "take_pg" in a:
+        give_h = (h["give_pg"] + a["take_pg"]) / 2
+        give_a = (a["give_pg"] + h["take_pg"]) / 2
+    else:
+        give_h = give_a = 0.0
     to_adj = TO_PTS * TO_KEEP * (give_a - give_h)
-    xh = (h["x_off_pg"] + a["x_def_pg"]) / 2
-    xa = (a["x_off_pg"] + h["x_def_pg"]) / 2
-    x_adj = X_PTS * (xh - xa)
-    x_tot = X_PTS * ((xh + xa) - 2 * x_avg) if x_avg else 0.0
+    if "x_off_pg" in h and "x_off_pg" in a:
+        xh = (h["x_off_pg"] + a["x_def_pg"]) / 2
+        xa = (a["x_off_pg"] + h["x_def_pg"]) / 2
+        x_adj = X_PTS * (xh - xa)
+        x_tot = X_PTS * ((xh + xa) - 2 * x_avg) if x_avg else 0.0
+    else:
+        xh = xa = 0.0
+        x_adj = x_tot = 0.0
     y_adj = y_tot = pace_tot = 0.0
     yh = ya = plays = None
     lg_ypp, lg_pl = R["league"].get("ypp_avg"), R["league"].get("plays_pg_avg")
@@ -465,6 +486,9 @@ def run(data, R=None):
         model_home = N.cdf((N.inv_cdf(min(max(mkt_home, 1e-6), 1 - 1e-6)) * SD_MARGIN + delta) / SD_MARGIN)
 
         SM, STt = sim_game(proj_margin, proj_total, zlib.crc32(g["id"].encode()))
+        # market-centred twin (same seed): anchors probabilities to each book's no-vig price, so only the model's
+        # adjustments move them (the raw simulation favours favourites at half-point lines because margins cluster)
+        SM0, ST0 = sim_game(-s, tot, zlib.crc32(g["id"].encode()))
         sim = {"p3": round(float((np.abs(SM) == 3).mean()), 4), "p7": round(float((np.abs(SM) == 7).mean()), 4),
                "sd_margin": round(float(SM.std()), 2), "sd_total": round(float(STt.std()), 2), "home_win": round(float((SM > 0).mean()), 4),
                "mean_margin": round(float(SM.mean()), 2), "mean_total": round(float(STt.mean()), 2)}
@@ -477,20 +501,22 @@ def run(data, R=None):
             row = {"book": b}
             if q.get("spread_home") is not None:
                 bs = q["spread_home"]
-                p_h, p_ps = sim_cover(SM, bs)
+                p_h, p_ps = anchored(sim_cover(SM, bs), sim_cover(SM0, bs), q.get("px_spread_home"), q.get("px_spread_away"))
                 p_a = 1 - p_h - p_ps
                 eh, ea = ev(p_h, p_ps, q["px_spread_home"]), ev(p_a, p_ps, q["px_spread_away"])
-                sp_c.append(dict(side=g["home"], line=bs, price=q["px_spread_home"], p=p_h, ev=eh, push=p_ps, book=b))
-                sp_c.append(dict(side=g["away"], line=-bs, price=q["px_spread_away"], p=p_a, ev=ea, push=p_ps, book=b))
+                m_h, m_ps = anchored(sim_cover(SM0, bs), sim_cover(SM0, bs), q.get("px_spread_home"), q.get("px_spread_away"))
+                sp_c.append(dict(side=g["home"], line=bs, price=q["px_spread_home"], p=p_h, ev=eh, push=p_ps, book=b, p_mkt=m_h))
+                sp_c.append(dict(side=g["away"], line=-bs, price=q["px_spread_away"], p=p_a, ev=ea, push=p_ps, book=b, p_mkt=1 - m_h - m_ps))
                 row.update(spread_home=bs, px_spread_home=q["px_spread_home"], px_spread_away=q["px_spread_away"],
                            ev_spread_home=eh, ev_spread_away=ea)
             if q.get("total") is not None:
                 bt = q["total"]
-                p_o, p_pt = sim_over(STt, bt)
+                p_o, p_pt = anchored(sim_over(STt, bt), sim_over(ST0, bt), q.get("px_over"), q.get("px_under"))
                 p_u = 1 - p_o - p_pt
                 eo, eu = ev(p_o, p_pt, q["px_over"]), ev(p_u, p_pt, q["px_under"])
-                tt_c.append(dict(side="Over", line=bt, price=q["px_over"], p=p_o, ev=eo, push=p_pt, book=b))
-                tt_c.append(dict(side="Under", line=bt, price=q["px_under"], p=p_u, ev=eu, push=p_pt, book=b))
+                m_o, m_pt = anchored(sim_over(ST0, bt), sim_over(ST0, bt), q.get("px_over"), q.get("px_under"))
+                tt_c.append(dict(side="Over", line=bt, price=q["px_over"], p=p_o, ev=eo, push=p_pt, book=b, p_mkt=m_o))
+                tt_c.append(dict(side="Under", line=bt, price=q["px_under"], p=p_u, ev=eu, push=p_pt, book=b, p_mkt=1 - m_o - m_pt))
                 row.update(total=bt, px_over=q["px_over"], px_under=q["px_under"], ev_over=eo, ev_under=eu)
             if has_ml and q.get("ml_home") is not None and q.get("ml_away") is not None:
                 emh, ema = ev(model_home, 0, q["ml_home"]), ev(1 - model_home, 0, q["ml_away"])
@@ -500,10 +526,9 @@ def run(data, R=None):
             book_rows.append(row)
         # OUTCOME PICKS: the side the projection says will happen, at the book with the best number for it
         # sides by the simulation at the consensus number (the simulated total is right-skewed, so its median sits below the mean)
-        _ph, _pp = sim_cover(SM, s)
-        side_sp = g["home"] if _ph >= 1 - _ph - _pp else g["away"]
-        _po, _pq = sim_over(STt, tot)
-        side_tt = "Over" if _po >= 1 - _po - _pq else "Under"
+        # sides: the side the model's adjustments move toward (anchored chance above the market's at the same number)
+        side_sp = max(sp_c, key=lambda c: c["p"] - c.get("p_mkt", 0.5))["side"] if sp_c else g["home"]
+        side_tt = max(tt_c, key=lambda c: c["p"] - c.get("p_mkt", 0.5))["side"] if tt_c else "Over"
         side_ml = g["home"] if model_home >= 0.5 else g["away"]
         sp = best_number([c for c in sp_c if c["side"] == side_sp], lambda c: c["line"])
         tt = best_number([c for c in tt_c if c["side"] == side_tt], lambda c: -c["line"] if side_tt == "Over" else c["line"])
@@ -562,7 +587,7 @@ if __name__ == "__main__":
     rpath = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(src)), "ratings.json")
     R = json.load(open(rpath)) if os.path.exists(rpath) else None
     if R and "x20_avg_pg" not in R["league"]:
-        ts = R["teams"].values()
+        ts = [t for t in R["teams"].values() if t.get("x_games")]
         R["league"]["x20_avg_pg"] = sum((t["x20_off"] + t["x20_def"]) / 2 / t["x_games"] for t in ts) / len(ts)
     res = run(data, R)
     json.dump({"as_of": data["as_of"], "book": data.get("book", "DraftKings"), "books": data.get("books", [data.get("book", "DraftKings")]), "games": res,

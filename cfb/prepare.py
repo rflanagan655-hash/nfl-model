@@ -58,6 +58,8 @@ def team_line(name, t, avg_x):
 
 
 def to_line(name, t):
+    if "to_margin" not in t:
+        return f"{name}: turnover data not loaded"
     m = t["to_margin"]
     return f"{name}: {t['take_pg']:.1f} takeaways / {t['give_pg']:.1f} giveaways per game (margin {m:+d})"
 
@@ -70,6 +72,8 @@ def y_line(name, t):
 
 
 def x_line(name, t):
+    if "x_off_pg" not in t:
+        return f"{name}: explosive-play data not loaded"
     return f"{name}: {t['x_off_pg']:.1f} plays of 20+ yds per game, {t['x_def_pg']:.1f} allowed"
 
 

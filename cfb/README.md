@@ -88,3 +88,11 @@ Middles are listed only when both sides win about 5%+ of the time (`MID_MIN`), u
 - **Structured quotes**: rows carry `bq` (each book's spread/total/moneyline) so the page's Line shopping de-vig table, book-skew
   table, operator table and the Same-game parlay pricer include college games.
 - Finished games drop off the page once the tracker has their final; Army–Navy's input is archived in weeks/week15_navy-army.json.
+
+## Anchored probabilities (since Dec 30)
+
+The raw drive-level simulation leaned toward favorites at half-point lines (margins cluster on 3, 7 and overtime results), so a
+game with no adjustments still showed the favorite covering ~52%. `anchored()` now prices each side as the book's no-vig chance
+at its own number plus the change the model's adjustments make in the simulation (model-centred run minus a market-centred run
+with the same seed). Teams added from SP+ alone (no turnover/explosive/yardage rows in ratings.json) get no adjustment for those
+pieces. The NFL page's glCalc() uses the same anchoring.
