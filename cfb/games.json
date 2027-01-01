@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30T15:30:00-05:00",
+ "as_of": "2027-01-01T14:15:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -7,10 +7,10 @@
   "BetMGM",
   "Fanatics"
  ],
- "notes": "Inputs for the Week 16 model: College Football Playoff quarterfinals \u2014 Fiesta Bowl (Wed Dec 30, Glendale, dome), Cotton Bowl (Fri Jan 1 noon, Arlington, dome), Peach Bowl (Fri Jan 1 4 PM, Atlanta, dome) and Rose Bowl (Fri Jan 1 8 PM, Pasadena, outdoor); all neutral sites (venue_hfa 0), with the board's home designation (even rotation). First-round results: BYU 31 Indiana 21; Iowa 25 Tennessee 24; Texas 44 Boise State 18; Miami 35 Texas Tech 33 (2OT). Prices: DraftKings, FanDuel, BetMGM and Fanatics from the VegasInsider board ('Updated on 12/28/26', WebFetch stored copy retrieved Dec 29 15:03 UTC) read Dec 30 into cfb/raw/vi_2026-12-30.txt. Injuries: official CFP availability reports (first issued Dec 28-29) and on-record reporting only. Weather: NOAA NWS (Pasadena forecast issued Dec 29 covers kickoff). last_game_*: first-round dates Dec 18-19 for BYU, Iowa, Texas, Miami; conference title games for Utah (Dec 4), Georgia and Wake Forest (Dec 5); Notre Dame's regular season ended Nov 28. line_hist: dated home spread/total (DraftKings); the first entry is the open (board Open column). Dec 24-26 entries carried over from the dashboard's Dec 26 games.json (those refreshes were not committed to the repo). Dec 30 afternoon update: board re-read ('Updated on 12/29/26'); added the four Dec 31 bowls (ReliaQuest, Sun, Las Vegas, Texas) at Ryan's request \u2014 neutral sites, SP+ ratings only (no turnover/explosive/yardage data loaded for those eight teams), market already reflects their opt-outs.",
+ "notes": "Inputs for the Week 16 model: College Football Playoff quarterfinals \u2014 Fiesta Bowl (Wed Dec 30, Glendale, dome), Cotton Bowl (Fri Jan 1 noon, Arlington, dome), Peach Bowl (Fri Jan 1 4 PM, Atlanta, dome) and Rose Bowl (Fri Jan 1 8 PM, Pasadena, outdoor); all neutral sites (venue_hfa 0), with the board's home designation (even rotation). First-round results: BYU 31 Indiana 21; Iowa 25 Tennessee 24; Texas 44 Boise State 18; Miami 35 Texas Tech 33 (2OT). Prices: DraftKings, FanDuel, BetMGM and Fanatics from the VegasInsider board ('Updated on 12/28/26', WebFetch stored copy retrieved Dec 29 15:03 UTC) read Dec 30 into cfb/raw/vi_2026-12-30.txt. Injuries: official CFP availability reports (first issued Dec 28-29) and on-record reporting only. Weather: NOAA NWS (Pasadena forecast issued Dec 29 covers kickoff). last_game_*: first-round dates Dec 18-19 for BYU, Iowa, Texas, Miami; conference title games for Utah (Dec 4), Georgia and Wake Forest (Dec 5); Notre Dame's regular season ended Nov 28. line_hist: dated home spread/total (DraftKings); the first entry is the open (board Open column). Dec 24-26 entries carried over from the dashboard's Dec 26 games.json (those refreshes were not committed to the repo). Dec 30 afternoon update: board re-read ('Updated on 12/29/26'); added the four Dec 31 bowls (ReliaQuest, Sun, Las Vegas, Texas) at Ryan's request \u2014 neutral sites, SP+ ratings only (no turnover/explosive/yardage data loaded for those eight teams), market already reflects their opt-outs. Dec 31 refresh: the VegasInsider board copy available to the fetch tool was unchanged (still 'Updated on 12/29/26', stored copy from Dec 30 15:05 UTC), so prices and line_hist were left as of the Dec 30 read; weather updated from NWS forecasts issued Dec 31. Jan 1 refresh: board re-read ('Updated on 12/30/26', stored copy Dec 31 15:06 UTC) into cfb/raw/vi_2027-01-01.txt for the Cotton, Peach and Rose Bowls; Dec 31 bowls and the Fiesta Bowl already played. NWS Pasadena: latest available copy still the Dec 31 2:01 AM PST forecast. Jan 1 2:15 PM game-day update (Peach Bowl only): board re-read ('Updated on 12/31/26', stored copy Jan 1 15:08 UTC) into cfb/raw/vi_2027-01-01_1415.txt. The Jan 1 morning refresh's games.json was rebuilt from the dashboard asset (it had not been committed).",
  "source_index": {
   "vi_board": {
-   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) and Open column \u2014 VegasInsider NCAAF odds board (updated 12/29/26, read Dec 30 afternoon)",
+   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) and Open column \u2014 VegasInsider NCAAF odds board (updated 12/31/26, stored copy Jan 1 15:08 UTC, read Jan 1 2:15 PM)",
    "url": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
   },
   "vi_matchups": {
@@ -118,8 +118,8 @@
    "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/23/no-4-wake-forest-prepares-for-a-pair-of-unexpected-developments-the-rose-bowl-and-no-jake-dickert"
   },
   "nws_pasadena": {
-   "title": "NWS Los Angeles forecast for Pasadena, CA (issued Dec 29 11:52 PM PST; Flood Watch Dec 30 10 PM\u2013Jan 2 4 AM, Wind Advisory Dec 31 9 PM\u2013Jan 2 3 AM; read Dec 30)",
-   "url": "https://forecast.weather.gov/MapClick.php?CityName=Pasadena&state=CA&site=LOX&lat=34.1359&lon=-118.124"
+   "title": "NWS Los Angeles forecast for Pasadena, CA (updated Dec 31 2:01 AM PST; Flood Watch Dec 30 10 PM\u2013Jan 2 4 AM, Wind Advisory Dec 31 9 PM\u2013Jan 2 3 AM)",
+   "url": "https://forecast.weather.gov/MapClick.php?CityName=Pasadena&state=CA&site=LOX&lat=34.136&lon=-118.125"
   },
   "on3_rose_flood": {
    "title": "Rose Bowl officials: 'no chance' Wake Forest-Texas quarterfinal gets moved despite flood watch (On3, Brett McMurphy, Dec 28)",
@@ -166,7 +166,7 @@
    "url": "https://www.vegasinsider.com/college-football/matchups/florida-vs-nebraska/"
   },
   "nws_tpa": {
-   "title": "NWS forecast, Tampa (issued Dec 26)",
+   "title": "NWS forecast, Tampa (issued Dec 31 3:12 AM EST: Today sunny, high near 66, NNE wind around 8 mph)",
    "url": "https://forecast.weather.gov/MapClick.php?textField1=27.959&textField2=-82.4821"
   },
   "cbs_sun": {
@@ -182,7 +182,7 @@
    "url": "https://www.vegasinsider.com/college-football/matchups/smu-vs-ucla/"
   },
   "nws_elp": {
-   "title": "NWS forecast, El Paso (issued Dec 29)",
+   "title": "NWS forecast, El Paso (issued Dec 31 6:16 AM MST: Today cloudy then mostly sunny, high near 66, calm wind)",
    "url": "https://forecast.weather.gov/MapClick.php?lat=31.7601062&lon=-106.4922918"
   },
   "si_usc": {
@@ -212,6 +212,18 @@
   "vi_m_baymiz": {
    "title": "Baylor vs Missouri matchup (VegasInsider)",
    "url": "https://www.vegasinsider.com/college-football/matchups/baylor-vs-missouri/"
+  },
+  "heavy_tex_wake": {
+   "title": "Texas, Wake Forest initial CFP availability reports for the Rose Bowl (Heavy Sports, Dec 30)",
+   "url": "https://heavy.com/sports/college-football/texas-longhorns/texas-wake-forest-injury-report-arch-manning/"
+  },
+  "sds_tex_cojoe": {
+   "title": "Key offensive player for Texas out for Rose Bowl vs Wake Forest (Saturday Down South, Dec 29)",
+   "url": "https://www.saturdaydownsouth.com/news/college-football/key-offensive-player-for-texas-out-for-rose-bowl-playoff-quarterfinal-vs-wake-forest/"
+  },
+  "si_byu_schoon": {
+   "title": "Bodie Schoonover added back to BYU depth chart (BYU On SI, Dec 29)",
+   "url": "https://si.com/college/byu/football/bodie-schoonover-added-back-to-byu-football-depth-chart"
   }
  },
  "games": [
@@ -359,8 +371,8 @@
    "rain": 0,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
+   "px_spread_home": -105,
+   "px_spread_away": -115,
    "px_over": -118,
    "px_under": -102,
    "id": "iowa-nd",
@@ -415,13 +427,19 @@
      "s": -10.0,
      "t": 43.5,
      "src": "VegasInsider board (updated 12/29/26)"
+    },
+    {
+     "d": "Jan 01",
+     "s": -10.5,
+     "t": 43.5,
+     "src": "VegasInsider board"
     }
    ],
-   "spread_home": -10.0,
+   "spread_home": -10.5,
    "total": 43.5,
    "ml_away": 310,
    "ml_home": -395,
-   "injuries": "CFP quarterfinal, Cotton Bowl, AT&T Stadium (dome), neutral: (11) Iowa vs (3) Notre Dame (Notre Dame designated home, rotation 274). Iowa won 25-24 at Tennessee Dec 19 with Hank Brown at QB (AP). Notre Dame last played Nov 28 (34-day layoff; the model's rest credit is capped at 10 days). Official availability report (Tue Dec 29, On3): Notre Dame OUT TE Ty Washington, LB Madden Faraimo, S Luke Talich (Achilles), OL Cam Herron, OL Owen Strebig; QUESTIONABLE WR Brayden Robinson. QB CJ Carr is not listed (podcast speculation about his sharpness after the layoff reported no injury). LB Drayk Bowen and CB DJ McKinney: Marcus Freeman, \"They'll be available\" (ESPN, Dec 21). Iowa OUT WR KJ Parker, DB Tyler Brown, RB Kamari Moulton (season-ending surgery, already priced); QUESTIONABLE OL Bodey McCaslin, DE Joseph Anderson. No adjustment: Notre Dame's returns and Iowa's outs are reflected in the line moving back from -9.5 to -10/-10.5.",
+   "injuries": "CFP quarterfinal, Cotton Bowl, AT&T Stadium (dome), neutral: (11) Iowa vs (3) Notre Dame (Notre Dame designated home, rotation 274). Iowa won 25-24 at Tennessee Dec 19 with Hank Brown at QB (AP). Notre Dame last played Nov 28 (34-day layoff; the model's rest credit is capped at 10 days). Official availability report (Tue Dec 29, On3): Notre Dame OUT TE Ty Washington, LB Madden Faraimo, S Luke Talich (Achilles), OL Cam Herron, OL Owen Strebig; QUESTIONABLE WR Brayden Robinson. QB CJ Carr is not listed (podcast speculation about his sharpness after the layoff reported no injury). LB Drayk Bowen and CB DJ McKinney: Marcus Freeman, \"They'll be available\" (ESPN, Dec 21). Iowa OUT WR KJ Parker, DB Tyler Brown, RB Kamari Moulton (season-ending surgery, already priced); QUESTIONABLE OL Bodey McCaslin, DE Joseph Anderson. No adjustment: Notre Dame's returns and Iowa's outs are reflected in the line moving back from -9.5 to -10/-10.5. Jan 1: no new availability changes found; line moved to Notre Dame -10.5 at DraftKings, FanDuel and Fanatics (BetMGM -10).",
    "ats_away": "8-3",
    "ats_home": "7-5",
    "sources": [
@@ -441,9 +459,9 @@
    "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
    "books": {
     "DraftKings": {
-     "spread_home": -10.0,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
+     "spread_home": -10.5,
+     "px_spread_home": -105,
+     "px_spread_away": -115,
      "total": 43.5,
      "px_over": -118,
      "px_under": -102,
@@ -451,32 +469,32 @@
      "ml_home": -395
     },
     "FanDuel": {
-     "spread_home": -9.5,
-     "px_spread_home": -124,
-     "px_spread_away": 104,
+     "spread_home": -10.5,
+     "px_spread_home": -100,
+     "px_spread_away": -120,
      "total": 44.5,
      "px_over": -104,
      "px_under": -116,
-     "ml_away": 340,
-     "ml_home": -450
+     "ml_away": 315,
+     "ml_home": -410
     },
     "BetMGM": {
      "spread_home": -10.0,
-     "px_spread_home": -112,
-     "px_spread_away": -105,
+     "px_spread_home": -120,
+     "px_spread_away": -110,
      "total": 43.5,
-     "px_over": -112,
-     "px_under": -105,
+     "px_over": -120,
+     "px_under": -108,
      "ml_away": 320,
-     "ml_home": -425
+     "ml_home": -400
     },
     "Fanatics": {
      "spread_home": -10.5,
      "px_spread_home": -105,
      "px_spread_away": -115,
      "total": 43.5,
-     "px_over": -115,
-     "px_under": -105,
+     "px_over": -110,
+     "px_under": -110,
      "ml_away": 310,
      "ml_home": -400
     }
@@ -492,10 +510,10 @@
    "rain": 0,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "px_spread_home": -105,
-   "px_spread_away": -115,
-   "px_over": -112,
-   "px_under": -108,
+   "px_spread_home": -112,
+   "px_spread_away": -108,
+   "px_over": -110,
+   "px_under": -110,
    "id": "byu-uga",
    "vi_code": "BYU@UGA",
    "day": "Fri",
@@ -548,13 +566,25 @@
      "s": -17.5,
      "t": 49.5,
      "src": "VegasInsider board (updated 12/29/26)"
+    },
+    {
+     "d": "Jan 01",
+     "s": -17.5,
+     "t": 49.5,
+     "src": "VegasInsider board"
+    },
+    {
+     "d": "Jan 01 2:15 PM",
+     "s": -17.5,
+     "t": 49.5,
+     "src": "VegasInsider board"
     }
    ],
    "spread_home": -17.5,
    "total": 49.5,
-   "ml_away": 600,
-   "ml_home": -900,
-   "injuries": "CFP quarterfinal, Peach Bowl, Mercedes-Benz Stadium (dome), neutral: (8) BYU vs (1) Georgia (Georgia designated home, rotation 270). BYU beat Indiana 31-21 Dec 18 (QB Bear Bachmeier 3 TD passes, AP). Official availability report (Dec 29): BYU OUT WR Reggie Frischknecht, RB Sione Moa, DE Vincent Tautua, OL Bott Mulitalo (freshman starting RT, hurt vs Indiana), OL Trevin Ostler; DOUBTFUL DE Bodie Schoonover; QUESTIONABLE TE Roger Saleapaga (Deseret News). WR Legend Glasker is not listed. Georgia OUT LB AJ Kruah, DB Kyron Jones, LB Nick Abrams II; QUESTIONABLE EDGE Amaris Williams; RB Nate Frazier is not on the report, and all starters are available (On3, Dec 29). QB Gunner Stockton has no reported injury. No adjustment: Mulitalo's injury was reported Dec 21 and the line has held at Georgia -17.5 since Dec 22.",
+   "ml_away": 625,
+   "ml_home": -950,
+   "injuries": "CFP quarterfinal, Peach Bowl, Mercedes-Benz Stadium (dome), neutral: (8) BYU vs (1) Georgia (Georgia designated home, rotation 270). BYU beat Indiana 31-21 Dec 18 (QB Bear Bachmeier 3 TD passes, AP). Official availability report (Dec 29): BYU OUT WR Reggie Frischknecht, RB Sione Moa, DE Vincent Tautua, OL Bott Mulitalo (freshman starting RT, hurt vs Indiana), OL Trevin Ostler; DOUBTFUL DE Bodie Schoonover; QUESTIONABLE TE Roger Saleapaga (Deseret News). WR Legend Glasker is not listed. Georgia OUT LB AJ Kruah, DB Kyron Jones, LB Nick Abrams II; QUESTIONABLE EDGE Amaris Williams; RB Nate Frazier is not on the report, and all starters are available (On3, Dec 29). QB Gunner Stockton has no reported injury. No adjustment: Mulitalo's injury was reported Dec 21 and the line has held at Georgia -17.5 since Dec 22. Jan 1: no new availability changes found; BYU DE Bodie Schoonover was back on the depth chart (On SI, Dec 29) but stays doubtful on the report. Jan 1 2:15 PM: no later availability report found; the Dec 29 report stands (Saturday Down South; EssentiallySports).",
    "ats_away": "7-4",
    "ats_home": "10-2",
    "sources": [
@@ -569,37 +599,38 @@
     "ap_byu",
     "ap_peach",
     "des_byu_avail",
-    "on3_uga_avail"
+    "on3_uga_avail",
+    "si_byu_schoon"
    ],
    "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
    "books": {
     "DraftKings": {
      "spread_home": -17.5,
-     "px_spread_home": -105,
-     "px_spread_away": -115,
+     "px_spread_home": -112,
+     "px_spread_away": -108,
      "total": 49.5,
-     "px_over": -112,
-     "px_under": -108,
-     "ml_away": 600,
-     "ml_home": -900
+     "px_over": -110,
+     "px_under": -110,
+     "ml_away": 625,
+     "ml_home": -950
     },
     "FanDuel": {
      "spread_home": -17.5,
-     "px_spread_home": -108,
-     "px_spread_away": -112,
+     "px_spread_home": -112,
+     "px_spread_away": -108,
      "total": 49.5,
-     "px_over": -116,
-     "px_under": -104,
-     "ml_away": 660,
-     "ml_home": -1050
+     "px_over": -120,
+     "px_under": -100,
+     "ml_away": 680,
+     "ml_home": -1100
     },
     "BetMGM": {
      "spread_home": -17.5,
-     "px_spread_home": -108,
-     "px_spread_away": -110,
-     "total": 49.5,
-     "px_over": -112,
-     "px_under": -105,
+     "px_spread_home": -110,
+     "px_spread_away": -108,
+     "total": 50.5,
+     "px_over": -108,
+     "px_under": -112,
      "ml_away": 650,
      "ml_home": -900
     },
@@ -607,7 +638,7 @@
      "spread_home": -17.5,
      "px_spread_home": -110,
      "px_spread_away": -110,
-     "total": 50.0,
+     "total": 49.5,
      "px_over": -110,
      "px_under": -110,
      "ml_away": 600,
@@ -681,13 +712,19 @@
      "s": 3.5,
      "t": 43.5,
      "src": "VegasInsider board (updated 12/29/26)"
+    },
+    {
+     "d": "Jan 01",
+     "s": 3.5,
+     "t": 43.5,
+     "src": "VegasInsider board"
     }
    ],
    "spread_home": 3.5,
    "total": 43.5,
    "ml_away": -175,
    "ml_home": 145,
-   "injuries": "CFP quarterfinal, Rose Bowl, Pasadena (outdoor), neutral: (5) Texas vs (4) Wake Forest (Wake Forest designated home, rotation 272). Texas beat Boise State 44-18 Dec 19; QB Arch Manning is past his shoulder issue (AP). Texas (Austin American-Statesman, Dec 29): WR Ryan Wingo cleared to play (walking boot was precautionary); OUT DT Hero Kanu (torn biceps), RB Hollywood Smothers (knee, seventh straight game), TE Nick Townsend, DB Kobe Black, OT Trevor Goosby, OT Andre Cojoe (high ankle sprain, also missed Boise State). Wake Forest: interim coach Justin Kramer leads the team after Jake Dickert left for Michigan; QB Gio Lopez has no injury or opt-out news (AP, Dec 23); no Wake Forest availability entries found in on-record reporting. Weather: NWS Pasadena (issued Dec 29 11:52 PM PST), New Year's Day: 'Rain and possibly a thunderstorm. Some of the storms could produce heavy rainfall. High near 60. Breezy, with a south wind 15 to 25 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.' Flood Watch Dec 30 10 PM to Jan 2 4 AM and Wind Advisory Dec 31 9 PM to Jan 2 3 AM. Inputs: temp 60, wind 15 (low end of the stated range), gust 30, rain 100. Rose Bowl officials say there is 'no chance' the game is moved or postponed (On3, Dec 28). The total has fallen from 51.5 (open) to 44.5-45.5 on the storm. No injury adjustment: Wingo is cleared and the other outs were known. Pasadena NWS (issued Dec 29): rain and possible thunderstorms Jan 1, heavy at times, high near 60, breezy, 100% chance; Wind Advisory and Flood Watch through Jan 2 (that is why the total fell from 51.5 to 43.5).",
+   "injuries": "CFP quarterfinal, Rose Bowl, Pasadena (outdoor), neutral: (5) Texas vs (4) Wake Forest (Wake Forest designated home, rotation 272). Texas beat Boise State 44-18 Dec 19; QB Arch Manning is past his shoulder issue (AP). Texas (Austin American-Statesman, Dec 29): WR Ryan Wingo cleared to play (walking boot was precautionary); OUT DT Hero Kanu (torn biceps), RB Hollywood Smothers (knee, seventh straight game), TE Nick Townsend, DB Kobe Black, OT Trevor Goosby, OT Andre Cojoe (high ankle sprain, also missed Boise State). Wake Forest: interim coach Justin Kramer leads the team after Jake Dickert left for Michigan; QB Gio Lopez has no injury or opt-out news (AP, Dec 23); Wake Forest initial CFP availability report (Dec 29): OUT RB Ty Clark III and DB Rushaun Tongue (season-ending), DB Devin Cook; DOUBTFUL LB Isaac Nelson (Heavy; Saturday Down South). Texas OL Laurence Seymour cleared and off the report. Weather: NWS Pasadena (issued Dec 29 11:52 PM PST), New Year's Day: 'Rain and possibly a thunderstorm. Some of the storms could produce heavy rainfall. High near 60. Breezy, with a south wind 15 to 25 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.' Flood Watch Dec 30 10 PM to Jan 2 4 AM and Wind Advisory Dec 31 9 PM to Jan 2 3 AM. Inputs: temp 60, wind 15 (low end of the stated range), gust 30, rain 100. Rose Bowl officials say there is 'no chance' the game is moved or postponed (On3, Dec 28). The total has fallen from 51.5 (open) to 44.5-45.5 on the storm. No injury adjustment: Wingo is cleared and the other outs were known. Pasadena NWS (issued Dec 29): rain and possible thunderstorms Jan 1, heavy at times, high near 60, breezy, 100% chance; Wind Advisory and Flood Watch through Jan 2 (that is why the total fell from 51.5 to 43.5).",
    "ats_away": "6-6-1",
    "ats_home": "9-3",
    "sources": [
@@ -703,7 +740,9 @@
     "ap_wake",
     "nws_pasadena",
     "on3_rose_flood",
-    "aas_tex_avail"
+    "aas_tex_avail",
+    "heavy_tex_wake",
+    "sds_tex_cojoe"
    ],
    "trend_note": "ATS records from VegasInsider's against-the-spread page (Dec 22).",
    "books": {
@@ -724,16 +763,16 @@
      "total": 43.5,
      "px_over": -110,
      "px_under": -110,
-     "ml_away": -166,
-     "ml_home": 138
+     "ml_away": -164,
+     "ml_home": 136
     },
     "BetMGM": {
      "spread_home": 3.5,
      "px_spread_home": -115,
-     "px_spread_away": -102,
+     "px_spread_away": -105,
      "total": 43.5,
-     "px_over": -112,
-     "px_under": -105,
+     "px_over": -110,
+     "px_under": -108,
      "ml_away": -165,
      "ml_home": 140
     },
@@ -744,8 +783,8 @@
      "total": 44.0,
      "px_over": -110,
      "px_under": -110,
-     "ml_away": -170,
-     "ml_home": 140
+     "ml_away": -175,
+     "ml_home": 145
     }
    }
   },
@@ -753,8 +792,8 @@
    "neutral": true,
    "venue_hfa": 0.0,
    "altitude": false,
-   "temp": 71,
-   "wind": 0,
+   "temp": 66,
+   "wind": 8,
    "gust": 0,
    "rain": 0,
    "inj_adj_home": 0.0,

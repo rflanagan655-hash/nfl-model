@@ -9576,41 +9576,41 @@
    "start": "2027-01-01T01:15:00.000Z",
    "away": "BAL",
    "home": "CIN",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2026-12-31T19:05:00-05:00",
    "mkt_hs": -10.5,
    "mkt_total": 51.5,
-   "model_margin": 11.92,
+   "model_margin": 11.44,
    "model_total": 50.96,
-   "wp_home": 0.86,
+   "wp_home": 0.87,
    "pick_basis": "confidence",
    "spread": {
     "team": "CIN",
     "line": -10.5,
-    "price": -105,
-    "book": "FanDuel",
+    "price": -113,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.527
+    "p": 0.536
    },
    "ml": {
     "team": "CIN",
-    "price": -525,
-    "book": "DraftKings",
+    "price": -600,
+    "book": "Fanatics",
     "ev": null,
-    "p": 0.862
+    "p": 0.87
    },
    "total": {
     "side": "Under",
-    "line": 52,
-    "price": -110,
-    "book": "BetMGM",
+    "line": 51.5,
+    "price": -105,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.512
+    "p": 0.509
    },
    "lean": null,
    "rating": 6.11,
    "power": 6,
    "sig": {
-    "Money": 0.34,
+    "Money": -0.14,
     "Move": 0.53,
     "Steam": 0.5,
     "RLM": 0,
@@ -9622,6 +9622,19 @@
     "Travel": 0.06,
     "Form": -0.2,
     "Injuries": 0
+   },
+   "open": [
+    {
+     "mkt": "spread",
+     "hs": -11.5,
+     "total": 51.5,
+     "at": "2026-12-31T10:25:00-05:00",
+     "team": "CIN"
+    }
+   ],
+   "final": {
+    "a": 30,
+    "h": 37
    }
   },
   {
@@ -9633,41 +9646,41 @@
    "start": "2027-01-02T21:30:00.000Z",
    "away": "WAS",
    "home": "JAX",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": -6.5,
    "mkt_total": 43.5,
-   "model_margin": 5.02,
+   "model_margin": 5.48,
    "model_total": 43.72,
-   "wp_home": 0.68,
+   "wp_home": 0.71,
    "pick_basis": "confidence",
    "spread": {
     "team": "WAS",
     "line": 6.5,
-    "price": -109,
-    "book": "DraftKings",
+    "price": -105,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.544
+    "p": 0.528
    },
    "ml": {
     "team": "JAX",
-    "price": -290,
-    "book": "bet365",
+    "price": -295,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.684
+    "p": 0.706
    },
    "total": {
     "side": "Over",
     "line": 43.5,
-    "price": -110,
+    "price": -105,
     "book": "Fanatics",
     "ev": null,
-    "p": 0.51
+    "p": 0.498
    },
    "lean": null,
    "rating": 8.07,
    "power": 7.84,
    "sig": {
-    "Money": -0.74,
+    "Money": -0.28,
     "Move": -0.15,
     "Steam": -0.5,
     "RLM": 0,
@@ -9690,41 +9703,41 @@
    "start": "2027-01-03T01:00:00.000Z",
    "away": "KC",
    "home": "LAC",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": 7.5,
-   "mkt_total": 43.5,
-   "model_margin": -6.56,
-   "model_total": 43.85,
-   "wp_home": 0.25,
+   "mkt_total": 44,
+   "model_margin": -6.62,
+   "model_total": 44.15,
+   "wp_home": 0.24,
    "pick_basis": "confidence",
    "spread": {
     "team": "LAC",
     "line": 7.5,
-    "price": -110,
-    "book": "Hard Rock",
+    "price": -112,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.528
+    "p": 0.533
    },
    "ml": {
     "team": "KC",
     "price": -375,
     "book": "BetMGM",
     "ev": null,
-    "p": 0.754
+    "p": 0.756
    },
    "total": {
     "side": "Over",
     "line": 43.5,
-    "price": -107,
-    "book": "DraftKings",
+    "price": -115,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.496
+    "p": 0.507
    },
    "lean": null,
    "rating": -6.19,
    "power": -8.01,
    "sig": {
-    "Money": 0.28,
+    "Money": 0.22,
     "Move": 0.08,
     "Steam": -0.5,
     "RLM": 0,
@@ -9747,43 +9760,43 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "IND",
    "home": "CLE",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": -4.5,
-   "mkt_total": 40.5,
-   "model_margin": 4.45,
-   "model_total": 41.41,
-   "wp_home": 0.68,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": -6.5,
+   "mkt_total": 41.5,
+   "model_margin": 6.93,
+   "model_total": 42.01,
+   "wp_home": 0.75,
    "pick_basis": "confidence",
    "spread": {
-    "team": "IND",
-    "line": 5,
-    "price": -110,
-    "book": "Hard Rock",
+    "team": "CLE",
+    "line": -6.5,
+    "price": -105,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.492
+    "p": 0.495
    },
    "ml": {
     "team": "CLE",
-    "price": -230,
+    "price": -290,
     "book": "Caesars",
     "ev": null,
-    "p": 0.684
+    "p": 0.746
    },
    "total": {
     "side": "Over",
     "line": 40.5,
-    "price": -110,
-    "book": "Caesars",
+    "price": -120,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.527
+    "p": 0.53
    },
    "lean": null,
    "rating": 0.84,
    "power": 1.44,
    "sig": {
-    "Money": 0.32,
-    "Move": -0.22,
-    "Steam": 0,
+    "Money": 0.3,
+    "Move": 0.08,
+    "Steam": 0.5,
     "RLM": 0,
     "Fade": 0,
     "Trend": 0.08,
@@ -9804,42 +9817,46 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "NYG",
    "home": "DAL",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": -3.5,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": -3,
    "mkt_total": 53.5,
-   "model_margin": 5.3,
+   "model_margin": 4.45,
    "model_total": 54.3,
-   "wp_home": 0.69,
+   "wp_home": 0.64,
    "pick_basis": "confidence",
    "spread": {
     "team": "DAL",
-    "line": -3.5,
-    "price": -104,
-    "book": "Caesars",
+    "line": -2.5,
+    "price": -124,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.531
+    "p": 0.564
    },
    "ml": {
     "team": "DAL",
-    "price": -172,
+    "price": -154,
     "book": "FanDuel",
     "ev": null,
-    "p": 0.689
+    "p": 0.644
    },
    "total": {
     "side": "Over",
     "line": 53.5,
-    "price": -109,
-    "book": "bet365",
+    "price": -107,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.517
+    "p": 0.511
    },
-   "lean": null,
-   "rating": 3.49,
-   "power": 3.27,
+   "lean": {
+    "mkt": "spread",
+    "ev": null,
+    "conf": 0.564
+   },
+   "rating": 3.19,
+   "power": 2.97,
    "sig": {
-    "Money": 0.88,
-    "Move": 0.15,
+    "Money": 0.58,
+    "Move": 0.08,
     "Steam": 0.5,
     "RLM": 0,
     "Fade": 0,
@@ -9870,46 +9887,46 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "BUF",
    "home": "MIA",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": 17,
-   "mkt_total": 43.5,
-   "model_margin": -17.01,
-   "model_total": 46.22,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": 16.5,
+   "mkt_total": 44.5,
+   "model_margin": -16.19,
+   "model_total": 46.82,
    "wp_home": 0.07,
    "pick_basis": "confidence",
    "spread": {
-    "team": "BUF",
-    "line": -16.5,
-    "price": -121,
-    "book": "bet365",
+    "team": "MIA",
+    "line": 16.5,
+    "price": -105,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.519
+    "p": 0.499
    },
    "ml": {
     "team": "BUF",
-    "price": -1240,
-    "book": "DraftKings",
+    "price": -1450,
+    "book": "Caesars",
     "ev": null,
     "p": 0.933
    },
    "total": {
     "side": "Over",
     "line": 43.5,
-    "price": -111,
-    "book": "DraftKings",
+    "price": -120,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.574
+    "p": 0.588
    },
    "lean": {
     "mkt": "total",
     "ev": null,
-    "conf": 0.574
+    "conf": 0.588
    },
    "rating": -12.48,
    "power": -12.19,
    "sig": {
-    "Money": -0.78,
-    "Move": -0.15,
+    "Money": -0.46,
+    "Move": -0.07,
     "Steam": 0,
     "RLM": 0,
     "Fade": 0,
@@ -9940,46 +9957,42 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "MIN",
    "home": "NYJ",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": 4.5,
-   "mkt_total": 37.5,
-   "model_margin": -5.26,
-   "model_total": 39.42,
-   "wp_home": 0.31,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": 4,
+   "mkt_total": 38.5,
+   "model_margin": -4.82,
+   "model_total": 40.02,
+   "wp_home": 0.32,
    "pick_basis": "confidence",
    "spread": {
     "team": "MIN",
-    "line": -4,
+    "line": -3.5,
     "price": -115,
-    "book": "Hard Rock",
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.507
+    "p": 0.531
    },
    "ml": {
     "team": "MIN",
-    "price": -205,
+    "price": -194,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.692
+    "p": 0.681
    },
    "total": {
     "side": "Over",
-    "line": 37.5,
-    "price": -108,
-    "book": "BetMGM",
+    "line": 38,
+    "price": -110,
+    "book": "Fanatics",
     "ev": null,
-    "p": 0.556
+    "p": 0.53
    },
-   "lean": {
-    "mkt": "total",
-    "ev": null,
-    "conf": 0.556
-   },
+   "lean": null,
    "rating": -0.17,
    "power": -1.77,
    "sig": {
-    "Money": 0.12,
-    "Move": -0.07,
+    "Money": 0.06,
+    "Move": 0,
     "Steam": 0,
     "RLM": 0,
     "Fade": 0,
@@ -10010,45 +10023,45 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "PIT",
    "home": "TEN",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": 2.5,
    "mkt_total": 38,
-   "model_margin": -2.61,
+   "model_margin": -2.39,
    "model_total": 40.89,
-   "wp_home": 0.45,
+   "wp_home": 0.43,
    "pick_basis": "confidence",
    "spread": {
-    "team": "PIT",
-    "line": -2,
-    "price": -110,
-    "book": "Fanatics",
+    "team": "TEN",
+    "line": 2.5,
+    "price": -102,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.497
+    "p": 0.492
    },
    "ml": {
     "team": "PIT",
-    "price": -129,
-    "book": "Caesars",
+    "price": -138,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.553
+    "p": 0.566
    },
    "total": {
     "side": "Over",
-    "line": 37.5,
+    "line": 38,
     "price": -110,
-    "book": "Hard Rock",
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.581
+    "p": 0.569
    },
    "lean": {
     "mkt": "total",
     "ev": null,
-    "conf": 0.581
+    "conf": 0.569
    },
    "rating": 0.76,
    "power": -0.37,
    "sig": {
-    "Money": -0.34,
+    "Money": -0.12,
     "Move": -0.07,
     "Steam": -0.5,
     "RLM": 0,
@@ -10080,12 +10093,12 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "LAR",
    "home": "TB",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": 3.5,
    "mkt_total": 40.5,
-   "model_margin": -2.94,
+   "model_margin": -3.42,
    "model_total": 41.88,
-   "wp_home": 0.37,
+   "wp_home": 0.35,
    "pick_basis": "confidence",
    "spread": {
     "team": "TB",
@@ -10093,28 +10106,28 @@
     "price": -110,
     "book": "BetMGM",
     "ev": null,
-    "p": 0.502
+    "p": 0.49
    },
    "ml": {
     "team": "LAR",
-    "price": -195,
-    "book": "DraftKings",
+    "price": -197,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.628
+    "p": 0.648
    },
    "total": {
     "side": "Over",
-    "line": 40.5,
-    "price": -105,
-    "book": "DraftKings",
+    "line": 40,
+    "price": -110,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.529
+    "p": 0.524
    },
    "lean": null,
    "rating": -1.34,
    "power": -2.54,
    "sig": {
-    "Money": 0.92,
+    "Money": 0.44,
     "Move": 0,
     "Steam": 0,
     "RLM": 0,
@@ -10137,43 +10150,43 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "NO",
    "home": "ATL",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": 3,
-   "mkt_total": 45,
-   "model_margin": -2,
-   "model_total": 45.16,
-   "wp_home": 0.44,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": 2.5,
+   "mkt_total": 45.5,
+   "model_margin": -1.44,
+   "model_total": 45.46,
+   "wp_home": 0.49,
    "pick_basis": "confidence",
    "spread": {
     "team": "ATL",
-    "line": 3,
+    "line": 2.5,
     "price": -110,
-    "book": "BetMGM",
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.5
+    "p": 0.53
    },
    "ml": {
     "team": "NO",
-    "price": -154,
-    "book": "DraftKings",
+    "price": -130,
+    "book": "Fanatics",
     "ev": null,
-    "p": 0.564
+    "p": 0.512
    },
    "total": {
-    "side": "Over",
-    "line": 44.5,
-    "price": -114,
-    "book": "DraftKings",
+    "side": "Under",
+    "line": 45.5,
+    "price": -108,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.522
+    "p": 0.489
    },
    "lean": null,
    "rating": -3.27,
    "power": -2.1,
    "sig": {
-    "Money": 0.96,
-    "Move": -0.07,
-    "Steam": 0,
+    "Money": 0.52,
+    "Move": 0,
+    "Steam": 0.5,
     "RLM": 0,
     "Fade": 0,
     "Trend": -0.02,
@@ -10194,35 +10207,35 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "SEA",
    "home": "CAR",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": 3.5,
    "mkt_total": 45.5,
    "model_margin": -3.83,
    "model_total": 46.84,
-   "wp_home": 0.35,
+   "wp_home": 0.34,
    "pick_basis": "confidence",
    "spread": {
     "team": "SEA",
     "line": -3.5,
-    "price": -105,
-    "book": "DraftKings",
+    "price": -106,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.494
+    "p": 0.496
    },
    "ml": {
     "team": "SEA",
-    "price": -182,
-    "book": "Caesars",
+    "price": -190,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.646
+    "p": 0.664
    },
    "total": {
     "side": "Over",
-    "line": 45,
-    "price": -115,
-    "book": "Hard Rock",
+    "line": 45.5,
+    "price": -108,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.536
+    "p": 0.532
    },
    "lean": null,
    "rating": -0.44,
@@ -10251,43 +10264,43 @@
    "start": "2027-01-03T21:05:00.000Z",
    "away": "LV",
    "home": "ARI",
-   "at": "2026-12-30T10:21:00-05:00",
-   "mkt_hs": 6,
+   "at": "2027-01-01T10:00:00-05:00",
+   "mkt_hs": 4.5,
    "mkt_total": 46.5,
-   "model_margin": -6.03,
+   "model_margin": -4.65,
    "model_total": 47.88,
-   "wp_home": 0.28,
+   "wp_home": 0.3,
    "pick_basis": "confidence",
    "spread": {
     "team": "LV",
-    "line": -5.5,
-    "price": -115,
-    "book": "Fanatics",
+    "line": -4.5,
+    "price": -110,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.504
+    "p": 0.508
    },
    "ml": {
     "team": "LV",
-    "price": -269,
-    "book": "DraftKings",
+    "price": -235,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.718
+    "p": 0.698
    },
    "total": {
     "side": "Over",
     "line": 46.5,
-    "price": -108,
-    "book": "FanDuel",
+    "price": -110,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.53
+    "p": 0.533
    },
    "lean": null,
    "rating": -4.04,
    "power": -3.88,
    "sig": {
-    "Money": 0.48,
-    "Move": -0.07,
-    "Steam": 0,
+    "Money": -0.14,
+    "Move": 0.15,
+    "Steam": 0.5,
     "RLM": 0,
     "Fade": 0,
     "Trend": -0.07,
@@ -10308,41 +10321,41 @@
    "start": "2027-01-03T21:25:00.000Z",
    "away": "DET",
    "home": "CHI",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": -5.5,
    "mkt_total": 49.5,
-   "model_margin": 6.03,
+   "model_margin": 6.15,
    "model_total": 50.28,
-   "wp_home": 0.7,
+   "wp_home": 0.72,
    "pick_basis": "confidence",
    "spread": {
     "team": "CHI",
-    "line": -4.5,
-    "price": -120,
-    "book": "FanDuel",
+    "line": -5.5,
+    "price": -110,
+    "book": "Hard Rock",
     "ev": null,
-    "p": 0.532
+    "p": 0.511
    },
    "ml": {
     "team": "CHI",
-    "price": -227,
+    "price": -232,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.7
+    "p": 0.718
    },
    "total": {
     "side": "Over",
-    "line": 49.5,
+    "line": 49,
     "price": -110,
-    "book": "FanDuel",
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.524
+    "p": 0.521
    },
    "lean": null,
    "rating": 1.74,
    "power": 1.39,
    "sig": {
-    "Money": -0.2,
+    "Money": -0.08,
     "Move": 0.3,
     "Steam": 0.5,
     "RLM": 0,
@@ -10365,45 +10378,45 @@
    "start": "2027-01-03T21:25:00.000Z",
    "away": "PHI",
    "home": "SF",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": -16.5,
-   "mkt_total": 40.5,
-   "model_margin": 16.51,
-   "model_total": 43.34,
-   "wp_home": 0.94,
+   "mkt_total": 39,
+   "model_margin": 15.99,
+   "model_total": 43.4,
+   "wp_home": 0.93,
    "pick_basis": "confidence",
    "spread": {
-    "team": "SF",
-    "line": -16.5,
-    "price": -113,
-    "book": "bet365",
+    "team": "PHI",
+    "line": 16.5,
+    "price": -110,
+    "book": "FanDuel",
     "ev": null,
-    "p": 0.5
+    "p": 0.512
    },
    "ml": {
     "team": "SF",
-    "price": -1450,
-    "book": "Caesars",
+    "price": -1340,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.94
+    "p": 0.928
    },
    "total": {
     "side": "Over",
-    "line": 40.5,
-    "price": -110,
+    "line": 38.5,
+    "price": -114,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.584
+    "p": 0.641
    },
    "lean": {
     "mkt": "total",
     "ev": null,
-    "conf": 0.584
+    "conf": 0.641
    },
    "rating": 15.56,
    "power": 14.68,
    "sig": {
-    "Money": 0.54,
+    "Money": 0.02,
     "Move": -0.15,
     "Steam": -0.5,
     "RLM": 0,
@@ -10435,45 +10448,45 @@
    "start": "2027-01-04T01:20:00.000Z",
    "away": "DEN",
    "home": "NE",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": 2.5,
    "mkt_total": 38.5,
-   "model_margin": -2.61,
+   "model_margin": -2.1,
    "model_total": 41.57,
-   "wp_home": 0.41,
+   "wp_home": 0.44,
    "pick_basis": "confidence",
    "spread": {
-    "team": "DEN",
-    "line": -2.5,
-    "price": -116,
-    "book": "DraftKings",
+    "team": "NE",
+    "line": 2.5,
+    "price": 100,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.512
+    "p": 0.5
    },
    "ml": {
     "team": "DEN",
-    "price": -142,
+    "price": -145,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.588
+    "p": 0.559
    },
    "total": {
     "side": "Over",
     "line": 38.5,
     "price": -110,
-    "book": "DraftKings",
+    "book": "Caesars",
     "ev": null,
-    "p": 0.595
+    "p": 0.597
    },
    "lean": {
     "mkt": "total",
     "ev": null,
-    "conf": 0.595
+    "conf": 0.597
    },
    "rating": -2.04,
    "power": -1.97,
    "sig": {
-    "Money": -0.3,
+    "Money": 0.21,
     "Move": 0.15,
     "Steam": 0.5,
     "RLM": 0,
@@ -10505,12 +10518,12 @@
    "start": "2027-01-05T01:15:00.000Z",
    "away": "HOU",
    "home": "GB",
-   "at": "2026-12-30T10:21:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_hs": -3.5,
    "mkt_total": 41.5,
-   "model_margin": 2.47,
+   "model_margin": 1.98,
    "model_total": 43.88,
-   "wp_home": 0.59,
+   "wp_home": 0.57,
    "pick_basis": "confidence",
    "spread": {
     "team": "HOU",
@@ -10518,32 +10531,32 @@
     "price": -110,
     "book": "FanDuel",
     "ev": null,
-    "p": 0.535
+    "p": 0.544
    },
    "ml": {
     "team": "GB",
-    "price": -176,
-    "book": "DraftKings",
+    "price": -170,
+    "book": "Caesars",
     "ev": null,
-    "p": 0.594
+    "p": 0.573
    },
    "total": {
     "side": "Over",
-    "line": 41.5,
-    "price": -109,
-    "book": "bet365",
+    "line": 40.5,
+    "price": -117,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.565
+    "p": 0.582
    },
    "lean": {
     "mkt": "total",
     "ev": null,
-    "conf": 0.565
+    "conf": 0.582
    },
    "rating": 2.73,
    "power": 1.9,
    "sig": {
-    "Money": 0,
+    "Money": -0.49,
     "Move": -0.15,
     "Steam": 0,
     "RLM": 0,
@@ -21171,7 +21184,11 @@
      "at": "2026-12-30T10:30:00-05:00",
      "side": "Over"
     }
-   ]
+   ],
+   "final": {
+    "a": 18,
+    "h": 35
+   }
   },
   {
    "id": "2026-CFB-W16-iowa-nd",
@@ -21182,20 +21199,20 @@
    "start": "2027-01-01T17:00:00+00:00",
    "away": "Iowa",
    "home": "Notre Dame",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2027-01-01T10:00:00-05:00",
    "mkt_total": 43.5,
    "model_total": 42.8,
-   "wp_home": 0.7752,
+   "wp_home": 0.7751,
    "bets": [
     "total"
    ],
-   "mkt_hs": -10.0,
-   "model_margin": 9.6,
+   "mkt_hs": -10.5,
+   "model_margin": 10.1,
    "spread": {
     "price": -115,
-    "book": "Fanatics",
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.5215,
+    "p": 0.5217,
     "grade": "Toss-up",
     "team": "Iowa",
     "line": 10.5
@@ -21204,7 +21221,7 @@
     "price": -395,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.7752,
+    "p": 0.7751,
     "grade": "Winner",
     "team": "Notre Dame"
    },
@@ -21212,7 +21229,7 @@
     "price": -116,
     "book": "FanDuel",
     "ev": null,
-    "p": 0.532,
+    "p": 0.5328,
     "grade": "Slight",
     "side": "Under",
     "line": 44.5
@@ -21244,40 +21261,51 @@
    "start": "2027-01-01T21:00:00+00:00",
    "away": "BYU",
    "home": "Georgia",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2027-01-01T14:15:00-05:00",
    "mkt_total": 49.5,
    "model_total": 48.7,
-   "wp_home": 0.9023,
-   "bets": [],
+   "wp_home": 0.9069,
+   "bets": [
+    "spread"
+   ],
    "mkt_hs": -17.5,
    "model_margin": 18.6,
    "spread": {
-    "price": -105,
-    "book": "DraftKings",
+    "price": -110,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.5177,
-    "grade": "Toss-up",
+    "p": 0.5307,
+    "grade": "Slight",
     "team": "Georgia",
     "line": -17.5
    },
    "ml": {
     "price": -900,
-    "book": "DraftKings",
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.9023,
+    "p": 0.9069,
     "grade": "Winner",
     "team": "Georgia"
    },
    "total": {
-    "price": -110,
-    "book": "Fanatics",
+    "price": -112,
+    "book": "BetMGM",
     "ev": null,
-    "p": 0.5048,
+    "p": 0.5234,
     "grade": "Toss-up",
     "side": "Under",
-    "line": 50.0
+    "line": 50.5
    },
-   "pick_basis": "confidence"
+   "pick_basis": "confidence",
+   "open": [
+    {
+     "mkt": "spread",
+     "hs": -17.5,
+     "total": 49.5,
+     "at": "2027-01-01T14:15:00-05:00",
+     "team": "Georgia"
+    }
+   ]
   },
   {
    "id": "2026-CFB-W16-tex-wake",
@@ -21288,7 +21316,7 @@
    "start": "2027-01-02T01:00:00+00:00",
    "away": "Texas",
    "home": "Wake Forest",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2027-01-01T14:15:00-05:00",
    "mkt_total": 43.5,
    "model_total": 41.8,
    "wp_home": 0.4367,
@@ -21307,8 +21335,8 @@
     "line": 3.5
    },
    "ml": {
-    "price": -165,
-    "book": "BetMGM",
+    "price": -164,
+    "book": "FanDuel",
     "ev": null,
     "p": 0.5633,
     "grade": "Winner",
@@ -21350,7 +21378,7 @@
    "start": "2026-12-31T17:00:00+00:00",
    "away": "Florida",
    "home": "Nebraska",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2026-12-31T09:55:00-05:00",
    "mkt_total": 47.5,
    "model_total": 47.0,
    "wp_home": 0.4781,
@@ -21383,7 +21411,11 @@
     "side": "Under",
     "line": 47.5
    },
-   "pick_basis": "confidence"
+   "pick_basis": "confidence",
+   "final": {
+    "a": 18,
+    "h": 22
+   }
   },
   {
    "id": "2026-CFB-W16-smu-ucla",
@@ -21394,7 +21426,7 @@
    "start": "2026-12-31T19:00:00+00:00",
    "away": "SMU",
    "home": "UCLA",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2026-12-31T09:55:00-05:00",
    "mkt_total": 49.5,
    "model_total": 49.2,
    "wp_home": 0.7603,
@@ -21438,7 +21470,11 @@
      "at": "2026-12-30T15:30:00-05:00",
      "team": "UCLA"
     }
-   ]
+   ],
+   "final": {
+    "a": 0,
+    "h": 30
+   }
   },
   {
    "id": "2026-CFB-W16-usc-miss",
@@ -21449,7 +21485,7 @@
    "start": "2026-12-31T20:45:00+00:00",
    "away": "USC",
    "home": "Ole Miss",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2026-12-31T09:55:00-05:00",
    "mkt_total": 67.5,
    "model_total": 66.6,
    "wp_home": 0.6285,
@@ -21482,7 +21518,11 @@
     "side": "Under",
     "line": 67.5
    },
-   "pick_basis": "confidence"
+   "pick_basis": "confidence",
+   "final": {
+    "a": 24,
+    "h": 35
+   }
   },
   {
    "id": "2026-CFB-W16-bay-miz",
@@ -21493,7 +21533,7 @@
    "start": "2027-01-01T00:30:00+00:00",
    "away": "Baylor",
    "home": "Missouri",
-   "at": "2026-12-30T15:30:00-05:00",
+   "at": "2026-12-31T09:55:00-05:00",
    "mkt_total": 42.5,
    "model_total": 42.6,
    "wp_home": 0.5415,
@@ -21526,8 +21566,12 @@
     "side": "Over",
     "line": 42.5
    },
-   "pick_basis": "confidence"
+   "pick_basis": "confidence",
+   "final": {
+    "a": 28,
+    "h": 31
+   }
   }
  ],
- "updated": "Wed Dec 30, 2026 3:53 PM ET"
+ "updated": "Fri Jan 1, 2027 3:16 PM ET"
 }

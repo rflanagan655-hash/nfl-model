@@ -1,0 +1,8 @@
+# VegasInsider NCAAF board ("Updated on 12/31/26"; WebFetch stored copy retrieved 2027-01-01 15:08 UTC), read verbatim for the game-day window (BYU@UGA only).
+# Board columns: Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no Hard Rock column) -> N/A in the HardRock slot, Kalshi in the RiversCasino slot.
+BYU@UGA spread-away: +17.5 -109 | +17.5 -108 | +17.5 -108 | +17.5 -105 | +17.5 -108 | N/A | +17.5 -110 | +17.5 -104 | +17.5 -108
+BYU@UGA spread-home: -17.5 -111 | -17.5 -110 | -17.5 -112 | -17.5 -115 | -17.5 -112 | N/A | -17.5 -110 | -17.5 -100 | -17.5 -112
+BYU@UGA total-over: o49.5 -112 | o50.5 -108 | o49.5 -110 | o49.5 -114 | o49.5 -120 | N/A | o49.5 -110 | o50.5 -100 | o49.5 -110
+BYU@UGA total-under: u49.5 -108 | u50.5 -112 | u49.5 -110 | u49.5 -106 | u49.5 -100 | N/A | u49.5 -110 | u50.5 -104 | u49.5 -110
+BYU@UGA ML-away: +625 | +650 | +625 | +600 | +680 | N/A | +600 | +669 | +625
+BYU@UGA ML-home: -950 | -900 | -950 | -950 | -1100 | N/A | -900 | -809 | -950
