@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T14:15:00-05:00",
+ "as_of": "2027-01-01T18:15:00-05:00",
  "book": "Best of DraftKings, FanDuel, BetMGM, Fanatics",
  "books": [
   "DraftKings",
@@ -10,7 +10,7 @@
  "notes": "Inputs for the Week 16 model: College Football Playoff quarterfinals \u2014 Fiesta Bowl (Wed Dec 30, Glendale, dome), Cotton Bowl (Fri Jan 1 noon, Arlington, dome), Peach Bowl (Fri Jan 1 4 PM, Atlanta, dome) and Rose Bowl (Fri Jan 1 8 PM, Pasadena, outdoor); all neutral sites (venue_hfa 0), with the board's home designation (even rotation). First-round results: BYU 31 Indiana 21; Iowa 25 Tennessee 24; Texas 44 Boise State 18; Miami 35 Texas Tech 33 (2OT). Prices: DraftKings, FanDuel, BetMGM and Fanatics from the VegasInsider board ('Updated on 12/28/26', WebFetch stored copy retrieved Dec 29 15:03 UTC) read Dec 30 into cfb/raw/vi_2026-12-30.txt. Injuries: official CFP availability reports (first issued Dec 28-29) and on-record reporting only. Weather: NOAA NWS (Pasadena forecast issued Dec 29 covers kickoff). last_game_*: first-round dates Dec 18-19 for BYU, Iowa, Texas, Miami; conference title games for Utah (Dec 4), Georgia and Wake Forest (Dec 5); Notre Dame's regular season ended Nov 28. line_hist: dated home spread/total (DraftKings); the first entry is the open (board Open column). Dec 24-26 entries carried over from the dashboard's Dec 26 games.json (those refreshes were not committed to the repo). Dec 30 afternoon update: board re-read ('Updated on 12/29/26'); added the four Dec 31 bowls (ReliaQuest, Sun, Las Vegas, Texas) at Ryan's request \u2014 neutral sites, SP+ ratings only (no turnover/explosive/yardage data loaded for those eight teams), market already reflects their opt-outs. Dec 31 refresh: the VegasInsider board copy available to the fetch tool was unchanged (still 'Updated on 12/29/26', stored copy from Dec 30 15:05 UTC), so prices and line_hist were left as of the Dec 30 read; weather updated from NWS forecasts issued Dec 31. Jan 1 refresh: board re-read ('Updated on 12/30/26', stored copy Dec 31 15:06 UTC) into cfb/raw/vi_2027-01-01.txt for the Cotton, Peach and Rose Bowls; Dec 31 bowls and the Fiesta Bowl already played. NWS Pasadena: latest available copy still the Dec 31 2:01 AM PST forecast. Jan 1 2:15 PM game-day update (Peach Bowl only): board re-read ('Updated on 12/31/26', stored copy Jan 1 15:08 UTC) into cfb/raw/vi_2027-01-01_1415.txt. The Jan 1 morning refresh's games.json was rebuilt from the dashboard asset (it had not been committed).",
  "source_index": {
   "vi_board": {
-   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) and Open column \u2014 VegasInsider NCAAF odds board (updated 12/31/26, stored copy Jan 1 15:08 UTC, read Jan 1 2:15 PM)",
+   "title": "Sportsbook lines (DraftKings, FanDuel, BetMGM, Fanatics) and Open column \u2014 VegasInsider NCAAF odds board (updated 12/31/26, stored copy Jan 1 15:08 UTC, read Jan 1 6:15 PM)",
    "url": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
   },
   "vi_matchups": {
@@ -118,7 +118,7 @@
    "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/23/no-4-wake-forest-prepares-for-a-pair-of-unexpected-developments-the-rose-bowl-and-no-jake-dickert"
   },
   "nws_pasadena": {
-   "title": "NWS Los Angeles forecast for Pasadena, CA (updated Dec 31 2:01 AM PST; Flood Watch Dec 30 10 PM\u2013Jan 2 4 AM, Wind Advisory Dec 31 9 PM\u2013Jan 2 3 AM)",
+   "title": "Pasadena forecast (National Weather Service, updated 10:26 AM PST Jan 1)",
    "url": "https://forecast.weather.gov/MapClick.php?CityName=Pasadena&state=CA&site=LOX&lat=34.136&lon=-118.125"
   },
   "on3_rose_flood": {
@@ -650,16 +650,16 @@
    "neutral": true,
    "venue_hfa": 0,
    "altitude": false,
-   "temp": 60,
-   "wind": 15,
-   "gust": 30,
+   "temp": 55,
+   "wind": 10,
+   "gust": 20,
    "rain": 100,
    "inj_adj_home": 0.0,
    "inj_total_adj": 0,
-   "px_spread_home": -115,
-   "px_spread_away": -105,
-   "px_over": -115,
-   "px_under": -105,
+   "px_spread_home": -110,
+   "px_spread_away": -110,
+   "px_over": -102,
+   "px_under": -118,
    "id": "tex-wake",
    "vi_code": "TEX@WAKE",
    "day": "Fri",
@@ -718,13 +718,19 @@
      "s": 3.5,
      "t": 43.5,
      "src": "VegasInsider board"
+    },
+    {
+     "d": "Jan 01 6:15 PM",
+     "s": 3.5,
+     "t": 45.5,
+     "src": "VegasInsider board"
     }
    ],
    "spread_home": 3.5,
-   "total": 43.5,
+   "total": 45.5,
    "ml_away": -175,
    "ml_home": 145,
-   "injuries": "CFP quarterfinal, Rose Bowl, Pasadena (outdoor), neutral: (5) Texas vs (4) Wake Forest (Wake Forest designated home, rotation 272). Texas beat Boise State 44-18 Dec 19; QB Arch Manning is past his shoulder issue (AP). Texas (Austin American-Statesman, Dec 29): WR Ryan Wingo cleared to play (walking boot was precautionary); OUT DT Hero Kanu (torn biceps), RB Hollywood Smothers (knee, seventh straight game), TE Nick Townsend, DB Kobe Black, OT Trevor Goosby, OT Andre Cojoe (high ankle sprain, also missed Boise State). Wake Forest: interim coach Justin Kramer leads the team after Jake Dickert left for Michigan; QB Gio Lopez has no injury or opt-out news (AP, Dec 23); Wake Forest initial CFP availability report (Dec 29): OUT RB Ty Clark III and DB Rushaun Tongue (season-ending), DB Devin Cook; DOUBTFUL LB Isaac Nelson (Heavy; Saturday Down South). Texas OL Laurence Seymour cleared and off the report. Weather: NWS Pasadena (issued Dec 29 11:52 PM PST), New Year's Day: 'Rain and possibly a thunderstorm. Some of the storms could produce heavy rainfall. High near 60. Breezy, with a south wind 15 to 25 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.' Flood Watch Dec 30 10 PM to Jan 2 4 AM and Wind Advisory Dec 31 9 PM to Jan 2 3 AM. Inputs: temp 60, wind 15 (low end of the stated range), gust 30, rain 100. Rose Bowl officials say there is 'no chance' the game is moved or postponed (On3, Dec 28). The total has fallen from 51.5 (open) to 44.5-45.5 on the storm. No injury adjustment: Wingo is cleared and the other outs were known. Pasadena NWS (issued Dec 29): rain and possible thunderstorms Jan 1, heavy at times, high near 60, breezy, 100% chance; Wind Advisory and Flood Watch through Jan 2 (that is why the total fell from 51.5 to 43.5).",
+   "injuries": "CFP quarterfinal, Rose Bowl, Pasadena (outdoor), neutral: (5) Texas vs (4) Wake Forest (Wake Forest designated home, rotation 272). Texas beat Boise State 44-18 Dec 19; QB Arch Manning is past his shoulder issue (AP). Texas (Austin American-Statesman, Dec 29): WR Ryan Wingo cleared to play (walking boot was precautionary); OUT DT Hero Kanu (torn biceps), RB Hollywood Smothers (knee, seventh straight game), TE Nick Townsend, DB Kobe Black, OT Trevor Goosby, OT Andre Cojoe (high ankle sprain, also missed Boise State). Wake Forest: interim coach Justin Kramer leads the team after Jake Dickert left for Michigan; QB Gio Lopez has no injury or opt-out news (AP, Dec 23); Wake Forest initial CFP availability report (Dec 29): OUT RB Ty Clark III and DB Rushaun Tongue (season-ending), DB Devin Cook; DOUBTFUL LB Isaac Nelson (Heavy; Saturday Down South). Texas OL Laurence Seymour cleared and off the report. Weather: NWS Pasadena (issued Dec 29 11:52 PM PST), New Year's Day: 'Rain and possibly a thunderstorm. Some of the storms could produce heavy rainfall. High near 60. Breezy, with a south wind 15 to 25 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.' Flood Watch Dec 30 10 PM to Jan 2 4 AM and Wind Advisory Dec 31 9 PM to Jan 2 3 AM. Inputs: temp 60, wind 15 (low end of the stated range), gust 30, rain 100. Rose Bowl officials say there is 'no chance' the game is moved or postponed (On3, Dec 28). The total has fallen from 51.5 (open) to 44.5-45.5 on the storm. No injury adjustment: Wingo is cleared and the other outs were known. Pasadena NWS (issued Dec 29): rain and possible thunderstorms Jan 1, heavy at times, high near 60, breezy, 100% chance; Wind Advisory and Flood Watch through Jan 2 (that is why the total fell from 51.5 to 43.5). Jan 1 6:15 PM update: no final availability report or new outs found (Saturday Down South Dec 29, Heavy Dec 30 are the latest; both QBs Manning and Lopez not on any report). NWS Pasadena (updated 10:26 AM PST Jan 1): this afternoon 'Rain and possibly a thunderstorm. High near 62', SSE wind around 15 mph, gusts to 20, 100%; tonight 'Rain. Low around 43', wind around 5 mph, 100%, another half to three-quarters of an inch; Flood Watch until 4 AM Jan 2 (no wind advisory listed now). Kickoff inputs: temp 55, wind 10, gust 20, rain 100. Board (updated 12/31): spread Texas -3.5 everywhere, total mostly 44.5 (DraftKings 45.5).",
    "ats_away": "6-6-1",
    "ats_home": "9-3",
    "sources": [
@@ -748,41 +754,41 @@
    "books": {
     "DraftKings": {
      "spread_home": 3.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 43.5,
-     "px_over": -115,
-     "px_under": -105,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 45.5,
+     "px_over": -102,
+     "px_under": -118,
      "ml_away": -175,
      "ml_home": 145
     },
     "FanDuel": {
      "spread_home": 3.5,
-     "px_spread_home": -116,
-     "px_spread_away": -104,
-     "total": 43.5,
-     "px_over": -110,
-     "px_under": -110,
-     "ml_away": -164,
-     "ml_home": 136
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 44.5,
+     "px_over": -114,
+     "px_under": -106,
+     "ml_away": -188,
+     "ml_home": 155
     },
     "BetMGM": {
      "spread_home": 3.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 43.5,
-     "px_over": -110,
-     "px_under": -108,
-     "ml_away": -165,
-     "ml_home": 140
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 44.5,
+     "px_over": -115,
+     "px_under": -105,
+     "ml_away": -175,
+     "ml_home": 150
     },
     "Fanatics": {
      "spread_home": 3.5,
-     "px_spread_home": -115,
-     "px_spread_away": -105,
-     "total": 44.0,
-     "px_over": -110,
-     "px_under": -110,
+     "px_spread_home": -110,
+     "px_spread_away": -110,
+     "total": 44.5,
+     "px_over": -115,
+     "px_under": -105,
      "ml_away": -175,
      "ml_home": 145
     }

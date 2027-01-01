@@ -21316,40 +21316,41 @@
    "start": "2027-01-02T01:00:00+00:00",
    "away": "Texas",
    "home": "Wake Forest",
-   "at": "2027-01-01T14:15:00-05:00",
-   "mkt_total": 43.5,
-   "model_total": 41.8,
+   "at": "2027-01-01T18:15:00-05:00",
+   "mkt_total": 45.5,
+   "model_total": 44.5,
    "wp_home": 0.4367,
    "bets": [
-    "spread"
+    "spread",
+    "total"
    ],
    "mkt_hs": 3.5,
    "model_margin": -1.6,
    "spread": {
-    "price": -115,
+    "price": -110,
     "book": "DraftKings",
     "ev": null,
-    "p": 0.5621,
+    "p": 0.5503,
     "grade": "Lean",
     "team": "Wake Forest",
     "line": 3.5
    },
    "ml": {
-    "price": -164,
-    "book": "FanDuel",
+    "price": -175,
+    "book": "DraftKings",
     "ev": null,
     "p": 0.5633,
     "grade": "Winner",
     "team": "Texas"
    },
    "total": {
-    "price": -110,
-    "book": "Fanatics",
+    "price": -118,
+    "book": "DraftKings",
     "ev": null,
-    "p": 0.5231,
-    "grade": "Toss-up",
+    "p": 0.5463,
+    "grade": "Slight",
     "side": "Under",
-    "line": 44.0
+    "line": 45.5
    },
    "pick_basis": "confidence",
    "open": [
@@ -21573,5 +21574,5 @@
    }
   }
  ],
- "updated": "Fri Jan 1, 2027 3:16 PM ET"
+ "updated": "Fri Jan 1, 2027 7:16 PM ET"
 }

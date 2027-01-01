@@ -1,0 +1,8 @@
+# VegasInsider NCAAF board ("Updated on 12/31/26"; WebFetch stored copy retrieved 2027-01-01 15:08 UTC), read verbatim for the game-day window (TEX@WAKE only) on Jan 1 6:15 PM ET.
+# Board columns: Bet365 | BetMGM | DraftKings | Caesars | FanDuel | Fanatics | Kalshi | Consensus (no Hard Rock column) -> N/A in the HardRock slot, Kalshi in the RiversCasino slot. Open: TEX -3.5 -105 / WAKE +3.5 -115, o/u 51.5 -110, ML -166/+140.
+TEX@WAKE spread-away: -3.5 -111 | -3.5 -110 | -3.5 -110 | -3.5 -104 | -3.5 -110 | N/A | -3.5 -110 | -3.5 -104 | -3.5 -110
+TEX@WAKE spread-home: +3.5 -109 | +3.5 -110 | +3.5 -110 | +3.5 -117 | +3.5 -110 | N/A | +3.5 -110 | +3.5 -100 | +3.5 -110
+TEX@WAKE total-over: o44.5 -114 | o44.5 -115 | o45.5 -102 | o44.5 -112 | o44.5 -114 | N/A | o44.5 -115 | o46.5 +113 | o45.5 -102
+TEX@WAKE total-under: u44.5 -106 | u44.5 -105 | u45.5 -118 | u44.5 -108 | u44.5 -106 | N/A | u44.5 -105 | u46.5 -117 | u45.5 -118
+TEX@WAKE ML-away: -181 | -175 | -175 | -175 | -188 | N/A | -175 | -170 | -175
+TEX@WAKE ML-home: +151 | +150 | +145 | +145 | +155 | N/A | +145 | +156 | +145
